@@ -1,0 +1,26 @@
+{
+  "suite": "yaml-test-suite",
+  "suiteRelease": "data-2022-01-17",
+  "status": "not-run-from-this-checkout",
+  "generatedUtc": "2026-11-11T22:32:29Z",
+  "pass": [],
+  "fail": [],
+  "unsupported": [
+    {
+      "area": "writer-round-trip",
+      "reason": "Comments and source formatting are not preserved."
+    },
+    {
+      "area": "writer-properties",
+      "reason": "The writer does not emit tags, anchors, aliases, or complex mapping keys."
+    },
+    {
+      "area": "configuration-dialect",
+      "reason": "Aliases, merge keys, complex or empty keys, multiple documents, and non-mapping roots are intentionally rejected."
+    }
+  ],
+  "notes": [
+    "Historical aggregate counts are not copied into pass/fail because case IDs and raw results are unavailable.",
+    "A stable release is blocked on a pinned suite input and generated per-case results."
+  ]
+}

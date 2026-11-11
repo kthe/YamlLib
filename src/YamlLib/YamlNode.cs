@@ -92,13 +92,16 @@ public abstract class YamlNode
     public YamlNode? this[int index] => this is YamlSequence sequence && (uint)index < (uint)sequence.Count ? sequence[index] : null;
 
     /// <summary>Parses a single-document YAML text. Returns null for an empty stream.</summary>
-    public static YamlNode? Parse(string yaml, int maxDepth = YamlParser.DefaultMaxDepth)
+    public static YamlNode? Parse(
+        string yaml,
+        int maxDepth = YamlParser.DefaultMaxDepth,
+        int maxInputLength = YamlParser.DefaultMaxInputLength)
     {
         YamlGuard.ThrowIfNull(yaml);
         var builder = new YamlDomBuilder(collectAll: false);
         try
         {
-            YamlParser.Parse(yaml, ref builder, maxDepth);
+            YamlParser.Parse(yaml, ref builder, maxDepth, maxInputLength);
         }
         finally
         {
@@ -114,13 +117,16 @@ public abstract class YamlNode
     }
 
     /// <summary>Parses every document of a YAML stream.</summary>
-    public static IReadOnlyList<YamlNode> ParseAll(string yaml, int maxDepth = YamlParser.DefaultMaxDepth)
+    public static IReadOnlyList<YamlNode> ParseAll(
+        string yaml,
+        int maxDepth = YamlParser.DefaultMaxDepth,
+        int maxInputLength = YamlParser.DefaultMaxInputLength)
     {
         YamlGuard.ThrowIfNull(yaml);
         var builder = new YamlDomBuilder(collectAll: true);
         try
         {
-            YamlParser.Parse(yaml, ref builder, maxDepth);
+            YamlParser.Parse(yaml, ref builder, maxDepth, maxInputLength);
         }
         finally
         {

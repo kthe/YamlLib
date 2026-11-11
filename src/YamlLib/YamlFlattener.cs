@@ -10,22 +10,32 @@ namespace YamlLib;
 public static class YamlFlattener
 {
     public const int MaxDepth = 64;
+    public const int DefaultMaxInputLength = 4 * 1024 * 1024;
 
     /// <summary>Reads the whole reader (which is left open) and flattens it.</summary>
-    public static Dictionary<string, string?> Flatten(TextReader reader)
+    public static Dictionary<string, string?> Flatten(
+        TextReader reader,
+        int maxInputLength = DefaultMaxInputLength)
     {
         YamlGuard.ThrowIfNull(reader);
-        return Flatten(reader.ReadToEnd());
+        return Flatten(reader.ReadToEnd(), maxInputLength);
     }
 
     /// <exception cref="FormatException">The YAML is invalid or cannot be represented as configuration.</exception>
-    public static Dictionary<string, string?> Flatten(string yaml)
+    public static Dictionary<string, string?> Flatten(
+        string yaml,
+        int maxInputLength = DefaultMaxInputLength)
     {
         YamlGuard.ThrowIfNull(yaml);
+        YamlGuard.ThrowIfLessThan(maxInputLength, 1);
         var handler = new FlattenHandler();
         try
         {
-            YamlParser.Parse(yaml, ref handler, maxDepth: (MaxDepth * 2) + 8);
+            YamlParser.Parse(
+                yaml,
+                ref handler,
+                maxDepth: (MaxDepth * 2) + 8,
+                maxInputLength: maxInputLength);
             return handler.Data;
         }
         catch (YamlException ex)

@@ -1,0 +1,43 @@
+name: Release packages
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: SemVer package version
+        required: true
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: nuget.org
+    env:
+      PACKAGE_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release
+      - run: dotnet pack src/YamlLib/YamlLib.csproj -c Release -o artifacts/packages /p:Version=${PACKAGE_VERSION#v}
+      - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages /p:Version=${PACKAGE_VERSION#v}
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: artifacts/packages/*
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/packages/*
+      - name: Push to NuGet.org
+        if: ${{ env.NUGET_API_KEY != '' }}
+        run: dotnet nuget push "artifacts/packages/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+

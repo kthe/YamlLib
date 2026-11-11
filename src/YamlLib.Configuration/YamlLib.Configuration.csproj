@@ -8,6 +8,7 @@
     <Description>YAML file configuration provider for Microsoft.Extensions.Configuration.</Description>
     <PackageTags>yaml;configuration;appsettings;aspnetcore</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Preview package. See the repository release notes and compatibility report before production use.</PackageReleaseNotes>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>

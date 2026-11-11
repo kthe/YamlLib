@@ -111,6 +111,15 @@ public sealed class YamlFlattenerTests
         Assert.Equal(-1, reader.Peek());
     }
 
+    [Fact]
+    public void EnforcesConfiguredMaximumInputLength()
+    {
+        var exception = Assert.Throws<FormatException>(
+            () => YamlFlattener.Flatten("key: value", maxInputLength: 8));
+
+        Assert.Contains("maximum length of 8", exception.Message, StringComparison.Ordinal);
+    }
+
     private static IDictionary<string, string?> Read(string text)
     {
         using var reader = new StringReader(text);

@@ -28,3 +28,15 @@ builder.Configuration.AddYamlAppSettings(builder.Environment.EnvironmentName);
 `AddYamlAppSettings` adds `appsettings.yaml` and `appsettings.{Environment}.yaml`. When matching JSON appsettings sources exist, each YAML source is inserted immediately after its JSON counterpart, so environment variables and command-line sources retain their precedence. For `.yml` names or other file names, call `AddYamlFile` directly.
 
 The configuration provider requires one document with a mapping root. It rejects aliases, duplicate keys, merge keys, and non-scalar mapping keys.
+
+Configuration input is limited to 64 nested levels and 4 Mi UTF-16 characters by
+default. Set `YamlConfigurationSource.MaxInputLength` in the source callback when
+your application needs a lower bound:
+
+```csharp
+builder.Configuration.AddYamlFile(source =>
+{
+    source.Path = "appsettings.yaml";
+    source.MaxInputLength = 256 * 1024;
+});
+```
