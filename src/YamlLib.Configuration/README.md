@@ -1,0 +1,30 @@
+# YamlLib.Configuration
+
+A YAML file provider for `Microsoft.Extensions.Configuration`, backed by YamlLib.
+
+```csharp
+using Microsoft.Extensions.Configuration;
+using YamlLib.Configuration;
+
+var configuration = new ConfigurationBuilder()
+    .SetBasePath(AppContext.BaseDirectory)
+    .AddJsonFile("appsettings.json", optional: true)
+    .AddYamlFile("app.config.yaml", optional: true, reloadOnChange: true)
+    .AddYamlFile("config.local.yml", optional: true, reloadOnChange: true)
+    .Build();
+
+Console.WriteLine(configuration["App:Port"]);
+```
+
+`AddYamlFile` accepts any path and either `.yaml` or `.yml`. It adds a configuration source, just like `AddJsonFile` or `AddIniFile`; later sources take precedence for duplicate keys. Existing JSON settings remain available.
+
+In an ASP.NET Core app, add the conventional YAML appsettings files alongside the default JSON files:
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+builder.Configuration.AddYamlAppSettings(builder.Environment.EnvironmentName);
+```
+
+`AddYamlAppSettings` adds `appsettings.yaml` and `appsettings.{Environment}.yaml`. When matching JSON appsettings sources exist, each YAML source is inserted immediately after its JSON counterpart, so environment variables and command-line sources retain their precedence. For `.yml` names or other file names, call `AddYamlFile` directly.
+
+The configuration provider requires one document with a mapping root. It rejects aliases, duplicate keys, merge keys, and non-scalar mapping keys.

@@ -1,0 +1,7 @@
+App:
+  Name: YAML demo
+  Port: 8080
+  Features:
+    - parsing
+    - writing
+    - configuration

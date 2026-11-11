@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="YamlLib.Consumer.Net10/YamlLib.Consumer.Net10.csproj" />
+  <Project Path="YamlLib.Consumer.Net11/YamlLib.Consumer.Net11.csproj" />
+  <Project Path="YamlLib.Consumer.Net48/YamlLib.Consumer.Net48.csproj" />
+  <Project Path="YamlLib.Consumer.Net8/YamlLib.Consumer.Net8.csproj" />
+  <Project Path="YamlLib.Consumer.Tests/YamlLib.Consumer.Tests.csproj" />
+  <Project Path="YamlLib.Consumer.Web11/YamlLib.Consumer.Web11.csproj" />
+</Solution>
