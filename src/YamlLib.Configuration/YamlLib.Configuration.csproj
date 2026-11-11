@@ -15,7 +15,7 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="/" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.13" />
     <ProjectReference Include="..\YamlLib\YamlLib.csproj" />
   </ItemGroup>
