@@ -101,9 +101,9 @@ same in this run.
 
 ## Coverage and publication limits
 
-- The original run notes reported 308 valid and 94 invalid YAML Test Suite cases,
-  but did not retain case IDs or a machine-readable result. The current repository
-  therefore treats those aggregate counts as unverified historical evidence.
+- The current repository now includes a pinned YAML Test Suite runner and a
+  machine-readable per-case result with 402 passes, 0 failures, and 0 unsupported
+  parser cases. See `artifacts/yaml-test-suite-results.json`.
 - The writer does not emit tags, anchors, or non-scalar keys; it does not preserve
   comments or source formatting. The configuration provider intentionally accepts
   a narrower one-document, mapping-root dialect and rejects aliases and merge
@@ -112,7 +112,7 @@ same in this run.
   `Int128`, `Half`, `DateOnly`, and `TimeOnly` as native typed conversions.
 - Later readiness work added author/license/repository metadata, Source Link,
   symbols, cross-platform CI, an API snapshot gate, parser/DOM Native AOT smoke,
-  and release provenance scaffolding. Package signing credentials and per-case
-  YAML Test Suite results remain external publication blockers. NuGet's
+  release provenance scaffolding, and reproducible per-case YAML Test Suite results.
+  Package signing credentials remain an external publication blocker. NuGet's
   [package-authoring guidance](https://learn.microsoft.com/en-us/nuget/create-packages/package-authoring-best-practices)
   covers the publication metadata.

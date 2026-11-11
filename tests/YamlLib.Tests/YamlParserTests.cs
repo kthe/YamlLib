@@ -49,6 +49,14 @@ public sealed class YamlParserTests
     }
 
     [Fact]
+    public void DecodesEscapedTagUris()
+    {
+        Assert.Equal(
+            "+DOC =VAL <tag:example.com,2000:app/tag!> :value -DOC",
+            Events("%TAG !e! tag:example.com,2000:app/\n--- !e!tag%21 value\n"));
+    }
+
+    [Fact]
     public void ParsesMultipleDocuments()
     {
         Assert.Equal(

@@ -20,17 +20,17 @@ Remove-Item Env:UPDATE_PUBLIC_API
 
 ## YAML Test Suite
 
-The old release-preparation report records 308 valid and 94 invalid cases from
-yaml-test-suite `data-2022-01-17`, but does not contain case IDs or a machine-readable
-result. Those numbers are not independently reproducible from this checkout and
-must not be published as current conformance evidence.
-
-Before a stable release, add the suite as a pinned submodule or downloaded CI input,
-record its commit, and publish a generated table with every case ID classified as:
+`tools/Run-YamlTestSuite.ps1` clones pinned commit
+`6e6c296ae9c9d2d5c4134b4b64d01b29ac19ff6f` and publishes every recursive case as:
 
 - **pass**: emitted events or expected rejection match the suite;
 - **fail**: supported syntax differs from the suite;
 - **unsupported**: intentionally outside the documented product surface.
+
+The checked-in result contains 402 passes, 0 failures, and 0 unsupported parser
+cases. Stream start/end and explicit document-marker flags are normalized because
+the public event interface exposes document events rather than those presentation
+flags. Run the command from the root to regenerate a local per-case JSON report.
 
 Known unsupported writer/round-trip areas include comment and formatting
 preservation, tag/anchor emission, aliases, and complex mapping keys. The
@@ -44,18 +44,18 @@ configuration, and long production history. YamlLib focuses on a compact event,
 DOM, writer, object serializer, and .NET configuration surface. It is not a
 drop-in feature-equivalent replacement.
 
-The latest compatible independent ShortRun benchmark pair uses .NET 10 and 30 exact
-native YAML cases. All timing error intervals overlap, so it establishes no timing
-winner. YamlLib has lower measured allocation in all 30 cases. YamlDotNet control
-drift reaches 16.72%, so timing claims require a longer clean run. Reproduce with:
+The public benchmark compares YamlLib directly with YamlDotNet across five
+deterministic scenarios and Small/Medium/Large sizes. It reports parse and write
+time and allocation separately. Reproduce a functional matrix smoke or ShortRun with:
 
 ```powershell
-C:\Code\yaml_lib\tools\Run-Library-YamlPerfCheck.ps1 -Library Lib1 -ShortRun
-Get-Content C:\temp77\perf\results\latest-assessment.md
+./tools/Run-Public-Benchmarks.ps1 -Job Dry
+./tools/Run-Public-Benchmarks.ps1 -Job Short
 ```
 
-Do not compare reports unless job, toolchain, corpus hash, and exact case set match.
-Dry runs are smoke checks only and are not performance evidence.
+Dry runs are smoke checks only and are not performance evidence. Do not publish a
+weighted aggregate score or compare reports with different jobs, toolchains, corpus
+hashes, or case sets.
 
 ## Trimming and Native AOT
 

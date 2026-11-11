@@ -1,0 +1,2427 @@
+{
+  "Suite": "yaml-test-suite",
+  "SuiteCommit": "6e6c296ae9c9d2d5c4134b4b64d01b29ac19ff6f",
+  "GeneratedUtc": "2026-11-11T22:52:44.5084325+00:00",
+  "Normalization": [
+    "Stream start/end events are omitted because IYamlEventHandler exposes document events.",
+    "Explicit document start/end marker flags are omitted because IYamlEventHandler does not expose them."
+  ],
+  "Total": 402,
+  "Passed": 402,
+  "Failed": 0,
+  "Unsupported": 0,
+  "Results": [
+    {
+      "Id": "229Q",
+      "Description": "Spec Example 2.4. Sequence of Mappings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "236B",
+      "Description": "Invalid value after mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "26DV",
+      "Description": "Whitespace around colon in mappings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "27NA",
+      "Description": "Spec Example 5.9. Directive Indicator",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2AUY",
+      "Description": "Tags in Block Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2CMS",
+      "Description": "Invalid mapping in plain multiline",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2EBW",
+      "Description": "Allowed characters in keys",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2G84/00",
+      "Description": "Literal modifers",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2G84/01",
+      "Description": "Literal modifers",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2G84/02",
+      "Description": "Literal modifers",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2G84/03",
+      "Description": "Literal modifers",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2JQS",
+      "Description": "Block Mapping with Missing Keys",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2LFX",
+      "Description": "Spec Example 6.13. Reserved Directives [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2SXE",
+      "Description": "Anchors With Colon in Name",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "2XXW",
+      "Description": "Spec Example 2.25. Unordered Sets",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "33X3",
+      "Description": "Three explicit integers in a block sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "35KP",
+      "Description": "Tags for Root Objects",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "36F6",
+      "Description": "Multiline plain scalar with empty line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3ALJ",
+      "Description": "Block Sequence in Block Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3GZX",
+      "Description": "Spec Example 7.1. Alias Nodes",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3HFZ",
+      "Description": "Invalid content after document end marker",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3MYT",
+      "Description": "Plain Scalar looking like key, comment, anchor and tag",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3R3P",
+      "Description": "Single block sequence with anchor",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3RLN/00",
+      "Description": "Leading tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3RLN/01",
+      "Description": "Leading tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3RLN/02",
+      "Description": "Leading tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3RLN/03",
+      "Description": "Leading tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3RLN/04",
+      "Description": "Leading tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3RLN/05",
+      "Description": "Leading tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "3UYS",
+      "Description": "Escaped slash in double quotes",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4ABK",
+      "Description": "Flow Mapping Separate Values",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4CQQ",
+      "Description": "Spec Example 2.18. Multi-line Flow Scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4EJS",
+      "Description": "Invalid tabs as indendation in a mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4FJ6",
+      "Description": "Nested implicit complex keys",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4GC6",
+      "Description": "Spec Example 7.7. Single Quoted Characters",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4H7K",
+      "Description": "Flow sequence with invalid extra closing bracket",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4HVU",
+      "Description": "Wrong indendation in Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4JVG",
+      "Description": "Scalar value with two anchors",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4MUZ/00",
+      "Description": "Flow mapping colon on line after key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4MUZ/01",
+      "Description": "Flow mapping colon on line after key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4MUZ/02",
+      "Description": "Flow mapping colon on line after key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4Q9F",
+      "Description": "Folded Block Scalar [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4QFQ",
+      "Description": "Spec Example 8.2. Block Indentation Indicator [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4RWC",
+      "Description": "Trailing spaces after flow collection",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4UYU",
+      "Description": "Colon in Double Quoted String",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4V8U",
+      "Description": "Plain scalar with backslashes",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4WA9",
+      "Description": "Literal scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "4ZYM",
+      "Description": "Spec Example 6.4. Line Prefixes",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "52DL",
+      "Description": "Explicit Non-Specific Tag [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "54T7",
+      "Description": "Flow Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "55WF",
+      "Description": "Invalid escape in double quoted string",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "565N",
+      "Description": "Construct Binary",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "57H4",
+      "Description": "Spec Example 8.22. Block Collection Nodes",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "58MP",
+      "Description": "Flow mapping edge cases",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5BVJ",
+      "Description": "Spec Example 5.7. Block Scalar Indicators",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5C5M",
+      "Description": "Spec Example 7.15. Flow Mappings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5GBF",
+      "Description": "Spec Example 6.5. Empty Lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5KJE",
+      "Description": "Spec Example 7.13. Flow Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5LLU",
+      "Description": "Block scalar with wrong indented line after spaces only",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5MUD",
+      "Description": "Colon and adjacent value on next line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5NYZ",
+      "Description": "Spec Example 6.9. Separated Comment",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5T43",
+      "Description": "Colon at the beginning of adjacent flow scalar",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5TRB",
+      "Description": "Invalid document-start marker in doublequoted tring",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5TYM",
+      "Description": "Spec Example 6.21. Local Tag Prefix",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5U3A",
+      "Description": "Sequence on same Line as Mapping Key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "5WE3",
+      "Description": "Spec Example 8.17. Explicit Block Mapping Entries",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "62EZ",
+      "Description": "Invalid block mapping key on same line as previous key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "652Z",
+      "Description": "Question mark at start of flow key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "65WH",
+      "Description": "Single Entry Block Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6BCT",
+      "Description": "Spec Example 6.3. Separation Spaces",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6BFJ",
+      "Description": "Mapping, key and flow sequence item anchors",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6CA3",
+      "Description": "Tab indented top flow",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6CK3",
+      "Description": "Spec Example 6.26. Tag Shorthands",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6FWR",
+      "Description": "Block Scalar Keep",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6H3V",
+      "Description": "Backslashes in singlequotes",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6HB6",
+      "Description": "Spec Example 6.1. Indentation Spaces",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6JQW",
+      "Description": "Spec Example 2.13. In literals, newlines are preserved",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6JTT",
+      "Description": "Flow sequence without closing bracket",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6JWB",
+      "Description": "Tags for Block Objects",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6KGN",
+      "Description": "Anchor for empty node",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6LVF",
+      "Description": "Spec Example 6.13. Reserved Directives",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6M2F",
+      "Description": "Aliases in Explicit Block Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6PBE",
+      "Description": "Zero-indented sequences in explicit mapping keys",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6S55",
+      "Description": "Invalid scalar at the end of sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6SLA",
+      "Description": "Allowed characters in quoted mapping key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6VJK",
+      "Description": "Spec Example 2.15. Folded newlines are preserved for \u0022more indented\u0022 and blank lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6WLZ",
+      "Description": "Spec Example 6.18. Primary Tag Handle [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6WPF",
+      "Description": "Spec Example 6.8. Flow Folding [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6XDY",
+      "Description": "Two document start markers",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "6ZKB",
+      "Description": "Spec Example 9.6. Stream",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "735Y",
+      "Description": "Spec Example 8.20. Block Node Types",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "74H7",
+      "Description": "Tags in Implicit Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "753E",
+      "Description": "Block Scalar Strip [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7A4E",
+      "Description": "Spec Example 7.6. Double Quoted Lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7BMT",
+      "Description": "Node and Mapping Key Anchors [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7BUB",
+      "Description": "Spec Example 2.10. Node for \u201CSammy Sosa\u201D appears twice in this document",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7FWL",
+      "Description": "Spec Example 6.24. Verbatim Tags",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7LBH",
+      "Description": "Multiline double quoted implicit keys",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7MNF",
+      "Description": "Missing colon",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7T8X",
+      "Description": "Spec Example 8.10. Folded Lines - 8.13. Final Empty Lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7TMG",
+      "Description": "Comment in flow sequence before comma",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7W2P",
+      "Description": "Block Mapping with Missing Values",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7Z25",
+      "Description": "Bare document after document end marker",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "7ZZ5",
+      "Description": "Empty flow collections",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "82AN",
+      "Description": "Three dashes and content without space",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "87E4",
+      "Description": "Spec Example 7.8. Single Quoted Implicit Keys",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "8CWC",
+      "Description": "Plain mapping key ending with colon",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "8G76",
+      "Description": "Spec Example 6.10. Comment Lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "8KB6",
+      "Description": "Multiline plain flow mapping key without value",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "8MK2",
+      "Description": "Explicit Non-Specific Tag",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "8QBE",
+      "Description": "Block Sequence in Block Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "8UDB",
+      "Description": "Spec Example 7.14. Flow Sequence Entries",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "8XDJ",
+      "Description": "Comment in plain multiline value",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "8XYN",
+      "Description": "Anchor with unicode character",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "93JH",
+      "Description": "Block Mappings in Block Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "93WF",
+      "Description": "Spec Example 6.6. Line Folding [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "96L6",
+      "Description": "Spec Example 2.14. In the folded scalars, newlines become spaces",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "96NN/00",
+      "Description": "Leading tab content in literals",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "96NN/01",
+      "Description": "Leading tab content in literals",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "98YD",
+      "Description": "Spec Example 5.5. Comment Indicator",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9BXH",
+      "Description": "Multiline doublequoted flow mapping key without value",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9C9N",
+      "Description": "Wrong indented flow sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9CWY",
+      "Description": "Invalid scalar at the end of mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9DXL",
+      "Description": "Spec Example 9.6. Stream [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9FMG",
+      "Description": "Multi-level Mapping Indent",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9HCY",
+      "Description": "Need document footer before directives",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9J7A",
+      "Description": "Simple Mapping Indent",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9JBA",
+      "Description": "Invalid comment after end of flow sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9KAX",
+      "Description": "Various combinations of tags and anchors",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9KBC",
+      "Description": "Mapping starting at --- line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9MAG",
+      "Description": "Flow sequence with invalid comma at the beginning",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9MMA",
+      "Description": "Directive by itself with no document",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9MMW",
+      "Description": "Single Pair Implicit Entries",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9MQT/00",
+      "Description": "Scalar doc with \u0027...\u0027 in content",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9MQT/01",
+      "Description": "Scalar doc with \u0027...\u0027 in content",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9SA2",
+      "Description": "Multiline double quoted flow mapping key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9SHH",
+      "Description": "Spec Example 5.8. Quoted Scalar Indicators",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9TFX",
+      "Description": "Spec Example 7.6. Double Quoted Lines [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9U5K",
+      "Description": "Spec Example 2.12. Compact Nested Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9WXW",
+      "Description": "Spec Example 6.18. Primary Tag Handle",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "9YRD",
+      "Description": "Multiline Scalar at Top Level",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "A2M4",
+      "Description": "Spec Example 6.2. Indentation Indicators",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "A6F9",
+      "Description": "Spec Example 8.4. Chomping Final Line Break",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "A984",
+      "Description": "Multiline Scalar in Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "AB8U",
+      "Description": "Sequence entry that looks like two with wrong indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "AVM7",
+      "Description": "Empty Stream",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "AZ63",
+      "Description": "Sequence With Same Indentation as Parent Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "AZW3",
+      "Description": "Lookahead test cases",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "B3HG",
+      "Description": "Spec Example 8.9. Folded Scalar [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "B63P",
+      "Description": "Directive without document",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "BD7L",
+      "Description": "Invalid mapping after sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "BEC7",
+      "Description": "Spec Example 6.14. \u201CYAML\u201D directive",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "BF9H",
+      "Description": "Trailing comment in multiline plain scalar",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "BS4K",
+      "Description": "Comment between plain scalar lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "BU8L",
+      "Description": "Node Anchor and Tag on Seperate Lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "C2DT",
+      "Description": "Spec Example 7.18. Flow Mapping Adjacent Values",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "C2SP",
+      "Description": "Flow Mapping Key on two lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "C4HZ",
+      "Description": "Spec Example 2.24. Global Tags",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CC74",
+      "Description": "Spec Example 6.20. Tag Handles",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CFD4",
+      "Description": "Empty implicit key in single pair flow sequences",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CML9",
+      "Description": "Missing comma in flow",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CN3R",
+      "Description": "Various location of anchors in flow sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CPZ3",
+      "Description": "Doublequoted scalar starting with a tab",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CQ3W",
+      "Description": "Double quoted string without closing quote",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CT4Q",
+      "Description": "Spec Example 7.20. Single Pair Explicit Entry",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CTN5",
+      "Description": "Flow sequence with invalid extra comma",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CUP7",
+      "Description": "Spec Example 5.6. Node Property Indicators",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CVW2",
+      "Description": "Invalid comment after comma",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "CXX2",
+      "Description": "Mapping with anchor on document start line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "D49Q",
+      "Description": "Multiline single quoted implicit keys",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "D83L",
+      "Description": "Block scalar indicator order",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "D88J",
+      "Description": "Flow Sequence in Block Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "D9TU",
+      "Description": "Single Pair Block Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DBG4",
+      "Description": "Spec Example 7.10. Plain Characters",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DC7X",
+      "Description": "Various trailing tabs",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DE56/00",
+      "Description": "Trailing tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DE56/01",
+      "Description": "Trailing tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DE56/02",
+      "Description": "Trailing tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DE56/03",
+      "Description": "Trailing tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DE56/04",
+      "Description": "Trailing tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DE56/05",
+      "Description": "Trailing tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DFF7",
+      "Description": "Spec Example 7.16. Flow Mapping Entries",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DHP8",
+      "Description": "Flow Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK3J",
+      "Description": "Zero indented block scalar with line that looks like a comment",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK4H",
+      "Description": "Implicit key followed by newline",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK95/00",
+      "Description": "Tabs that look like indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK95/01",
+      "Description": "Tabs that look like indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK95/02",
+      "Description": "Tabs that look like indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK95/03",
+      "Description": "Tabs that look like indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK95/04",
+      "Description": "Tabs that look like indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK95/05",
+      "Description": "Tabs that look like indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK95/06",
+      "Description": "Tabs that look like indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK95/07",
+      "Description": "Tabs that look like indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DK95/08",
+      "Description": "Tabs that look like indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DMG6",
+      "Description": "Wrong indendation in Map",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "DWX9",
+      "Description": "Spec Example 8.8. Literal Content",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "E76Z",
+      "Description": "Aliases in Implicit Block Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "EB22",
+      "Description": "Missing document-end marker before directive",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "EHF6",
+      "Description": "Tags for Flow Objects",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "EW3V",
+      "Description": "Wrong indendation in mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "EX5H",
+      "Description": "Multiline Scalar at Top Level [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "EXG3",
+      "Description": "Three dashes and content without space [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "F2C7",
+      "Description": "Anchors and Tags",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "F3CP",
+      "Description": "Nested flow collections on one line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "F6MC",
+      "Description": "More indented lines at the beginning of folded block scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "F8F9",
+      "Description": "Spec Example 8.5. Chomping Trailing Lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "FBC9",
+      "Description": "Allowed characters in plain scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "FH7J",
+      "Description": "Tags on Empty Scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "FP8R",
+      "Description": "Zero indented block scalar",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "FQ7F",
+      "Description": "Spec Example 2.1. Sequence of Scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "FRK4",
+      "Description": "Spec Example 7.3. Completely Empty Flow Nodes",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "FTA2",
+      "Description": "Single block sequence with anchor and explicit document start",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "FUP4",
+      "Description": "Flow Sequence in Flow Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "G4RS",
+      "Description": "Spec Example 2.17. Quoted Scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "G5U8",
+      "Description": "Plain dashes in flow sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "G7JE",
+      "Description": "Multiline implicit keys",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "G992",
+      "Description": "Spec Example 8.9. Folded Scalar",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "G9HC",
+      "Description": "Invalid anchor in zero indented sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "GDY7",
+      "Description": "Comment that looks like a mapping key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "GH63",
+      "Description": "Mixed Block Mapping (explicit to implicit)",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "GT5M",
+      "Description": "Node anchor in sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "H2RW",
+      "Description": "Blank lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "H3Z8",
+      "Description": "Literal unicode",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "H7J7",
+      "Description": "Node anchor not indented",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "H7TQ",
+      "Description": "Extra words on %YAML directive",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "HM87/00",
+      "Description": "Scalars in flow start with syntax char",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "HM87/01",
+      "Description": "Scalars in flow start with syntax char",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "HMK4",
+      "Description": "Spec Example 2.16. Indentation determines scope",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "HMQ5",
+      "Description": "Spec Example 6.23. Node Properties",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "HRE5",
+      "Description": "Double quoted scalar with escaped single quote",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "HS5T",
+      "Description": "Spec Example 7.12. Plain Lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "HU3P",
+      "Description": "Invalid Mapping in plain scalar",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "HWV9",
+      "Description": "Document-end marker",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "J3BT",
+      "Description": "Spec Example 5.12. Tabs and Spaces",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "J5UC",
+      "Description": "Multiple Pair Block Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "J7PZ",
+      "Description": "Spec Example 2.26. Ordered Mappings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "J7VC",
+      "Description": "Empty Lines Between Mapping Elements",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "J9HZ",
+      "Description": "Spec Example 2.9. Single Document with Two Comments",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "JEF9/00",
+      "Description": "Trailing whitespace in streams",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "JEF9/01",
+      "Description": "Trailing whitespace in streams",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "JEF9/02",
+      "Description": "Trailing whitespace in streams",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "JHB9",
+      "Description": "Spec Example 2.7. Two Documents in a Stream",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "JKF3",
+      "Description": "Multiline unidented double quoted block key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "JQ4R",
+      "Description": "Spec Example 8.14. Block Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "JR7V",
+      "Description": "Question marks in scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "JS2J",
+      "Description": "Spec Example 6.29. Node Anchors",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "JTV5",
+      "Description": "Block Mapping with Multiline Scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "JY7Z",
+      "Description": "Trailing content that looks like a mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "K3WX",
+      "Description": "Colon and adjacent value after comment on next line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "K4SU",
+      "Description": "Multiple Entry Block Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "K527",
+      "Description": "Spec Example 6.6. Line Folding",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "K54U",
+      "Description": "Tab after document header",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "K858",
+      "Description": "Spec Example 8.6. Empty Scalar Chomping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "KH5V/00",
+      "Description": "Inline tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "KH5V/01",
+      "Description": "Inline tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "KH5V/02",
+      "Description": "Inline tabs in double quoted",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "KK5P",
+      "Description": "Various combinations of explicit block mappings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "KMK3",
+      "Description": "Block Submapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "KS4U",
+      "Description": "Invalid item after end of flow sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "KSS4",
+      "Description": "Scalars on --- line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "L24T/00",
+      "Description": "Trailing line of spaces",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "L24T/01",
+      "Description": "Trailing line of spaces",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "L383",
+      "Description": "Two scalar docs with trailing comments",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "L94M",
+      "Description": "Tags in Explicit Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "L9U5",
+      "Description": "Spec Example 7.11. Plain Implicit Keys",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "LE5A",
+      "Description": "Spec Example 7.24. Flow Nodes",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "LHL4",
+      "Description": "Invalid tag",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "LP6E",
+      "Description": "Whitespace After Scalars in Flow",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "LQZ7",
+      "Description": "Spec Example 7.4. Double Quoted Implicit Keys",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "LX3P",
+      "Description": "Implicit Flow Mapping Key on one line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "M29M",
+      "Description": "Literal Block Scalar",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "M2N8/00",
+      "Description": "Question mark edge cases",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "M2N8/01",
+      "Description": "Question mark edge cases",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "M5C3",
+      "Description": "Spec Example 8.21. Block Scalar Nodes",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "M5DY",
+      "Description": "Spec Example 2.11. Mapping between Sequences",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "M6YH",
+      "Description": "Block sequence indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "M7A3",
+      "Description": "Spec Example 9.3. Bare Documents",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "M7NX",
+      "Description": "Nested flow collections",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "M9B4",
+      "Description": "Spec Example 8.7. Literal Scalar",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MJS9",
+      "Description": "Spec Example 6.7. Block Folding",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MUS6/00",
+      "Description": "Directive variants",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MUS6/01",
+      "Description": "Directive variants",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MUS6/02",
+      "Description": "Directive variants",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MUS6/03",
+      "Description": "Directive variants",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MUS6/04",
+      "Description": "Directive variants",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MUS6/05",
+      "Description": "Directive variants",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MUS6/06",
+      "Description": "Directive variants",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MXS3",
+      "Description": "Flow Mapping in Block Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MYW6",
+      "Description": "Block Scalar Strip",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "MZX3",
+      "Description": "Non-Specific Tags on Scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "N4JP",
+      "Description": "Bad indentation in mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "N782",
+      "Description": "Invalid document markers in flow style",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "NAT4",
+      "Description": "Various empty or newline only quoted strings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "NB6Z",
+      "Description": "Multiline plain value with tabs on empty lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "NHX8",
+      "Description": "Empty Lines at End of Document",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "NJ66",
+      "Description": "Multiline plain flow mapping key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "NKF9",
+      "Description": "Empty keys in block and flow mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "NP9H",
+      "Description": "Spec Example 7.5. Double Quoted Line Breaks",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "P2AD",
+      "Description": "Spec Example 8.1. Block Scalar Header",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "P2EQ",
+      "Description": "Invalid sequene item on same line as previous item",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "P76L",
+      "Description": "Spec Example 6.19. Secondary Tag Handle",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "P94K",
+      "Description": "Spec Example 6.11. Multi-Line Comments",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "PBJ2",
+      "Description": "Spec Example 2.3. Mapping Scalars to Sequences",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "PRH3",
+      "Description": "Spec Example 7.9. Single Quoted Lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "PUW8",
+      "Description": "Document start on last line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "PW8X",
+      "Description": "Anchors on Empty Scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Q4CL",
+      "Description": "Trailing content after quoted value",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Q5MG",
+      "Description": "Tab at beginning of line followed by a flow mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Q88A",
+      "Description": "Spec Example 7.23. Flow Content",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Q8AD",
+      "Description": "Spec Example 7.5. Double Quoted Line Breaks [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Q9WF",
+      "Description": "Spec Example 6.12. Separation Spaces",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "QB6E",
+      "Description": "Wrong indented multiline quoted scalar",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "QF4Y",
+      "Description": "Spec Example 7.19. Single Pair Flow Mappings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "QLJ7",
+      "Description": "Tag shorthand used in documents but only defined in the first",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "QT73",
+      "Description": "Comment and document-end marker",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "R4YG",
+      "Description": "Spec Example 8.2. Block Indentation Indicator",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "R52L",
+      "Description": "Nested flow mapping sequence and mappings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "RHX7",
+      "Description": "YAML directive without document end marker",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "RLU9",
+      "Description": "Sequence Indent",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "RR7F",
+      "Description": "Mixed Block Mapping (implicit to explicit)",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "RTP8",
+      "Description": "Spec Example 9.2. Document Markers",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "RXY3",
+      "Description": "Invalid document-end marker in single quoted string",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "RZP5",
+      "Description": "Various Trailing Comments [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "RZT7",
+      "Description": "Spec Example 2.28. Log File",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "S3PD",
+      "Description": "Spec Example 8.18. Implicit Block Mapping Entries",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "S4GJ",
+      "Description": "Invalid text after block scalar indicator",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "S4JQ",
+      "Description": "Spec Example 6.28. Non-Specific Tags",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "S4T7",
+      "Description": "Document with footer",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "S7BG",
+      "Description": "Colon followed by comma",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "S98Z",
+      "Description": "Block scalar with more spaces than first content line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "S9E8",
+      "Description": "Spec Example 5.3. Block Structure Indicators",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SBG9",
+      "Description": "Flow Sequence in Flow Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SF5V",
+      "Description": "Duplicate YAML directive",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SKE5",
+      "Description": "Anchor before zero indented sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SM9W/00",
+      "Description": "Single character streams",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SM9W/01",
+      "Description": "Single character streams",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SR86",
+      "Description": "Anchor plus Alias",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SSW6",
+      "Description": "Spec Example 7.7. Single Quoted Characters [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SU5Z",
+      "Description": "Comment without whitespace after doublequoted scalar",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SU74",
+      "Description": "Anchor and alias as mapping key",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SY6V",
+      "Description": "Anchor before sequence entry on same line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "SYW4",
+      "Description": "Spec Example 2.2. Mapping Scalars to Scalars",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "T26H",
+      "Description": "Spec Example 8.8. Literal Content [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "T4YY",
+      "Description": "Spec Example 7.9. Single Quoted Lines [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "T5N4",
+      "Description": "Spec Example 8.7. Literal Scalar [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "T833",
+      "Description": "Flow mapping missing a separating comma",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "TD5N",
+      "Description": "Invalid scalar after sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "TE2A",
+      "Description": "Spec Example 8.16. Block Mappings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "TL85",
+      "Description": "Spec Example 6.8. Flow Folding",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "TS54",
+      "Description": "Folded Block Scalar",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "U3C3",
+      "Description": "Spec Example 6.16. \u201CTAG\u201D directive",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "U3XV",
+      "Description": "Node and Mapping Key Anchors",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "U44R",
+      "Description": "Bad indentation in mapping (2)",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "U99R",
+      "Description": "Invalid comma in tag",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "U9NS",
+      "Description": "Spec Example 2.8. Play by Play Feed from a Game",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "UDM2",
+      "Description": "Plain URL in flow mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "UDR7",
+      "Description": "Spec Example 5.4. Flow Collection Indicators",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "UGM3",
+      "Description": "Spec Example 2.27. Invoice",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "UKK6/00",
+      "Description": "Syntax character edge cases",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "UKK6/01",
+      "Description": "Syntax character edge cases",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "UKK6/02",
+      "Description": "Syntax character edge cases",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "UT92",
+      "Description": "Spec Example 9.4. Explicit Documents",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "UV7Q",
+      "Description": "Legal tab after indentation",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "V55R",
+      "Description": "Aliases in Block Sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "V9D5",
+      "Description": "Spec Example 8.19. Compact Block Mappings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "VJP3/00",
+      "Description": "Flow collections over many lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "VJP3/01",
+      "Description": "Flow collections over many lines",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "W42U",
+      "Description": "Spec Example 8.15. Block Sequence Entry Types",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "W4TN",
+      "Description": "Spec Example 9.5. Directives Documents",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "W5VH",
+      "Description": "Allowed characters in alias",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "W9L4",
+      "Description": "Literal block scalar with more spaces in first line",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "WZ62",
+      "Description": "Spec Example 7.2. Empty Content",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "X38W",
+      "Description": "Aliases in Flow Objects",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "X4QW",
+      "Description": "Comment without whitespace after block scalar indicator",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "X8DW",
+      "Description": "Explicit key and value seperated by comment",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "XLQ9",
+      "Description": "Multiline scalar that looks like a YAML directive",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "XV9V",
+      "Description": "Spec Example 6.5. Empty Lines [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "XW4D",
+      "Description": "Various Trailing Comments",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y2GN",
+      "Description": "Anchor with colon in the middle",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/000",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/001",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/002",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/003",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/004",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/005",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/006",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/007",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/008",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/009",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Y79Y/010",
+      "Description": "Tabs in various contexts",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "YD5X",
+      "Description": "Spec Example 2.5. Sequence of Sequences",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "YJV2",
+      "Description": "Dash in flow sequence",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Z67P",
+      "Description": "Spec Example 8.21. Block Scalar Nodes [1.3]",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "Z9M4",
+      "Description": "Spec Example 6.22. Global Tag Prefix",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "ZCZ6",
+      "Description": "Invalid mapping in plain single line value",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "ZF4X",
+      "Description": "Spec Example 2.6. Mapping of Mappings",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "ZH7C",
+      "Description": "Anchors in Mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "ZK9H",
+      "Description": "Nested top level flow mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "ZL4Z",
+      "Description": "Invalid nested mapping",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "ZVH3",
+      "Description": "Wrong indented sequence item",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "ZWK4",
+      "Description": "Key with anchor after missing explicit mapping value",
+      "Status": "pass",
+      "Detail": null
+    },
+    {
+      "Id": "ZXT5",
+      "Description": "Implicit key followed by newline and adjacent value",
+      "Status": "pass",
+      "Detail": null
+    }
+  ]
+}
