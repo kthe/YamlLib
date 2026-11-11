@@ -135,6 +135,16 @@ public sealed class YamlParserTests
         Assert.NotNull(YamlNode.Parse(yaml, maxDepth: 128));
     }
 
+    [Fact]
+    public void EnforcesMaximumInputLength()
+    {
+        var exception = Assert.Throws<YamlException>(
+            () => YamlNode.Parse("key: value", maxInputLength: 8));
+
+        Assert.Contains("maximum length of 8", exception.Message, StringComparison.Ordinal);
+        Assert.NotNull(YamlNode.Parse("key: value", maxInputLength: 10));
+    }
+
     private static string? ScalarValue(string yaml) =>
         ((YamlScalar)YamlNode.Parse(yaml)!["v"]!).Value;
 

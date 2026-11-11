@@ -10,15 +10,26 @@ namespace YamlLib;
 public static class YamlParser
 {
     public const int DefaultMaxDepth = 256;
+    public const int DefaultMaxInputLength = 16 * 1024 * 1024;
 
     /// <summary>
     /// Parses <paramref name="yaml"/>. Struct handlers are specialized by the JIT, so their calls are not virtual.
     /// </summary>
-    public static void Parse<THandler>(string yaml, ref THandler handler, int maxDepth = DefaultMaxDepth)
+    public static void Parse<THandler>(
+        string yaml,
+        ref THandler handler,
+        int maxDepth = DefaultMaxDepth,
+        int maxInputLength = DefaultMaxInputLength)
         where THandler : IYamlEventHandler
     {
         YamlGuard.ThrowIfNull(yaml);
         YamlGuard.ThrowIfLessThan(maxDepth, 1);
+        YamlGuard.ThrowIfLessThan(maxInputLength, 1);
+        if (yaml.Length > maxInputLength)
+        {
+            throw new YamlException($"The input exceeds the maximum length of {maxInputLength} characters.");
+        }
+
         var parser = new YamlParserCore<THandler>(yaml, handler, maxDepth);
         try
         {

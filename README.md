@@ -35,11 +35,14 @@ of benchmark consumers only.
 
 ### Conformance
 
-The parser was verified against the official
-[yaml-test-suite](https://github.com/yaml/yaml-test-suite) (release `data-2022-01-17`):
-all **308/308** valid inputs produce the expected event streams, and all **94/94**
-invalid inputs are rejected. Errors are `YamlException` (a `FormatException`) with a
-1-based `Line` and `Column`.
+The repository's historical release-preparation notes report a run against
+[yaml-test-suite](https://github.com/yaml/yaml-test-suite) release
+`data-2022-01-17`, but the original machine-readable result is not committed.
+Treat the old 308-valid/94-invalid count as unverified until the compatibility
+report is regenerated. [Compatibility status](docs/compatibility.md) separates
+verified unit-test evidence, known limitations, and the remaining suite work.
+Errors are `YamlException` (a `FormatException`) with a 1-based `Line` and
+`Column`.
 
 Supported: block and flow collections, all scalar styles (plain, single/double quoted
 with every escape, literal/folded with chomping and indentation indicators), anchors
@@ -77,7 +80,8 @@ Aliases keep object identity when deserializing; cycles are rejected when serial
 
 `YamlSerializerOptions` controls `PropertyNamingPolicy` (camel-case by default),
 `PropertyNameCaseInsensitive`, `IgnoreUnknownProperties`, `OmitNullValues` and
-`MaxDepth`. `[YamlPropertyName("â€¦")]` and `[YamlIgnore]` override per member.
+`MaxDepth`. `MaxInputLength` defaults to 16 Mi UTF-16 characters.
+`[YamlPropertyName("...")]` and `[YamlIgnore]` override per member.
 Duplicate keys and unknown properties are errors by default. Reader/writer
 overloads leave the supplied reader/writer open. Empty/null documents deserialize
 to null for reference types.
@@ -179,8 +183,9 @@ Ensure settings are copied/published with your app:
 - Empty/complex keys, keys containing `:`, merge keys (`<<`), and alias references
   are rejected. Use ordinary nested mappings for configuration. These restrictions
   do not apply to general `YamlSerializer` serialization.
-- Configuration nesting is limited to 64 levels. This is not an untrusted-input
-  sandbox; apply appropriate size limits to externally supplied files.
+- Configuration nesting is limited to 64 levels and input defaults to 4 Mi UTF-16
+  characters. Configure `YamlConfigurationSource.MaxInputLength` for a lower
+  application-specific bound. See [untrusted-input guidance](SECURITY.md).
 - Invalid files fail explicitly with file context. Reload errors follow standard
   `FileConfigurationProvider` behavior; configure `OnLoadException` on a source if
   your application needs a custom error policy.
@@ -195,7 +200,18 @@ $env:DOTNET_ENVIRONMENT = "Development"
 dotnet run --project samples\YamlLib.Demo -c Release -- --App:Port=9000
 ```
 
+Public package policy and validation details are in [compatibility](docs/compatibility.md),
+[releasing](docs/releasing.md), [support](SUPPORT.md), and [security](SECURITY.md).
+
 ## Performance
+
+Benchmark results are workload-specific, not feature-equivalence claims. The latest
+independent ShortRun reports for both implementations use the same .NET 10 toolchain
+and exact 30 native YAML cases. Their timing intervals overlap in all 30 cases, so
+there is no defensible timing winner in that run. YamlLib allocated less in all 30
+matched cases. Control drift reached 16.72%, so longer idle-machine runs are required
+before publishing timing claims. Timing and allocation are reported separately; no
+weighted score is used.
 
 YamlLib1 and YamlLib2 read the same YAML fixture files from
 `C:\temp77\perf`. The benchmark source is mirrored byte-for-byte; each project

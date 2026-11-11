@@ -8,6 +8,7 @@
     <Title>YamlLib</Title>
     <PackageTags>yaml;parser;serializer;configuration</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Preview package. See the repository release notes and compatibility report before production use.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>

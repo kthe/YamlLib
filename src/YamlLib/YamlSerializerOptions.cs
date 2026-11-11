@@ -21,6 +21,9 @@ public sealed class YamlSerializerOptions
 
     /// <summary>Maximum object nesting depth for reading and writing.</summary>
     public int MaxDepth { get; init; } = 64;
+
+    /// <summary>Maximum number of UTF-16 characters accepted by deserialization operations.</summary>
+    public int MaxInputLength { get; init; } = YamlParser.DefaultMaxInputLength;
 }
 
 /// <summary>Overrides the YAML key used for a property.</summary>

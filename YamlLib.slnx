@@ -10,6 +10,8 @@
     <Project Path="src/YamlLib/YamlLib.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/YamlLib.AotSmoke/YamlLib.AotSmoke.csproj" />
+    <Project Path="tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj" />
     <Project Path="tests/YamlLib.Tests/YamlLib.Tests.csproj" />
   </Folder>
 </Solution>

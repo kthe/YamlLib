@@ -21,6 +21,7 @@ public sealed class YamlSerializer
     {
         YamlGuard.ThrowIfNull(options);
         YamlGuard.ThrowIfLessThan(options.MaxDepth, 1);
+        YamlGuard.ThrowIfLessThan(options.MaxInputLength, 1);
         Options = options;
         cache = new YamlTypeCache(options);
     }
@@ -161,7 +162,11 @@ public sealed class YamlSerializer
         var recorder = new YamlTokenRecorder(yaml);
         try
         {
-            YamlParser.Parse(yaml, ref recorder, (Options.MaxDepth * 2) + 8);
+            YamlParser.Parse(
+                yaml,
+                ref recorder,
+                maxDepth: (Options.MaxDepth * 2) + 8,
+                maxInputLength: Options.MaxInputLength);
         }
         catch
         {
