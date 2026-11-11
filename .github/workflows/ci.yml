@@ -36,6 +36,8 @@ jobs:
         with:
           dotnet-version: 11.0.x
       - run: dotnet build YamlLib.slnx -c Release
+      - run: dotnet build fuzz/YamlLib.Fuzz/YamlLib.Fuzz.csproj -c Release
+      - run: dotnet build tools/YamlTestSuiteRunner/YamlTestSuiteRunner.csproj -c Release
       - run: dotnet pack src/YamlLib/YamlLib.csproj -c Release --no-build -o artifacts/packages
       - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release --no-build -o artifacts/packages
       - run: dotnet publish tests/YamlLib.AotSmoke/YamlLib.AotSmoke.csproj -c Release -r linux-x64

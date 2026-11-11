@@ -1,68 +1,26 @@
 # YamlLib
 
-This repository contains the release-preparation snapshot of YamlLib. The
-[release readiness report](artifacts/release-readiness-20261111.md) records the
-measured package comparison and remaining public-release work.
+A YAML parser, mutable document model, forward-only writer, object serializer, and
+`Microsoft.Extensions.Configuration` provider for .NET.
 
-A YAML 1.2 parser, writer, and serializer with an additive YAML file provider for
-.NET configuration. The packages target `netstandard2.0`, `net10.0`, and `net11.0`.
-The .NET Standard asset is the fallback for .NET Framework 4.8; the two modern
-targets provide runtime-specific builds.
+YamlLib targets `netstandard2.0`, `net10.0`, and `net11.0`. It is being prepared
+for a future public NuGet release; no package is published yet.
 
-| Project | Purpose |
-| --- | --- |
-| `src/YamlLib` | Native YAML parser, writer, DOM, object serializer, and configuration flattener |
-| `src/YamlLib.Configuration` | `Microsoft.Extensions.Configuration` YAML file provider |
-| `samples/YamlLib.Demo` | Console app using the generic host, YAML options, serializer and DOM |
-| `tests/YamlLib.Tests` | Unit and integration tests, including physical file reload |
-| `benchmarks/YamlLib.Benchmarks` | BenchmarkDotNet parsing, writing, and configuration benchmarks |
+## Why consider it?
 
-Building all targets requires the .NET 11 SDK. The production libraries do not
-reference a third-party YAML parser. The `netstandard2.0` asset uses compatibility
-packages including `System.Text.Json`; modern assets use the framework libraries.
-YamlDotNet, SharpYaml, and NetEscapades.Configuration.Yaml are comparison dependencies
-of benchmark consumers only.
-
-## Architecture
-
-| Layer | Type | Notes |
-| --- | --- | --- |
-| Events | `YamlParser.Parse(text, ref handler)` + `IYamlEventHandler` | Single-pass recursive-descent parser over a `string`; struct handlers are specialized by the JIT, values are passed as spans, and nothing is allocated per event |
-| DOM | `YamlNode`, `YamlMapping`, `YamlSequence`, `YamlScalar` | Ordered, editable tree; anchors/aliases resolve to shared nodes |
-| Writer | `YamlWriter` | Forward-only block-style writer on a pooled buffer; picks plain, quoted or literal styles so output round-trips |
-| Objects | `YamlSerializer` | Records events into a pooled token buffer, then binds with compiled, cached accessors |
-| Configuration | `YamlFlattener` | Streams events straight into the `App:Hosts:0` configuration dictionary |
-
-### Conformance
-
-The repository's historical release-preparation notes report a run against
-[yaml-test-suite](https://github.com/yaml/yaml-test-suite) release
-`data-2022-01-17`, but the original machine-readable result is not committed.
-Treat the old 308-valid/94-invalid count as unverified until the compatibility
-report is regenerated. [Compatibility status](docs/compatibility.md) separates
-verified unit-test evidence, known limitations, and the remaining suite work.
-Errors are `YamlException` (a `FormatException`) with a 1-based `Line` and
-`Column`.
-
-Supported: block and flow collections, all scalar styles (plain, single/double quoted
-with every escape, literal/folded with chomping and indentation indicators), anchors
-and aliases, tags (`!`, `!!`, `!<â€¦>`, `%TAG` handles), complex/explicit keys,
-multiple documents, `%YAML`/`%TAG` directives, comments, BOM, CRLF. Plain scalars
-are resolved with the YAML 1.2 core schema (`null`/`~`, `true`/`false`, decimal,
-`0x`/`0o` integers, floats, `.inf`/`.nan`). Nesting depth is limited (default 256 for
-the parser, 64 for objects and configuration).
-
-## General YAML
+- Single-pass event parser with span-based handler callbacks.
+- DOM, writer, and object serialization in one package.
+- YAML configuration files alongside normal JSON configuration.
+- Explicit depth and input-size limits for untrusted input.
+- No production dependency on another YAML library.
+- Reproducible correctness, package, AOT, fuzz-smoke, and benchmark commands below.
 
 ```csharp
 using YamlLib;
 
-var yaml = new YamlSerializer(); // Reuse: type metadata is cached per instance.
-var text = yaml.Serialize(new Settings { Name = "Example", Port = 8080 });
-var settings = yaml.Deserialize<Settings>(text);
-await yaml.WriteFileAsync("settings.yaml", settings);
-var loaded = await yaml.ReadFileAsync<Settings>("settings.yaml");
-var many = yaml.DeserializeAll<Settings>("name: a\n---\nname: b\n");
+var serializer = new YamlSerializer();
+var text = serializer.Serialize(new Settings { Name = "Example", Port = 8080 });
+var settings = serializer.Deserialize<Settings>(text);
 
 public sealed class Settings
 {
@@ -71,62 +29,73 @@ public sealed class Settings
 }
 ```
 
+## Capability gaps and trade-offs
+
+YamlLib is not a drop-in replacement for YamlDotNet. This table intentionally
+emphasizes capabilities established libraries expose that YamlLib does not yet have.
+
+| Capability | YamlLib | YamlDotNet | Status |
+| --- | --- | --- | --- |
+| Block/flow parsing, scalar styles, anchors, aliases, tags, directives, multi-document streams | Yes | Yes | Verified for YamlLib by the pinned YAML Test Suite command below |
+| Object serialization/deserialization | Yes, fixed built-in conventions | Yes, extensively configurable | Partial |
+| Custom scalar/type converters | No public converter extension API | `IYamlTypeConverter` and builder registration | Gap |
+| Naming conventions | Camel case or unchanged names | Multiple built-in conventions and custom conventions | Gap |
+| Custom object factories/type inspectors/node serializers | No public extension pipeline | Builder extension points | Gap |
+| Tag-to-CLR type mappings | No | Builder tag mappings | Gap |
+| Emit anchors, aliases, tags, and complex mapping keys | Low-level parser reads them; current writer does not emit them | Representation/event APIs can emit them | Gap |
+| Preserve comments and original source formatting | No | Event APIs expose more syntax, but semantic serialization is not a full source-preserving editor | Limitation in both workflows |
+| Configuration provider | Included in `YamlLib.Configuration` | Available through ecosystem packages | Different packaging |
+| Native AOT/trimming | Parser and DOM smoke-tested; object serializer not claimed AOT-safe | Not evaluated by this repository | Partial/unverified |
+| Ecosystem and production history | New preview | Mature and widely used | Gap |
+
+Use YamlDotNet when its extension pipeline, tag mappings, converters, richer emitting,
+or mature ecosystem are required. Use YamlLib only when its documented surface and
+limitations fit the application.
+
+## APIs
+
+| Layer | Main API | Notes |
+| --- | --- | --- |
+| Events | `YamlParser.Parse` + `IYamlEventHandler` | Allocation-light callbacks over spans |
+| DOM | `YamlNode`, `YamlMapping`, `YamlSequence`, `YamlScalar` | Ordered editable tree; aliases resolve to shared nodes |
+| Writer | `YamlWriter` | Forward-only block-style writer |
+| Objects | `YamlSerializer` | Cached metadata and compiled accessors |
+| Configuration | `YamlFlattener` / `YamlLib.Configuration` | Flattens to `Section:Child:0` keys |
+
+### Object serialization
+
 The serializer supports classes, structs, records/constructor binding, public
-properties and fields, primitives, `decimal`, enums (including `[Flags]`), nullable
-types, `Guid`, `DateTime(Offset)`, `DateOnly`/`TimeOnly`, `TimeSpan`, `Uri`, arrays,
-lists, sets, dictionaries, the common collection interfaces, `object` (untyped
-`Dictionary<string, object?>`/`List<object?>`/scalars) and `YamlNode` members.
-Aliases keep object identity when deserializing; cycles are rejected when serializing.
+properties and fields, primitives, `decimal`, enums, nullable types, `Guid`,
+`DateTime(Offset)`, `DateOnly`/`TimeOnly`, `TimeSpan`, `Uri`, arrays, lists, sets,
+dictionaries, common collection interfaces, `object`, and `YamlNode` members.
 
-`YamlSerializerOptions` controls `PropertyNamingPolicy` (camel-case by default),
-`PropertyNameCaseInsensitive`, `IgnoreUnknownProperties`, `OmitNullValues` and
-`MaxDepth`. `MaxInputLength` defaults to 16 Mi UTF-16 characters.
-`[YamlPropertyName("...")]` and `[YamlIgnore]` override per member.
-Duplicate keys and unknown properties are errors by default. Reader/writer
-overloads leave the supplied reader/writer open. Empty/null documents deserialize
-to null for reference types.
+```csharp
+var serializer = new YamlSerializer(new YamlSerializerOptions
+{
+    PropertyNamingPolicy = null,
+    PropertyNameCaseInsensitive = true,
+    MaxDepth = 64,
+    MaxInputLength = 1024 * 1024,
+});
+```
 
-### DOM and low-level APIs
+Unknown properties and duplicate keys fail by default. Aliases preserve object
+identity during deserialization. Serialization rejects cycles.
+
+### DOM and event parsing
 
 ```csharp
 var root = (YamlMapping)YamlNode.Parse(File.ReadAllText("app.yaml"))!;
 root.Remove("obsolete");
 ((YamlSequence)root["hosts"]!).Add(new YamlScalar("example.com"));
 File.WriteAllText("app.yaml", root.ToYaml());
-
-using var writer = new YamlWriter(Console.Out);
-writer.WriteStartMapping();
-writer.WritePropertyName("port");
-writer.WriteNumberValue(8080);
-writer.WriteEndMapping();
 ```
 
-For maximum throughput implement `IYamlEventHandler` on a struct and call
-`YamlParser.Parse(text, ref handler)`.
+The parser defaults to 256 nested levels and 16 Mi UTF-16 characters. Object
+serialization defaults to 64 levels. Limit encoded bytes at the file/request boundary
+as well; character limits apply after decoding.
 
-Limitations: the writer emits block style only, and the DOM writer does not emit
-tags, anchors or non-scalar keys (shared alias nodes are written out in full).
-Comments and formatting are not preserved; this is semantic serialization, not a
-round-trip editor.
-
-File writes overwrite existing files; they are not atomic. Async helpers perform
-asynchronous file I/O but buffer the document as a string; YAML parsing/emitting
-itself is synchronous. File, parsing, and cancellation errors propagate to callers.
-
-`YamlFlattener.Flatten(TextReader)` also exposes the configuration-oriented streaming
-mapping reader without requiring the configuration library.
-
-## YAML configuration files alongside JSON
-
-```yaml
-# appsettings.yaml
-App:
-  Name: Example
-  Port: 8080
-  Hosts:
-    - localhost
-    - example.com
-```
+### Configuration
 
 ```csharp
 using Microsoft.Extensions.Configuration;
@@ -134,204 +103,125 @@ using YamlLib.Configuration;
 
 var configuration = new ConfigurationBuilder()
     .SetBasePath(AppContext.BaseDirectory)
-    .AddYamlAppSettings("Development", optional: false)
+    .AddJsonFile("appsettings.json", optional: true)
+    .AddYamlFile("appsettings.yaml", optional: false, reloadOnChange: true)
     .AddEnvironmentVariables()
-    .AddCommandLine(args)
     .Build();
-
-Console.WriteLine(configuration["App:Hosts:0"]);
 ```
 
-`AddYamlAppSettings` adds `appsettings.yaml` and optional
-`appsettings.{Environment}.yaml`. It leaves JSON sources in place. When matching JSON
-appsettings sources already exist, each YAML source is inserted after its JSON
-counterpart, leaving environment variables and command-line sources later in the
-precedence order. The base YAML file is optional by default; pass `optional: false`
-to require it. Reload-on-change defaults to true.
+`AddYamlAppSettings(environmentName)` adds conventional base and environment YAML
+files after matching JSON sources. Configuration input is limited to 64 levels and
+4 Mi UTF-16 characters by default. The configuration dialect requires one mapping
+document and rejects aliases, merge keys, complex/empty keys, and duplicate keys.
 
-For any file name, use `AddYamlFile` exactly as you would use `AddJsonFile` or
-`AddIniFile`. Both `.yaml` and `.yml` work:
+## Reproduce the checks
 
-```csharp
-builder.Configuration.AddYamlFile("app.config.yaml", optional: true, reloadOnChange: true);
-builder.Configuration.AddYamlFile("config.local.yml", optional: true, reloadOnChange: true);
+Run commands from the repository root. Building all target frameworks requires the
+.NET 11 SDK. PowerShell scripts work with PowerShell 7 on Windows, Linux, and macOS.
+
+### Unit, integration, and public API tests
+
+```powershell
+dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f net10.0
+dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f net11.0
+dotnet test tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj -c Release
 ```
 
-`AddYamlFile` appends a provider, so a later provider wins on duplicate keys. Custom
-file providers and source configuration callbacks are supported. Options binding,
-`IOptionsMonitor<T>`, and ASP.NET Core use the standard .NET configuration APIs.
+### YAML Test Suite
 
-Ensure settings are copied/published with your app:
-
-```xml
-<ItemGroup>
-  <None Update="appsettings*.yaml;app.config.yaml;config.local.yml"
-        CopyToOutputDirectory="PreserveNewest"
-        CopyToPublishDirectory="PreserveNewest" />
-</ItemGroup>
+```powershell
+./tools/Run-YamlTestSuite.ps1
 ```
 
-### Configuration dialect
+The script clones the pinned `yaml-test-suite` commit
+`6e6c296ae9c9d2d5c4134b4b64d01b29ac19ff6f`, runs every recursive `in.yaml`
+case, and writes a per-case JSON report to
+`artifacts/yaml-test-suite-results.local.json`. The checked-in
+[latest result](artifacts/yaml-test-suite-results.json) contains 402 passes,
+0 failures, and 0 unsupported parser cases. Stream markers and explicit document
+marker flags are normalized because `IYamlEventHandler` exposes document events,
+not those two presentation details. Writer and configuration limitations are
+separate from this parser suite.
 
-- One document with a mapping root; empty/null documents are empty configuration.
-- Nested maps and sequences flatten to `App:Hosts:0` keys.
-- Case-insensitive keys, like other .NET configuration providers.
-- Scalar text is preserved (e.g. `08080`); the .NET binder performs type conversions.
-- Plain YAML nulls become null; quoted `"null"` and empty strings remain strings.
-- Empty maps/sequences yield a null section marker, not a typed collection value.
-- Duplicate keys (including duplicate containers) are errors.
-- Empty/complex keys, keys containing `:`, merge keys (`<<`), and alias references
-  are rejected. Use ordinary nested mappings for configuration. These restrictions
-  do not apply to general `YamlSerializer` serialization.
-- Configuration nesting is limited to 64 levels and input defaults to 4 Mi UTF-16
-  characters. Configure `YamlConfigurationSource.MaxInputLength` for a lower
-  application-specific bound. See [untrusted-input guidance](SECURITY.md).
-- Invalid files fail explicitly with file context. Reload errors follow standard
-  `FileConfigurationProvider` behavior; configure `OnLoadException` on a source if
-  your application needs a custom error policy.
+### Fuzz smoke and full fuzzing
 
-## Build and run
+```powershell
+dotnet build fuzz/YamlLib.Fuzz/YamlLib.Fuzz.csproj -c Release
+dotnet fuzz/YamlLib.Fuzz/bin/Release/net11.0/YamlLib.Fuzz.dll fuzz/seeds/mapping.yaml
+```
+
+For coverage-guided fuzzing, install `SharpFuzz.CommandLine` and AFL++ and follow
+[SECURITY.md](SECURITY.md). A successful seed smoke is not a fuzz-coverage claim.
+
+### Trimming and Native AOT
+
+```powershell
+dotnet publish tests/YamlLib.AotSmoke/YamlLib.AotSmoke.csproj -c Release -r win-x64
+./tests/YamlLib.AotSmoke/bin/Release/net11.0/win-x64/publish/YamlLib.AotSmoke.exe
+```
+
+Use `linux-x64` or `osx-x64` on those platforms. This validates parser and DOM paths,
+not arbitrary object serialization.
+
+### Package validation
 
 ```powershell
 dotnet build YamlLib.slnx -c Release
-dotnet test tests\YamlLib.Tests\YamlLib.Tests.csproj -c Release
-dotnet run --project samples\YamlLib.Demo -c Release
-$env:DOTNET_ENVIRONMENT = "Development"
-dotnet run --project samples\YamlLib.Demo -c Release -- --App:Port=9000
+dotnet pack src/YamlLib/YamlLib.csproj -c Release -o artifacts/packages
+dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages
+dotnet list YamlLib.slnx package --vulnerable --include-transitive
 ```
 
-Public package policy and validation details are in [compatibility](docs/compatibility.md),
-[releasing](docs/releasing.md), [support](SUPPORT.md), and [security](SECURITY.md).
+Pack creates local `.nupkg` and `.snupkg` files with package validation enabled.
+The manual **Prepare release packages** workflow performs the same preparation and
+uploads artifacts for inspection. It does not publish to NuGet.
 
-## Performance
+## Reproducible YamlLib vs YamlDotNet benchmarks
 
-Benchmark results are workload-specific, not feature-equivalence claims. The latest
-independent ShortRun reports for both implementations use the same .NET 10 toolchain
-and exact 30 native YAML cases. Their timing intervals overlap in all 30 cases, so
-there is no defensible timing winner in that run. YamlLib allocated less in all 30
-matched cases. Control drift reached 16.72%, so longer idle-machine runs are required
-before publishing timing claims. Timing and allocation are reported separately; no
-weighted score is used.
+The benchmark project references YamlDotNet only as a comparison dependency. Both
+libraries parse the same YAML text and write an already-parsed document. Setup checks
+semantic fingerprints before timing. Parsing and writing are reported separately,
+and BenchmarkDotNet reports time and allocation separately.
 
-YamlLib1 and YamlLib2 read the same YAML fixture files from
-`C:\temp77\perf`. The benchmark source is mirrored byte-for-byte; each project
-uses its own native YAML adapter. Generate the fixture set once from YamlLib1:
+| Complexity | Scenarios | Small | Medium | Large |
+| --- | --- | ---: | ---: | ---: |
+| Simple/common | Minimal API, appsettings | 1 repeated item | 10 items | 50 items |
+| Complex/nested | Services, mixed typed values, synthetic ISA-95/B2MML | 1 repeated item | 10 items | 50 items |
+
+This produces 15 fixtures and 60 measured cases: YamlLib and YamlDotNet, parse and
+write, across five scenarios and three sizes. Fixtures are deterministically generated
+into ignored repository-local artifacts and verified by byte length and SHA-256.
+
+Fast functional smoke:
 
 ```powershell
-C:\Code\yaml_lib\tools\Generate-Shared-YamlCorpus.ps1
+./tools/Run-Public-Benchmarks.ps1 -Job Dry
 ```
 
-The corpus contains 15 YAML files: five workload types at each of three sizes.
-Small, Medium, and Large scale the repeated records to exactly 1, 10, and 50.
-Workloads are a minimal service, appsettings-style configuration, a service list,
-mixed scalar/nested values, and synthetic ISA-95/B2MML production schedules. The
-manifest records each file's item count, byte length, and SHA-256. YamlDotNet 18.1.0
-generates the canonical fixtures once; both suites then read those same files.
-The B2MML data is synthetic, not a normative conformance fixture.
-
-The measured methods are YAML parse and write in each library and YamlDotNet.
-Setup verifies that all three implementations parse and write each fixture to the
-same semantic fingerprint before timing. Corpus loading, hashing, and setup are
-outside measured methods. MemoryDiagnoser records allocations and GC activity.
-YamlDotNet is a benchmark-only dependency; neither production library references it.
-
-Run either project independently with the standard BenchmarkDotNet CLI. Each
-project writes its own reports under its own `BenchmarkDotNet.Artifacts` folder:
+Timing evidence:
 
 ```powershell
-# From C:\Code\yaml_lib
-dotnet run -c Release --project benchmarks\YamlLib.Benchmarks -- --filter '*' --job dry -i
-
-# From C:\Code\yaml_lib2
-dotnet run -c Release --project benchmarks\YamlLib.Benchmarks -- --filter '*' --job dry -i
+./tools/Run-Public-Benchmarks.ps1 -Job Short
 ```
 
-After each completed run, its benchmark app also atomically publishes the
-BenchmarkDotNet CSV to `C:\temp77\perf\results\lib1_latest.csv` or
-`lib2_latest.csv`, with metadata recording the corpus and report hashes. These
-are separate files, so either project can be run at any time without overwriting
-the competitor's latest result.
+Reports are written under `artifacts/public-benchmarks/results`. Dry results prove
+only that the full matrix runs; never use Dry timings as performance evidence.
+ShortRun is useful directional evidence, but stable public claims should use a quiet
+machine and a longer BenchmarkDotNet job. Do not publish a single aggregate score.
 
-The same commands can be started independently; both default to the shared
-`C:\temp77\perf` fixtures. To compare timings fairly, run on the same machine under
-similar idle conditions rather than running both timing jobs simultaneously.
-`--brief` is not a BenchmarkDotNet option; use `--job dry` for a quick smoke run
-or `--job short` for the 3-iteration ShortRun.
+CI builds the benchmark project but intentionally does not run noisy timing jobs.
 
-An optional PowerShell helper verifies the mirrored source and fixture hashes,
-runs both BenchmarkDotNet projects sequentially, and creates paired CSV reports.
-You can also run each project independently with the commands above, then compare
-their latest matching BenchmarkDotNet results without rerunning either:
+## Current limitations
 
-```powershell
-.\tools\Run-And-Compare-Benchmarks.ps1
-.\tools\Run-And-Compare-Benchmarks.ps1 -CompareExistingResults
-```
+- The writer emits block style only.
+- The DOM writer does not emit tags, anchors, aliases, or complex mapping keys.
+- Comments and original formatting are not preserved.
+- File writes overwrite existing files and are not atomic.
+- Parsing and emitting are synchronous; async helpers only make file I/O asynchronous.
+- The `netstandard2.0` asset does not directly bind newer scalar types such as
+  `Int128`, `UInt128`, `Half`, `DateOnly`, and `TimeOnly`.
 
-The runner defaults to the full 60-case-per-project Dry matrix and prints a
-concise summary. BenchmarkDotNet's per-iteration output is captured and omitted;
-the paired CSVs contain the detailed results. Add `-ShowTable` only when you
-want the full comparison table in the console. Use `-ShortRun` when you need
-multi-iteration timing evidence:
-
-```powershell
-.\tools\Run-And-Compare-Benchmarks.ps1 -ShortRun
-```
-
-For independent competition, each AI should run only its own library and assess
-it against the other library's latest compatible result:
-
-```powershell
-# Lib1 team
-C:\Code\yaml_lib\tools\Run-Library-YamlPerfCheck.ps1 -Library Lib1
-
-# Lib2 team
-C:\Code\yaml_lib\tools\Run-Library-YamlPerfCheck.ps1 -Library Lib2
-```
-
-These commands run the selected library's full Dry matrix, suppress benchmark
-progress output, and refresh `latest-assessment.md`. Add `-ShortRun` for a slower
-multi-iteration assessment. The other library must already have a report with
-the same job and case set; otherwise refresh it with the corresponding command.
-You can omit `-Library` when running the shared script from either repository
-directory; it detects the library from the current directory. The assessment
-shows timing and allocation in separate side-by-side tables.
-
-For an even faster four-case smoke check (ISA-95 Large only), add `-Quick`:
-
-```powershell
-C:\Code\yaml_lib\tools\Run-And-Compare-Benchmarks.ps1 -Quick
-```
-
-The quick mode runs four BenchmarkDotNet Dry cases per project. Dry is only a
-smoke test; use `-ShortRun` or longer BenchmarkDotNet jobs for timing conclusions.
-The full suite has 60 measured cases per project: five workloads, three sizes,
-and parse/write for both the library and YamlDotNet.
-
-For a fast Dry sweep across all five workloads and all 15 Small/Medium/Large
-fixtures (1/10/50 items), run this command independently from each solution root:
-
-```powershell
-dotnet run -c Release --project benchmarks\YamlLib.Benchmarks -- --filter '*' --job dry -i
-```
-
-Direct `dotnet run` prints BenchmarkDotNet's detailed progress. The shared
-PowerShell runner suppresses that output and is the recommended quiet workflow.
-
-After both runs complete, compare their saved latest reports with
-`C:\Code\yaml_lib\tools\Compare-Latest-YamlBenchmarks.ps1`. It produces a
-human-readable assessment at `C:\temp77\perf\results\latest-assessment.md` and
-paired CSVs containing 30 native YAML comparisons (parse and write for each
-fixture), alongside the YamlDotNet controls. The report shows both current
-Lib1-versus-Lib2 results and each library's change from its own latest comparable
-archived run. InProcess Dry is a broad smoke screen, not evidence for small
-performance differences.
-
-Each completed benchmark run atomically updates its project's `lib*_latest.csv`
-and archives the report plus metadata under `C:\temp77\perf\results\history`.
-The assessment only uses a historical report when its corpus hash, BenchmarkDotNet
-settings, and exact case set match the current run. The lower-level
-`.\tools\Run-And-Compare-Benchmarks.ps1 -CompareExistingResults` command remains
-available when only the paired CSVs are needed. Do not time both projects
-concurrently on one machine when judging small performance differences; CPU
-contention changes the measured times.
+See [security guidance](SECURITY.md), [support policy](SUPPORT.md),
+[compatibility/versioning](docs/compatibility.md),
+[YamlDotNet migration guidance](docs/migration-from-yamldotnet.md), and the
+[non-publishing release process](docs/releasing.md).

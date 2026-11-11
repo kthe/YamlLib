@@ -1788,8 +1788,18 @@ internal struct YamlParserCore<THandler>
     private void ResolveTagHandle(ref Properties properties)
     {
         var tag = text.AsSpan(properties.TagStart, properties.TagLength);
-        if (tag.Length < 2 || tag[1] == '<')
+        if (tag.Length < 2)
         {
+            return;
+        }
+
+        if (tag[1] == '<')
+        {
+            if (tag.Contains('%'))
+            {
+                StoreResolvedTag(ref properties, $"!<{Uri.UnescapeDataString(tag[2..^1].ToString())}>");
+            }
+
             return;
         }
 
@@ -1807,11 +1817,23 @@ internal struct YamlParserCore<THandler>
                 Error($"Undefined tag handle '{handle.ToString()}'.");
             }
 
+            if (tag.Contains('%'))
+            {
+                StoreResolvedTag(ref properties, Uri.UnescapeDataString(tag.ToString()));
+            }
+
             return;
         }
 
+        StoreResolvedTag(
+            ref properties,
+            $"!<{Uri.UnescapeDataString(string.Concat(prefix, tag[handleLength..].ToString()))}>");
+    }
+
+    private void StoreResolvedTag(ref Properties properties, string value)
+    {
         resolvedTags ??= [];
-        resolvedTags.Add(string.Concat("!<", prefix, tag[handleLength..].ToString(), ">"));
+        resolvedTags.Add(value);
         properties.TagStart = ~(resolvedTags.Count - 1);
         properties.TagLength = resolvedTags[^1].Length;
     }
