@@ -7,16 +7,17 @@
    conformance or performance claims.
 4. Inspect `.nupkg` and `.snupkg` metadata, Source Link, license, README, repository
    commit, and deterministic rebuild output.
-5. Tag `vX.Y.Z`. The release workflow builds packages, creates GitHub build
-   provenance attestations, and attaches artifacts to the GitHub release.
-6. Publish only from the protected `nuget.org` environment.
+5. Manually run **Prepare release packages** with the candidate SemVer. It builds,
+   tests, packs, creates GitHub build provenance attestations, and uploads a
+   workflow artifact for inspection.
+6. Do not publish the artifact. The repository intentionally contains no NuGet push
+   command and no tag-triggered release automation.
 
-NuGet.org API credentials and environment protection are repository-hosted settings,
-not source files. Cryptographic NuGet package signing additionally requires an
-organization-controlled code-signing certificate and timestamp service. No key or
-certificate is committed. Until those external credentials and a signing step are
-configured, releases have GitHub provenance and signed Git tags (when maintainers
-use them), but the `.nupkg` files themselves are not cryptographically signed.
+Future publication requires a separate, reviewed change after the maintainers choose
+the package IDs, owners, release approval policy, and signing approach. NuGet.org
+credentials and environment protection are repository-hosted settings, not source
+files. Cryptographic NuGet package signing additionally requires an
+organization-controlled code-signing certificate and timestamp service. No key,
+certificate, NuGet secret, or publication command is committed.
 
-Use trusted publishing when NuGet.org and the repository account support it;
-otherwise store a scoped `NUGET_API_KEY` secret in the protected environment.
+Prefer NuGet trusted publishing when publication is deliberately enabled later.

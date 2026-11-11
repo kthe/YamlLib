@@ -1,26 +1,22 @@
-name: Release packages
+name: Prepare release packages
 
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       version:
-        description: SemVer package version
+        description: SemVer version to validate (packages are not published)
         required: true
 
 permissions:
-  contents: write
+  contents: read
   id-token: write
   attestations: write
 
 jobs:
-  release:
+  pack:
     runs-on: ubuntu-latest
-    environment: nuget.org
     env:
-      PACKAGE_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
-      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+      PACKAGE_VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,14 +25,13 @@ jobs:
         with:
           dotnet-version: 11.0.x
       - run: dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release
-      - run: dotnet pack src/YamlLib/YamlLib.csproj -c Release -o artifacts/packages /p:Version=${PACKAGE_VERSION#v}
-      - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages /p:Version=${PACKAGE_VERSION#v}
+      - run: dotnet test tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj -c Release
+      - run: dotnet pack src/YamlLib/YamlLib.csproj -c Release -o artifacts/packages /p:Version="$PACKAGE_VERSION"
+      - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages /p:Version="$PACKAGE_VERSION"
       - uses: actions/attest-build-provenance@v2
         with:
           subject-path: artifacts/packages/*
-      - uses: softprops/action-gh-release@v2
+      - uses: actions/upload-artifact@v4
         with:
-          files: artifacts/packages/*
-      - name: Push to NuGet.org
-        if: ${{ env.NUGET_API_KEY != '' }}
-        run: dotnet nuget push "artifacts/packages/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          name: release-candidate-${{ inputs.version }}
+          path: artifacts/packages/*
