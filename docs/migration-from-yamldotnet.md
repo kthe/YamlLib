@@ -1,7 +1,7 @@
 # Migrating from YamlDotNet
 
 Replace `DeserializerBuilder`/`SerializerBuilder` with a reusable `YamlSerializer`
-when the default YamlLib conventions fit:
+when the default YamlForge conventions fit:
 
 ```csharp
 var serializer = new YamlSerializer(new YamlSerializerOptions
@@ -18,7 +18,7 @@ var output = serializer.Serialize(model);
 
 Review these differences before migration:
 
-- YamlLib does not expose YamlDotNet's converter, inspector, event-emitter, schema,
+- YamlForge does not expose YamlDotNet's converter, inspector, event-emitter, schema,
   or naming-convention extension system.
 - Unknown properties and duplicate keys fail by default.
 - The writer emits block style and does not preserve comments/source formatting or

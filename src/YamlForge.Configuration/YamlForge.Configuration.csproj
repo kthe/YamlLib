@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net10.0;net11.0</TargetFrameworks>
+    <LangVersion>latest</LangVersion>
+    <PackageId>YamlForge.Configuration</PackageId>
+    <Title>YamlForge.Configuration</Title>
+    <Description>Optional Microsoft.Extensions.Configuration integration for YamlForge YAML files.</Description>
+    <PackageTags>yaml;configuration;appsettings;aspnetcore</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Pre-release package. See CHANGELOG.md and the compatibility documentation before production use.</PackageReleaseNotes>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.13" />
+    <ProjectReference Include="..\YamlForge\YamlForge.csproj" />
+  </ItemGroup>
+
+</Project>

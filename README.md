@@ -1,10 +1,29 @@
-# YamlLib
+# YamlForge
 
 A YAML parser, mutable document model, forward-only writer, object serializer, and
 `Microsoft.Extensions.Configuration` provider for .NET.
 
-YamlLib targets `netstandard2.0`, `net10.0`, and `net11.0`. It is being prepared
+YamlForge targets `netstandard2.0`, `net10.0`, and `net11.0`. It is being prepared
 for a future public NuGet release; no package is published yet.
+
+## Package family
+
+| Package | Purpose | Dependencies |
+| --- | --- | --- |
+| `YamlForge` | Parser, mutable DOM, writer, object serializer, and flattener | No dependency on another YAML library |
+| `YamlForge.Configuration` | Optional `Microsoft.Extensions.Configuration` file provider | `YamlForge` and Microsoft configuration abstractions |
+
+Keeping configuration integration separate avoids adding ASP.NET Core configuration
+dependencies to applications that only need YAML processing.
+
+After the first NuGet publication, the intended installation commands are:
+
+```powershell
+dotnet add package YamlForge
+dotnet add package YamlForge.Configuration
+```
+
+These commands will not succeed until the package owner completes the first release.
 
 ## Why consider it?
 
@@ -16,7 +35,7 @@ for a future public NuGet release; no package is published yet.
 - Reproducible correctness, package, AOT, fuzz-smoke, and benchmark commands below.
 
 ```csharp
-using YamlLib;
+using YamlForge;
 
 var serializer = new YamlSerializer();
 var text = serializer.Serialize(new Settings { Name = "Example", Port = 8080 });
@@ -31,12 +50,12 @@ public sealed class Settings
 
 ## Capability gaps and trade-offs
 
-YamlLib is not a drop-in replacement for YamlDotNet. This table intentionally
-emphasizes capabilities established libraries expose that YamlLib does not yet have.
+YamlForge is not a drop-in replacement for YamlDotNet. This table intentionally
+emphasizes capabilities established libraries expose that YamlForge does not yet have.
 
-| Capability | YamlLib | YamlDotNet | Status |
+| Capability | YamlForge | YamlDotNet | Status |
 | --- | --- | --- | --- |
-| Block/flow parsing, scalar styles, anchors, aliases, tags, directives, multi-document streams | Yes | Yes | Verified for YamlLib by the pinned YAML Test Suite command below |
+| Block/flow parsing, scalar styles, anchors, aliases, tags, directives, multi-document streams | Yes | Yes | Verified for YamlForge by the pinned YAML Test Suite command below |
 | Object serialization/deserialization | Yes, fixed built-in conventions | Yes, extensively configurable | Partial |
 | Custom scalar/type converters | No public converter extension API | `IYamlTypeConverter` and builder registration | Gap |
 | Naming conventions | Camel case or unchanged names | Multiple built-in conventions and custom conventions | Gap |
@@ -44,12 +63,12 @@ emphasizes capabilities established libraries expose that YamlLib does not yet h
 | Tag-to-CLR type mappings | No | Builder tag mappings | Gap |
 | Emit anchors, aliases, tags, and complex mapping keys | Low-level parser reads them; current writer does not emit them | Representation/event APIs can emit them | Gap |
 | Preserve comments and original source formatting | No | Event APIs expose more syntax, but semantic serialization is not a full source-preserving editor | Limitation in both workflows |
-| Configuration provider | Included in `YamlLib.Configuration` | Available through ecosystem packages | Different packaging |
+| Configuration provider | Included in `YamlForge.Configuration` | Available through ecosystem packages | Different packaging |
 | Native AOT/trimming | Parser and DOM smoke-tested; object serializer not claimed AOT-safe | Not evaluated by this repository | Partial/unverified |
 | Ecosystem and production history | New preview | Mature and widely used | Gap |
 
 Use YamlDotNet when its extension pipeline, tag mappings, converters, richer emitting,
-or mature ecosystem are required. Use YamlLib only when its documented surface and
+or mature ecosystem are required. Use YamlForge only when its documented surface and
 limitations fit the application.
 
 ## APIs
@@ -60,7 +79,7 @@ limitations fit the application.
 | DOM | `YamlNode`, `YamlMapping`, `YamlSequence`, `YamlScalar` | Ordered editable tree; aliases resolve to shared nodes |
 | Writer | `YamlWriter` | Forward-only block-style writer |
 | Objects | `YamlSerializer` | Cached metadata and compiled accessors |
-| Configuration | `YamlFlattener` / `YamlLib.Configuration` | Flattens to `Section:Child:0` keys |
+| Configuration | `YamlFlattener` / `YamlForge.Configuration` | Flattens to `Section:Child:0` keys |
 
 ### Object serialization
 
@@ -99,7 +118,7 @@ as well; character limits apply after decoding.
 
 ```csharp
 using Microsoft.Extensions.Configuration;
-using YamlLib.Configuration;
+using YamlForge.Configuration;
 
 var configuration = new ConfigurationBuilder()
     .SetBasePath(AppContext.BaseDirectory)
@@ -122,9 +141,9 @@ Run commands from the repository root. Building all target frameworks requires t
 ### Unit, integration, and public API tests
 
 ```powershell
-dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f net10.0
-dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f net11.0
-dotnet test tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj -c Release
+dotnet test tests/YamlForge.Tests/YamlForge.Tests.csproj -c Release -f net10.0
+dotnet test tests/YamlForge.Tests/YamlForge.Tests.csproj -c Release -f net11.0
+dotnet test tests/YamlForge.PublicApi.Tests/YamlForge.PublicApi.Tests.csproj -c Release
 ```
 
 ### YAML Test Suite
@@ -136,18 +155,19 @@ dotnet test tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj -c Rele
 The script clones the pinned `yaml-test-suite` commit
 `6e6c296ae9c9d2d5c4134b4b64d01b29ac19ff6f`, runs every recursive `in.yaml`
 case, and writes a per-case JSON report to
-`artifacts/yaml-test-suite-results.local.json`. The checked-in
-[latest result](artifacts/yaml-test-suite-results.json) contains 402 passes,
-0 failures, and 0 unsupported parser cases. Stream markers and explicit document
-marker flags are normalized because `IYamlEventHandler` exposes document events,
-not those two presentation details. Writer and configuration limitations are
-separate from this parser suite.
+`artifacts/yaml-test-suite-results.local.json`. CI runs the same command and uploads
+the report as the `yaml-test-suite-results` workflow artifact and publishes the
+pass/fail/unsupported counts in the workflow summary. Results are generated rather
+than committed so they always correspond to the tested revision. Stream markers
+and explicit document marker flags are normalized because
+`IYamlEventHandler` exposes document events, not those two presentation details.
+Writer and configuration limitations are separate from this parser suite.
 
 ### Fuzz smoke and full fuzzing
 
 ```powershell
-dotnet build fuzz/YamlLib.Fuzz/YamlLib.Fuzz.csproj -c Release
-dotnet fuzz/YamlLib.Fuzz/bin/Release/net11.0/YamlLib.Fuzz.dll fuzz/seeds/mapping.yaml
+dotnet build fuzz/YamlForge.Fuzz/YamlForge.Fuzz.csproj -c Release
+dotnet fuzz/YamlForge.Fuzz/bin/Release/net11.0/YamlForge.Fuzz.dll fuzz/seeds/mapping.yaml
 ```
 
 For coverage-guided fuzzing, install `SharpFuzz.CommandLine` and AFL++ and follow
@@ -156,8 +176,8 @@ For coverage-guided fuzzing, install `SharpFuzz.CommandLine` and AFL++ and follo
 ### Trimming and Native AOT
 
 ```powershell
-dotnet publish tests/YamlLib.AotSmoke/YamlLib.AotSmoke.csproj -c Release -r win-x64
-./tests/YamlLib.AotSmoke/bin/Release/net11.0/win-x64/publish/YamlLib.AotSmoke.exe
+dotnet publish tests/YamlForge.AotSmoke/YamlForge.AotSmoke.csproj -c Release -r win-x64
+./tests/YamlForge.AotSmoke/bin/Release/net11.0/win-x64/publish/YamlForge.AotSmoke.exe
 ```
 
 Use `linux-x64` or `osx-x64` on those platforms. This validates parser and DOM paths,
@@ -166,17 +186,17 @@ not arbitrary object serialization.
 ### Package validation
 
 ```powershell
-dotnet build YamlLib.slnx -c Release
-dotnet pack src/YamlLib/YamlLib.csproj -c Release -o artifacts/packages
-dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages
-dotnet list YamlLib.slnx package --vulnerable --include-transitive
+dotnet build YamlForge.slnx -c Release
+dotnet pack src/YamlForge/YamlForge.csproj -c Release -o artifacts/packages
+dotnet pack src/YamlForge.Configuration/YamlForge.Configuration.csproj -c Release -o artifacts/packages
+dotnet list YamlForge.slnx package --vulnerable --include-transitive
 ```
 
 Pack creates local `.nupkg` and `.snupkg` files with package validation enabled.
 The manual **Prepare release packages** workflow performs the same preparation and
 uploads artifacts for inspection. It does not publish to NuGet.
 
-## Reproducible YamlLib vs YamlDotNet benchmarks
+## Reproducible YamlForge vs YamlDotNet benchmarks
 
 The benchmark project references YamlDotNet only as a comparison dependency. Both
 libraries parse the same YAML text and write an already-parsed document. Setup checks
@@ -188,7 +208,7 @@ and BenchmarkDotNet reports time and allocation separately.
 | Simple/common | Minimal API, appsettings | 1 repeated item | 10 items | 50 items |
 | Complex/nested | Services, mixed typed values, synthetic ISA-95/B2MML | 1 repeated item | 10 items | 50 items |
 
-This produces 15 fixtures and 60 measured cases: YamlLib and YamlDotNet, parse and
+This produces 15 fixtures and 60 measured cases: YamlForge and YamlDotNet, parse and
 write, across five scenarios and three sizes. Fixtures are deterministically generated
 into ignored repository-local artifacts and verified by byte length and SHA-256.
 
@@ -225,3 +245,7 @@ See [security guidance](SECURITY.md), [support policy](SUPPORT.md),
 [compatibility/versioning](docs/compatibility.md),
 [YamlDotNet migration guidance](docs/migration-from-yamldotnet.md), and the
 [non-publishing release process](docs/releasing.md).
+
+Contributions follow [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md). Release history is maintained in
+[CHANGELOG.md](CHANGELOG.md). The source is licensed under the [MIT License](LICENSE).

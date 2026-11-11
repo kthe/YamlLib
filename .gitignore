@@ -5,14 +5,6 @@
 .vs/
 TestResults/
 BenchmarkDotNet.Artifacts/
-artifacts/*-run.log
-artifacts/*-dry-*/
-artifacts/runtime-*/
-artifacts/local-nuget-feed/*.snupkg
+artifacts/
 *.user
 **/__pycache__/
-artifacts/**/*.svg
-artifacts/public-benchmark-data/
-artifacts/public-benchmarks/
-artifacts/yaml-test-suite/
-artifacts/yaml-test-suite-results.local.json

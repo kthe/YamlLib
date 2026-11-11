@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/YamlForge.Benchmarks/YamlForge.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/YamlForge.Demo/YamlForge.Demo.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/YamlForge.Configuration/YamlForge.Configuration.csproj" />
+    <Project Path="src/YamlForge/YamlForge.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/YamlForge.AotSmoke/YamlForge.AotSmoke.csproj" />
+    <Project Path="tests/YamlForge.PublicApi.Tests/YamlForge.PublicApi.Tests.csproj" />
+    <Project Path="tests/YamlForge.Tests/YamlForge.Tests.csproj" />
+  </Folder>
+</Solution>

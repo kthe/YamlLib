@@ -13,8 +13,7 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);1591</NoWarn>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Authors>kthe</Authors>
-    <Company>kthe</Company>
+    <Authors>Krister Thelin</Authors>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/kthe/1003-yaml</RepositoryUrl>
     <PackageProjectUrl>https://github.com/kthe/1003-yaml</PackageProjectUrl>

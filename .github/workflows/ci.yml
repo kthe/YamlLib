@@ -24,7 +24,7 @@ jobs:
           dotnet-version: |
             10.0.x
             11.0.x
-      - run: dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f ${{ matrix.framework }}
+      - run: dotnet test tests/YamlForge.Tests/YamlForge.Tests.csproj -c Release -f ${{ matrix.framework }}
 
   package:
     runs-on: ubuntu-latest
@@ -35,12 +35,12 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
-      - run: dotnet build YamlLib.slnx -c Release
-      - run: dotnet build fuzz/YamlLib.Fuzz/YamlLib.Fuzz.csproj -c Release
+      - run: dotnet build YamlForge.slnx -c Release
+      - run: dotnet build fuzz/YamlForge.Fuzz/YamlForge.Fuzz.csproj -c Release
       - run: dotnet build tools/YamlTestSuiteRunner/YamlTestSuiteRunner.csproj -c Release
-      - run: dotnet pack src/YamlLib/YamlLib.csproj -c Release --no-build -o artifacts/packages
-      - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release --no-build -o artifacts/packages
-      - run: dotnet publish tests/YamlLib.AotSmoke/YamlLib.AotSmoke.csproj -c Release -r linux-x64
+      - run: dotnet pack src/YamlForge/YamlForge.csproj -c Release --no-build -o artifacts/packages
+      - run: dotnet pack src/YamlForge.Configuration/YamlForge.Configuration.csproj -c Release --no-build -o artifacts/packages
+      - run: dotnet publish tests/YamlForge.AotSmoke/YamlForge.AotSmoke.csproj -c Release -r linux-x64
       - uses: actions/upload-artifact@v4
         with:
           name: packages
@@ -53,4 +53,32 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
-      - run: dotnet test tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj -c Release
+      - run: dotnet test tests/YamlForge.PublicApi.Tests/YamlForge.PublicApi.Tests.csproj -c Release
+
+  yaml-test-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - name: Run pinned YAML Test Suite
+        shell: pwsh
+        run: ./tools/Run-YamlTestSuite.ps1
+      - name: Publish YAML Test Suite summary
+        shell: pwsh
+        run: |
+          $result = Get-Content artifacts/yaml-test-suite-results.local.json | ConvertFrom-Json
+          @"
+          ## YAML Test Suite
+
+          Commit: ``$($result.SuiteCommit)``
+
+          | Pass | Fail | Unsupported | Total |
+          | ---: | ---: | ---: | ---: |
+          | $($result.Passed) | $($result.Failed) | $($result.Unsupported) | $($result.Total) |
+          "@ >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yaml-test-suite-results
+          path: artifacts/yaml-test-suite-results.local.json

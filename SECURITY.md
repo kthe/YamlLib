@@ -3,18 +3,20 @@
 ## Reporting a vulnerability
 
 Do not open a public issue for a suspected vulnerability. Use GitHub private
-vulnerability reporting for this repository. Include affected versions, a minimal
-reproduction, impact, and any suggested mitigation. Maintainers aim to acknowledge
-reports within 3 business days, provide an initial assessment within 7 business
-days, and coordinate disclosure after a fix is available.
+vulnerability reporting for this repository once the owner has enabled it in the
+repository security settings. Until that hosted setting is enabled, do not post
+sensitive details publicly; open only a non-sensitive request for a private contact
+channel if the owner has not published one. Include affected versions, a minimal
+reproduction, impact, and any suggested mitigation in the private report.
+Maintainers will use the private advisory to communicate status, coordinate a fix,
+and agree on disclosure timing. No response-time SLA is currently offered.
 
-Preview versions receive security fixes on a best-effort basis. Once a stable major
-version is published, the current stable major and the immediately previous stable
-major receive security fixes.
+Preview versions receive security fixes on a best-effort basis. Stable-version
+support commitments will be documented before the first stable release.
 
 ## Untrusted YAML
 
-YamlLib does not execute YAML tags or instantiate tag-selected CLR types. It still
+YamlForge does not execute YAML tags or instantiate tag-selected CLR types. It still
 processes attacker-controlled text and can consume CPU and memory.
 
 - Bound request/file bytes before decoding. Parser limits count UTF-16 characters,
@@ -33,16 +35,16 @@ truncate or partially accept a document.
 
 ## Fuzzing
 
-The SharpFuzz harness is in `fuzz/YamlLib.Fuzz`. It exercises the DOM parser and
+The SharpFuzz harness is in `fuzz/YamlForge.Fuzz`. It exercises the DOM parser and
 accepts malformed YAML as an expected `YamlException`; crashes, hangs, and other
 exceptions are findings.
 
 ```bash
 dotnet tool install --global SharpFuzz.CommandLine
-dotnet build fuzz/YamlLib.Fuzz/YamlLib.Fuzz.csproj -c Release
-sharpfuzz fuzz/YamlLib.Fuzz/bin/Release/net11.0/YamlLib.Fuzz.dll
+dotnet build fuzz/YamlForge.Fuzz/YamlForge.Fuzz.csproj -c Release
+sharpfuzz fuzz/YamlForge.Fuzz/bin/Release/net11.0/YamlForge.Fuzz.dll
 afl-fuzz -i fuzz/seeds -o fuzz/findings -- \
-  dotnet fuzz/YamlLib.Fuzz/bin/Release/net11.0/YamlLib.Fuzz.dll @@
+  dotnet fuzz/YamlForge.Fuzz/bin/Release/net11.0/YamlForge.Fuzz.dll @@
 ```
 
 Install AFL++ separately and run on Linux. No fuzzing duration or coverage level is

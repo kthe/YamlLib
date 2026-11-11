@@ -9,17 +9,17 @@ $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $dataDirectory = Join-Path $root "artifacts\public-benchmark-data"
 $artifactsDirectory = Join-Path $root "artifacts\public-benchmarks"
-$previousDataDirectory = $env:YAMLLIB_BENCHMARK_DATA
+$previousDataDirectory = $env:YAMLFORGE_BENCHMARK_DATA
 
 try {
     Push-Location -LiteralPath $root
     try {
-        & dotnet run -c Release --project benchmarks\YamlLib.Benchmarks -- --generate-shared-corpus $dataDirectory
+        & dotnet run -c Release --project benchmarks\YamlForge.Benchmarks -- --generate-shared-corpus $dataDirectory
         if ($LASTEXITCODE -ne 0) {
             throw "Could not generate the deterministic benchmark corpus."
         }
 
-        $env:YAMLLIB_BENCHMARK_DATA = $dataDirectory
+        $env:YAMLFORGE_BENCHMARK_DATA = $dataDirectory
         $arguments = @("--filter", $Filter, "--artifacts", $artifactsDirectory)
         if ($Job -eq "Dry") {
             $arguments += @("--job", "dry", "-i")
@@ -28,7 +28,7 @@ try {
             $arguments += @("--job", "short")
         }
 
-        & dotnet run -c Release --project benchmarks\YamlLib.Benchmarks -- @arguments
+        & dotnet run -c Release --project benchmarks\YamlForge.Benchmarks -- @arguments
         if ($LASTEXITCODE -ne 0) {
             throw "BenchmarkDotNet failed with exit code $LASTEXITCODE."
         }
@@ -38,7 +38,7 @@ try {
     }
 }
 finally {
-    $env:YAMLLIB_BENCHMARK_DATA = $previousDataDirectory
+    $env:YAMLFORGE_BENCHMARK_DATA = $previousDataDirectory
 }
 
 Write-Host "Benchmark reports: $artifactsDirectory\results"
