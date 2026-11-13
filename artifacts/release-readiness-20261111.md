@@ -1,5 +1,9 @@
 # YamlLib local package readiness — 11 November 2026
 
+> Historical measurement snapshot for preview.4. For current release policy,
+> limits, and verified gaps, see `docs/compatibility.md`, `docs/releasing.md`,
+> `SECURITY.md`, and `SUPPORT.md`.
+
 ## Scope
 
 This repository contains a release-preparation snapshot. The competition
@@ -97,18 +101,18 @@ same in this run.
 
 ## Coverage and publication limits
 
-- The parser passed the project's YAML test suite checks (308 valid and 94 invalid
-  cases). This is substantial parser coverage, not proof of full YAML 1.2.2 API
-  or writer equivalence with YamlDotNet.
+- The current repository now includes a pinned YAML Test Suite runner and a
+  machine-readable per-case result with 402 passes, 0 failures, and 0 unsupported
+  parser cases. See `artifacts/yaml-test-suite-results.json`.
 - The writer does not emit tags, anchors, or non-scalar keys; it does not preserve
   comments or source formatting. The configuration provider intentionally accepts
   a narrower one-document, mapping-root dialect and rejects aliases and merge
   keys. These constraints are documented in the package READMEs.
 - The `netstandard2.0` asset does not directly expose newer scalar types such as
   `Int128`, `Half`, `DateOnly`, and `TimeOnly` as native typed conversions.
-- The public package metadata still needs a real author, license, and repository
-  URL. Trimming/NativeAOT behavior, broader serializer shapes, and a release CI
-  matrix have not been validated. The packages are therefore local previews,
-  not yet ready for a public NuGet release. NuGet's
+- Later readiness work added author/license/repository metadata, Source Link,
+  symbols, cross-platform CI, an API snapshot gate, parser/DOM Native AOT smoke,
+  release provenance scaffolding, and reproducible per-case YAML Test Suite results.
+  Package signing credentials remain an external publication blocker. NuGet's
   [package-authoring guidance](https://learn.microsoft.com/en-us/nuget/create-packages/package-authoring-best-practices)
   covers the publication metadata.

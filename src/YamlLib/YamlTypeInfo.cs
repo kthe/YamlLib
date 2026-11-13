@@ -53,9 +53,12 @@ internal sealed class YamlPropertyInfo
 
     public required int Index { get; init; }
 
-    public Func<object, object?>? Getter { get; init; }
+    public Lazy<Action<object, object?>>? SetterFactory { get; init; }
+    public Action<object, object?>? Setter => SetterFactory?.Value;
 
-    public Action<object, object?>? Setter { get; init; }
+    public Lazy<YamlScalarSetter?>? ScalarSetterFactory { get; init; }
+
+    public YamlScalarSetter? SetScalar => ScalarSetterFactory?.Value;
 
     public int ConstructorParameter { get; set; } = -1;
 
@@ -94,6 +97,10 @@ internal sealed class YamlTypeInfo
     public Func<object, object?>? ValueGetter { get; init; }
 
     public YamlPropertyInfo[] Properties { get; init; } = [];
+
+    public Lazy<Action<YamlSerializer, YamlWriter, object, int>>? ObjectWriterFactory { get; init; }
+
+    public Action<YamlSerializer, YamlWriter, object, int>? WriteObject => ObjectWriterFactory?.Value;
 
 #if NETSTANDARD2_0
     public Dictionary<string, YamlPropertyInfo> PropertyLookup { get; init; } = null!;
@@ -331,6 +338,7 @@ internal sealed class YamlTypeCache(YamlSerializerOptions options)
         var comparer = options.PropertyNameCaseInsensitive ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
         var byName = new Dictionary<string, YamlPropertyInfo>(comparer);
         var properties = new List<YamlPropertyInfo>();
+        var members = new List<MemberInfo>();
         var clrNames = new Dictionary<string, YamlPropertyInfo>(StringComparer.OrdinalIgnoreCase);
         var flags = BindingFlags.Public | BindingFlags.Instance;
 
@@ -342,8 +350,7 @@ internal sealed class YamlTypeCache(YamlSerializerOptions options)
             }
 
             Type memberType;
-            Func<object, object?>? getter = null;
-            Action<object, object?>? setter = null;
+            Lazy<Action<object, object?>>? setter = null;
             if (member is PropertyInfo property)
             {
                 if (property.GetIndexParameters().Length != 0 || property.GetMethod is not { IsPublic: true })
@@ -352,20 +359,18 @@ internal sealed class YamlTypeCache(YamlSerializerOptions options)
                 }
 
                 memberType = property.PropertyType;
-                getter = CompileGetter(type, property);
                 if (property.SetMethod is { IsPublic: true })
                 {
-                    setter = CompileSetter(type, property);
+                    setter = new(() => CompileSetter(type, property));
                 }
             }
             else
             {
                 var field = (FieldInfo)member;
                 memberType = field.FieldType;
-                getter = CompileGetter(type, field);
                 if (!field.IsInitOnly)
                 {
-                    setter = CompileSetter(type, field);
+                    setter = new(() => CompileSetter(type, field));
                 }
             }
 
@@ -377,8 +382,8 @@ internal sealed class YamlTypeCache(YamlSerializerOptions options)
                 Name = name,
                 PropertyType = memberType,
                 Index = properties.Count,
-                Getter = getter,
-                Setter = setter,
+                SetterFactory = setter,
+                ScalarSetterFactory = setter is null ? null : new(() => YamlScalarSetterCompiler.TryCompile(type, member, memberType)),
             };
             if (!byName.TryAdd(name, info))
             {
@@ -386,6 +391,7 @@ internal sealed class YamlTypeCache(YamlSerializerOptions options)
             }
 
             properties.Add(info);
+            members.Add(member);
             clrNames.TryAdd(member.Name, info);
         }
 
@@ -427,6 +433,7 @@ internal sealed class YamlTypeCache(YamlSerializerOptions options)
             Kind = YamlTypeKind.Object,
             Create = create,
             Properties = [.. properties],
+            ObjectWriterFactory = new(() => YamlObjectWriterCompiler.Compile(type, members, properties, options.OmitNullValues)),
 #if NETSTANDARD2_0
             PropertyLookup = byName,
 #else

@@ -49,6 +49,14 @@ public sealed class YamlParserTests
     }
 
     [Fact]
+    public void DecodesEscapedTagUris()
+    {
+        Assert.Equal(
+            "+DOC =VAL <tag:example.com,2000:app/tag!> :value -DOC",
+            Events("%TAG !e! tag:example.com,2000:app/\n--- !e!tag%21 value\n"));
+    }
+
+    [Fact]
     public void ParsesMultipleDocuments()
     {
         Assert.Equal(
@@ -133,6 +141,16 @@ public sealed class YamlParserTests
         var exception = Assert.Throws<YamlException>(() => YamlNode.Parse(yaml, maxDepth: 64));
         Assert.Contains("depth", exception.Message, StringComparison.Ordinal);
         Assert.NotNull(YamlNode.Parse(yaml, maxDepth: 128));
+    }
+
+    [Fact]
+    public void EnforcesMaximumInputLength()
+    {
+        var exception = Assert.Throws<YamlException>(
+            () => YamlNode.Parse("key: value", maxInputLength: 8));
+
+        Assert.Contains("maximum length of 8", exception.Message, StringComparison.Ordinal);
+        Assert.NotNull(YamlNode.Parse("key: value", maxInputLength: 10));
     }
 
     private static string? ScalarValue(string yaml) =>

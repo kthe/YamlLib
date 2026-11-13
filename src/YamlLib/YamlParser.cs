@@ -10,15 +10,26 @@ namespace YamlLib;
 public static class YamlParser
 {
     public const int DefaultMaxDepth = 256;
+    public const int DefaultMaxInputLength = 16 * 1024 * 1024;
 
     /// <summary>
     /// Parses <paramref name="yaml"/>. Struct handlers are specialized by the JIT, so their calls are not virtual.
     /// </summary>
-    public static void Parse<THandler>(string yaml, ref THandler handler, int maxDepth = DefaultMaxDepth)
+    public static void Parse<THandler>(
+        string yaml,
+        ref THandler handler,
+        int maxDepth = DefaultMaxDepth,
+        int maxInputLength = DefaultMaxInputLength)
         where THandler : IYamlEventHandler
     {
         YamlGuard.ThrowIfNull(yaml);
         YamlGuard.ThrowIfLessThan(maxDepth, 1);
+        YamlGuard.ThrowIfLessThan(maxInputLength, 1);
+        if (yaml.Length > maxInputLength)
+        {
+            throw new YamlException($"The input exceeds the maximum length of {maxInputLength} characters.");
+        }
+
         var parser = new YamlParserCore<THandler>(yaml, handler, maxDepth);
         try
         {
@@ -112,7 +123,7 @@ internal struct YamlParserCore<THandler>
     {
         if (buffer.Length != 0)
         {
-            ArrayPool<char>.Shared.Return(buffer);
+            ArrayPool<char>.Shared.Return(buffer, clearArray: true);
             buffer = [];
         }
     }
@@ -1777,8 +1788,18 @@ internal struct YamlParserCore<THandler>
     private void ResolveTagHandle(ref Properties properties)
     {
         var tag = text.AsSpan(properties.TagStart, properties.TagLength);
-        if (tag.Length < 2 || tag[1] == '<')
+        if (tag.Length < 2)
         {
+            return;
+        }
+
+        if (tag[1] == '<')
+        {
+            if (tag.Contains('%'))
+            {
+                StoreResolvedTag(ref properties, $"!<{Uri.UnescapeDataString(tag[2..^1].ToString())}>");
+            }
+
             return;
         }
 
@@ -1796,11 +1817,23 @@ internal struct YamlParserCore<THandler>
                 Error($"Undefined tag handle '{handle.ToString()}'.");
             }
 
+            if (tag.Contains('%'))
+            {
+                StoreResolvedTag(ref properties, Uri.UnescapeDataString(tag.ToString()));
+            }
+
             return;
         }
 
+        StoreResolvedTag(
+            ref properties,
+            $"!<{Uri.UnescapeDataString(string.Concat(prefix, tag[handleLength..].ToString()))}>");
+    }
+
+    private void StoreResolvedTag(ref Properties properties, string value)
+    {
         resolvedTags ??= [];
-        resolvedTags.Add(string.Concat("!<", prefix, tag[handleLength..].ToString(), ">"));
+        resolvedTags.Add(value);
         properties.TagStart = ~(resolvedTags.Count - 1);
         properties.TagLength = resolvedTags[^1].Length;
     }

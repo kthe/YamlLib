@@ -12,3 +12,7 @@ artifacts/local-nuget-feed/*.snupkg
 *.user
 **/__pycache__/
 artifacts/**/*.svg
+artifacts/public-benchmark-data/
+artifacts/public-benchmarks/
+artifacts/yaml-test-suite/
+artifacts/yaml-test-suite-results.local.json

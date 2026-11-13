@@ -56,6 +56,16 @@ public sealed class YamlSerializerTests
     }
 
     [Fact]
+    public void EnforcesConfiguredMaximumInputLength()
+    {
+        var limited = new YamlSerializer(new YamlSerializerOptions { MaxInputLength = 8 });
+
+        var exception = Assert.Throws<YamlException>(() => limited.Deserialize<Settings>("name: long"));
+
+        Assert.Contains("maximum length of 8", exception.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task ReusesSerializerAcrossConcurrentOperations()
     {
         await Parallel.ForEachAsync(Enumerable.Range(0, 100), async (index, _) =>

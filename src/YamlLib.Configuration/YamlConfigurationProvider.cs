@@ -8,6 +8,6 @@ public sealed class YamlConfigurationProvider(YamlConfigurationSource source) : 
     {
         if (stream is null) throw new ArgumentNullException(nameof(stream));
         using var reader = new StreamReader(stream, System.Text.Encoding.UTF8, detectEncodingFromByteOrderMarks: true, bufferSize: 1024, leaveOpen: true);
-        Data = YamlFlattener.Flatten(reader);
+        Data = YamlFlattener.Flatten(reader, source.MaxInputLength);
     }
 }

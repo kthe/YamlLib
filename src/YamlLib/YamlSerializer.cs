@@ -21,6 +21,7 @@ public sealed class YamlSerializer
     {
         YamlGuard.ThrowIfNull(options);
         YamlGuard.ThrowIfLessThan(options.MaxDepth, 1);
+        YamlGuard.ThrowIfLessThan(options.MaxInputLength, 1);
         Options = options;
         cache = new YamlTypeCache(options);
     }
@@ -32,9 +33,16 @@ public sealed class YamlSerializer
     public string Serialize(object? value, Type type)
     {
         YamlGuard.ThrowIfNull(type);
-        using var writer = new YamlWriter();
-        Write(writer, value, type);
-        return writer.ToString();
+        var writer = YamlWriter.RentStringWriter();
+        try
+        {
+            Write(writer, value, type);
+            return writer.ToString();
+        }
+        finally
+        {
+            YamlWriter.ReturnStringWriter(writer);
+        }
     }
 
     /// <summary>Writes YAML into <paramref name="writer"/>, which is flushed but left open.</summary>
@@ -161,7 +169,11 @@ public sealed class YamlSerializer
         var recorder = new YamlTokenRecorder(yaml);
         try
         {
-            YamlParser.Parse(yaml, ref recorder, (Options.MaxDepth * 2) + 8);
+            YamlParser.Parse(
+                yaml,
+                ref recorder,
+                maxDepth: (Options.MaxDepth * 2) + 8,
+                maxInputLength: Options.MaxInputLength);
         }
         catch
         {
@@ -237,23 +249,18 @@ public sealed class YamlSerializer
 
             default:
                 {
-                    writer.WriteStartMapping();
-                    foreach (var property in info.Properties)
-                    {
-                        var propertyValue = property.Getter!(value);
-                        if (propertyValue is null && Options.OmitNullValues)
-                        {
-                            continue;
-                        }
-
-                        writer.WritePropertyName(property.Name);
-                        WriteValue(writer, propertyValue, cache.GetProperty(property), depth + 1);
-                    }
-
-                    writer.WriteEndMapping();
+                    info.WriteObject!(this, writer, value, depth);
                     return;
                 }
         }
+    }
+
+    // Called by the compiled object writer for members requiring general conversion.
+    internal void WriteProperty(YamlWriter writer, object? value, YamlPropertyInfo property, int depth)
+    {
+        if (value is null && Options.OmitNullValues) return;
+        writer.WritePropertyName(property.Name);
+        WriteValue(writer, value, cache.GetProperty(property), depth + 1);
     }
 
     private static string FormatKey(object key) => key switch
@@ -302,17 +309,15 @@ public sealed class YamlSerializer
         }
     }
 
-    private sealed class ObjectReader
+    private struct ObjectReader
     {
         private readonly YamlSerializer serializer;
         private readonly YamlTypeCache cache;
         private readonly YamlTokenRecorder recorder;
         private readonly YamlToken[] tokens;
         private readonly int end;
-        private readonly List<int> documents = [];
         private Dictionary<string, (int Token, object? Value, bool Complete)>? anchors;
         private int position;
-        private int nextDocument;
         private int depth;
 
         public ObjectReader(YamlSerializer serializer, YamlTokenRecorder recorder)
@@ -322,22 +327,16 @@ public sealed class YamlSerializer
             this.recorder = recorder;
             tokens = recorder.Tokens;
             end = recorder.Count;
-            for (var i = 0; i < end; i++)
-            {
-                if (tokens[i].Kind == YamlTokenKind.DocumentStart)
-                {
-                    documents.Add(i);
-                }
-            }
         }
 
-        public int DocumentCount => documents.Count;
+        public readonly int DocumentCount => recorder.DocumentCount;
 
         private int MaxDepth => serializer.Options.MaxDepth;
 
         public object? ReadDocument(YamlTypeInfo info)
         {
-            position = documents[nextDocument++] + 1;
+            // Reading a root leaves position at the next document marker (or the end).
+            position++;
             anchors?.Clear();
             return position < end && tokens[position].Kind != YamlTokenKind.DocumentStart ? Read(info) : null;
         }
@@ -500,7 +499,10 @@ public sealed class YamlSerializer
         {
             Expect(YamlTokenKind.MappingStart, info);
             var properties = info.Properties;
-            Span<bool> seen = properties.Length <= 256 ? stackalloc bool[properties.Length] : new bool[properties.Length];
+            ulong seenMask = 0;
+            Span<bool> seen = properties.Length <= 64 ? default :
+                properties.Length <= 256 ? stackalloc bool[properties.Length] : new bool[properties.Length];
+            seen.Clear();
             object? instance = info.Create?.Invoke();
             object?[]? arguments = null;
             List<(YamlPropertyInfo, object?)>? deferred = null;
@@ -536,12 +538,23 @@ public sealed class YamlSerializer
                     continue;
                 }
 
-                if (seen[property.Index])
+                var bit = 1UL << property.Index;
+                var duplicate = properties.Length <= 64 ? (seenMask & bit) != 0 : seen[property.Index];
+                if (duplicate)
                 {
                     throw new YamlException($"Duplicate property '{key.ToString()}' on type {info.Type.Name}.");
                 }
 
-                seen[property.Index] = true;
+                if (properties.Length <= 64) seenMask |= bit;
+                else seen[property.Index] = true;
+                ref readonly var valueToken = ref tokens[position];
+                if (instance is not null && property.SetScalar is { } setScalar &&
+                    valueToken.Kind == YamlTokenKind.Scalar && valueToken.AnchorLength == 0 && valueToken.TagLength == 0 &&
+                    setScalar(instance, recorder.Value(valueToken), IsNull(valueToken)))
+                {
+                    position++;
+                    continue;
+                }
                 var value = Read(cache.GetProperty(property));
                 if (arguments is not null && property.ConstructorParameter >= 0)
                 {

@@ -1,0 +1,3100 @@
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 36 benchmark(s) in total *****
+// ***** Building 2 exe(s) in Parallel: Start   *****
+// ***** Done, took 00:00:21 (21.58 sec)   *****
+// Found 36 benchmarks:
+//   TypedThroughputBenchmarks.ReadYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.ReadJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.WriteJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.ReadJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.WriteYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.WriteJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+//   TypedThroughputBenchmarks.ReadYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.ReadJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.WriteJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.ReadJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.WriteYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.WriteJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+//   TypedThroughputBenchmarks.ReadYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.ReadJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.WriteJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.ReadJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.WriteYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+//   TypedThroughputBenchmarks.WriteJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 50821 --benchmarkName "TypedThroughputBenchmarks.ReadYamlLib(Shape: \"Records\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 0 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 308900.00 ns, 308.9000 us/op
+WorkloadJitting  2: 30 op, 5656400.00 ns, 188.5467 us/op
+WorkloadJitting  3: 30 op, 5035300.00 ns, 167.8433 us/op
+WorkloadJitting  4: 1 op, 50400.00 ns, 50.4000 us/op
+
+WorkloadPilot    1: 1 op, 50300.00 ns, 50.3000 us/op
+
+WorkloadPilot    1: 16 op, 616900.00 ns, 38.5563 us/op
+WorkloadPilot    2: 6496 op, 203900700.00 ns, 31.3887 us/op
+WorkloadPilot    3: 7968 op, 237696800.00 ns, 29.8314 us/op
+WorkloadPilot    4: 8384 op, 288103100.00 ns, 34.3634 us/op
+WorkloadPilot    5: 7280 op, 243612000.00 ns, 33.4632 us/op
+WorkloadPilot    6: 7472 op, 280226900.00 ns, 37.5036 us/op
+WorkloadPilot    7: 6672 op, 252905600.00 ns, 37.9055 us/op
+
+WorkloadWarmup   1: 6672 op, 253782900.00 ns, 38.0370 us/op
+WorkloadWarmup   2: 6672 op, 230921900.00 ns, 34.6106 us/op
+WorkloadWarmup   3: 6672 op, 228410200.00 ns, 34.2341 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 6672 op, 243550700.00 ns, 36.5034 us/op
+WorkloadActual   2: 6672 op, 239431500.00 ns, 35.8860 us/op
+WorkloadActual   3: 6672 op, 239316600.00 ns, 35.8688 us/op
+WorkloadActual   4: 6672 op, 244201400.00 ns, 36.6009 us/op
+WorkloadActual   5: 6672 op, 221165800.00 ns, 33.1484 us/op
+WorkloadActual   6: 6672 op, 248720300.00 ns, 37.2782 us/op
+WorkloadActual   7: 6672 op, 236955300.00 ns, 35.5149 us/op
+WorkloadActual   8: 6672 op, 230960600.00 ns, 34.6164 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 6672 op, 230275500.00 ns, 34.5137 us/op
+WorkloadResult   1: 6672 op, 243550700.00 ns, 36.5034 us/op
+WorkloadResult   2: 6672 op, 239431500.00 ns, 35.8860 us/op
+WorkloadResult   3: 6672 op, 239316600.00 ns, 35.8688 us/op
+WorkloadResult   4: 6672 op, 244201400.00 ns, 36.6009 us/op
+WorkloadResult   5: 6672 op, 221165800.00 ns, 33.1484 us/op
+WorkloadResult   6: 6672 op, 248720300.00 ns, 37.2782 us/op
+WorkloadResult   7: 6672 op, 236955300.00 ns, 35.5149 us/op
+WorkloadResult   8: 6672 op, 230960600.00 ns, 34.6164 us/op
+// GC:  1 0 0 28662912 6672
+
+// AfterAll
+// Benchmark Process 32592 has exited with code 0.
+
+Mean = 35.677 μs, StdErr = 0.458 μs (1.28%), N = 8, StdDev = 1.294 μs
+Min = 33.148 μs, Q1 = 35.290 μs, Median = 35.877 μs, Q3 = 36.528 μs, Max = 37.278 μs
+IQR = 1.238 μs, LowerFence = 33.434 μs, UpperFence = 38.384 μs
+ConfidenceInterval = [33.202 μs; 38.152 μs] (CI 99.9%), Margin = 2.475 μs (6.94% of Mean)
+Skewness = -0.69, Kurtosis = 2.22, MValue = 2
+
+// ** Remained 35 (97,2 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 4m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 50833 --benchmarkName "TypedThroughputBenchmarks.ReadYamlDotNet(Shape: \"Records\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 1 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 2458500.00 ns, 2.4585 ms/op
+WorkloadJitting  2: 30 op, 64888000.00 ns, 2.1629 ms/op
+WorkloadJitting  3: 30 op, 44599500.00 ns, 1.4867 ms/op
+WorkloadJitting  4: 1 op, 415000.00 ns, 415.0000 us/op
+
+WorkloadPilot    1: 1 op, 352100.00 ns, 352.1000 us/op
+
+WorkloadPilot    1: 16 op, 5271000.00 ns, 329.4375 us/op
+WorkloadPilot    2: 768 op, 309980300.00 ns, 403.6202 us/op
+WorkloadPilot    3: 624 op, 240308400.00 ns, 385.1096 us/op
+WorkloadPilot    4: 656 op, 211793100.00 ns, 322.8553 us/op
+WorkloadPilot    5: 784 op, 266220900.00 ns, 339.5675 us/op
+WorkloadPilot    6: 736 op, 245348400.00 ns, 333.3538 us/op
+WorkloadPilot    7: 752 op, 237157300.00 ns, 315.3688 us/op
+WorkloadPilot    8: 800 op, 241348900.00 ns, 301.6861 us/op
+WorkloadPilot    9: 832 op, 260362400.00 ns, 312.9356 us/op
+
+WorkloadWarmup   1: 832 op, 247735200.00 ns, 297.7587 us/op
+WorkloadWarmup   2: 832 op, 260889100.00 ns, 313.5686 us/op
+WorkloadWarmup   3: 832 op, 292257200.00 ns, 351.2707 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 832 op, 257988600.00 ns, 310.0825 us/op
+WorkloadActual   2: 832 op, 263909600.00 ns, 317.1990 us/op
+WorkloadActual   3: 832 op, 251582000.00 ns, 302.3822 us/op
+WorkloadActual   4: 832 op, 266102100.00 ns, 319.8343 us/op
+WorkloadActual   5: 832 op, 248152300.00 ns, 298.2600 us/op
+WorkloadActual   6: 832 op, 247006500.00 ns, 296.8828 us/op
+WorkloadActual   7: 832 op, 253850000.00 ns, 305.1082 us/op
+WorkloadActual   8: 832 op, 269157900.00 ns, 323.5071 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 832 op, 273295900.00 ns, 328.4806 us/op
+WorkloadResult   1: 832 op, 257988600.00 ns, 310.0825 us/op
+WorkloadResult   2: 832 op, 263909600.00 ns, 317.1990 us/op
+WorkloadResult   3: 832 op, 251582000.00 ns, 302.3822 us/op
+WorkloadResult   4: 832 op, 266102100.00 ns, 319.8343 us/op
+WorkloadResult   5: 832 op, 248152300.00 ns, 298.2600 us/op
+WorkloadResult   6: 832 op, 247006500.00 ns, 296.8828 us/op
+WorkloadResult   7: 832 op, 253850000.00 ns, 305.1082 us/op
+WorkloadResult   8: 832 op, 269157900.00 ns, 323.5071 us/op
+// GC:  13 1 0 222581312 832
+
+// AfterAll
+// Benchmark Process 2480 has exited with code 0.
+
+Mean = 309.157 μs, StdErr = 3.579 μs (1.16%), N = 8, StdDev = 10.122 μs
+Min = 296.883 μs, Q1 = 301.352 μs, Median = 307.595 μs, Q3 = 317.858 μs, Max = 323.507 μs
+IQR = 16.506 μs, LowerFence = 276.592 μs, UpperFence = 342.617 μs
+ConfidenceInterval = [289.804 μs; 328.510 μs] (CI 99.9%), Margin = 19.353 μs (6.26% of Mean)
+Skewness = 0.14, Kurtosis = 1.18, MValue = 2
+
+// ** Remained 34 (94,4 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 4m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 50844 --benchmarkName "TypedThroughputBenchmarks.ReadJson(Shape: \"Records\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 2 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 200000.00 ns, 200.0000 us/op
+WorkloadJitting  2: 30 op, 1444700.00 ns, 48.1567 us/op
+WorkloadJitting  3: 30 op, 1411600.00 ns, 47.0533 us/op
+WorkloadJitting  4: 1 op, 36800.00 ns, 36.8000 us/op
+
+WorkloadPilot    1: 1 op, 18500.00 ns, 18.5000 us/op
+
+WorkloadPilot    1: 16 op, 184600.00 ns, 11.5375 us/op
+WorkloadPilot    2: 21680 op, 260827600.00 ns, 12.0308 us/op
+WorkloadPilot    3: 20784 op, 284325900.00 ns, 13.6800 us/op
+WorkloadPilot    4: 18288 op, 238901500.00 ns, 13.0633 us/op
+WorkloadPilot    5: 19152 op, 225638400.00 ns, 11.7815 us/op
+WorkloadPilot    6: 21232 op, 238272200.00 ns, 11.2223 us/op
+WorkloadPilot    7: 22288 op, 258430900.00 ns, 11.5951 us/op
+
+WorkloadWarmup   1: 22288 op, 251784300.00 ns, 11.2969 us/op
+WorkloadWarmup   2: 22288 op, 270641200.00 ns, 12.1429 us/op
+WorkloadWarmup   3: 22288 op, 255264200.00 ns, 11.4530 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 22288 op, 278098100.00 ns, 12.4775 us/op
+WorkloadActual   2: 22288 op, 268386500.00 ns, 12.0417 us/op
+WorkloadActual   3: 22288 op, 260305800.00 ns, 11.6792 us/op
+WorkloadActual   4: 22288 op, 265936800.00 ns, 11.9318 us/op
+WorkloadActual   5: 22288 op, 254169000.00 ns, 11.4038 us/op
+WorkloadActual   6: 22288 op, 259949000.00 ns, 11.6632 us/op
+WorkloadActual   7: 22288 op, 288203200.00 ns, 12.9309 us/op
+WorkloadActual   8: 22288 op, 286358100.00 ns, 12.8481 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 22288 op, 270246300.00 ns, 12.1252 us/op
+WorkloadResult   1: 22288 op, 278098100.00 ns, 12.4775 us/op
+WorkloadResult   2: 22288 op, 268386500.00 ns, 12.0417 us/op
+WorkloadResult   3: 22288 op, 260305800.00 ns, 11.6792 us/op
+WorkloadResult   4: 22288 op, 265936800.00 ns, 11.9318 us/op
+WorkloadResult   5: 22288 op, 254169000.00 ns, 11.4038 us/op
+WorkloadResult   6: 22288 op, 259949000.00 ns, 11.6632 us/op
+WorkloadResult   7: 22288 op, 288203200.00 ns, 12.9309 us/op
+WorkloadResult   8: 22288 op, 286358100.00 ns, 12.8481 us/op
+// GC:  6 0 0 106269184 22288
+
+// AfterAll
+// Benchmark Process 3040 has exited with code 0.
+
+Mean = 12.122 μs, StdErr = 0.201 μs (1.66%), N = 8, StdDev = 0.570 μs
+Min = 11.404 μs, Q1 = 11.675 μs, Median = 11.987 μs, Q3 = 12.570 μs, Max = 12.931 μs
+IQR = 0.895 μs, LowerFence = 10.333 μs, UpperFence = 13.913 μs
+ConfidenceInterval = [11.033 μs; 13.211 μs] (CI 99.9%), Margin = 1.089 μs (8.99% of Mean)
+Skewness = 0.27, Kurtosis = 1.27, MValue = 2
+
+// ** Remained 33 (91,7 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 3m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 50851 --benchmarkName "TypedThroughputBenchmarks.WriteYamlLib(Shape: \"Records\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 3 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 168900.00 ns, 168.9000 us/op
+WorkloadJitting  2: 30 op, 1889200.00 ns, 62.9733 us/op
+WorkloadJitting  3: 30 op, 335500.00 ns, 11.1833 us/op
+WorkloadJitting  4: 1 op, 19900.00 ns, 19.9000 us/op
+
+WorkloadPilot    1: 1 op, 13100.00 ns, 13.1000 us/op
+
+WorkloadPilot    1: 16 op, 129300.00 ns, 8.0813 us/op
+WorkloadPilot    2: 30944 op, 305938100.00 ns, 9.8868 us/op
+WorkloadPilot    3: 25296 op, 211944400.00 ns, 8.3786 us/op
+WorkloadPilot    4: 29840 op, 267028600.00 ns, 8.9487 us/op
+WorkloadPilot    5: 27952 op, 243960100.00 ns, 8.7278 us/op
+WorkloadPilot    6: 28656 op, 263530200.00 ns, 9.1963 us/op
+
+WorkloadWarmup   1: 28656 op, 282745000.00 ns, 9.8669 us/op
+WorkloadWarmup   2: 28656 op, 248985300.00 ns, 8.6888 us/op
+WorkloadWarmup   3: 28656 op, 261277600.00 ns, 9.1177 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 28656 op, 240577000.00 ns, 8.3953 us/op
+WorkloadActual   2: 28656 op, 247888900.00 ns, 8.6505 us/op
+WorkloadActual   3: 28656 op, 251707600.00 ns, 8.7838 us/op
+WorkloadActual   4: 28656 op, 248212700.00 ns, 8.6618 us/op
+WorkloadActual   5: 28656 op, 235025200.00 ns, 8.2016 us/op
+WorkloadActual   6: 28656 op, 235361000.00 ns, 8.2133 us/op
+WorkloadActual   7: 28656 op, 233413200.00 ns, 8.1454 us/op
+WorkloadActual   8: 28656 op, 234275600.00 ns, 8.1754 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 28656 op, 234901700.00 ns, 8.1973 us/op
+WorkloadResult   1: 28656 op, 240577000.00 ns, 8.3953 us/op
+WorkloadResult   2: 28656 op, 247888900.00 ns, 8.6505 us/op
+WorkloadResult   3: 28656 op, 251707600.00 ns, 8.7838 us/op
+WorkloadResult   4: 28656 op, 248212700.00 ns, 8.6618 us/op
+WorkloadResult   5: 28656 op, 235025200.00 ns, 8.2016 us/op
+WorkloadResult   6: 28656 op, 235361000.00 ns, 8.2133 us/op
+WorkloadResult   7: 28656 op, 233413200.00 ns, 8.1454 us/op
+WorkloadResult   8: 28656 op, 234275600.00 ns, 8.1754 us/op
+// GC:  10 0 0 179501184 28656
+
+// AfterAll
+// Benchmark Process 37820 has exited with code 0.
+
+Mean = 8.403 μs, StdErr = 0.091 μs (1.09%), N = 8, StdDev = 0.259 μs
+Min = 8.145 μs, Q1 = 8.195 μs, Median = 8.304 μs, Q3 = 8.653 μs, Max = 8.784 μs
+IQR = 0.458 μs, LowerFence = 7.508 μs, UpperFence = 9.341 μs
+ConfidenceInterval = [7.909 μs; 8.898 μs] (CI 99.9%), Margin = 0.494 μs (5.88% of Mean)
+Skewness = 0.31, Kurtosis = 1.1, MValue = 2
+
+// ** Remained 32 (88,9 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 3m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 60003 --benchmarkName "TypedThroughputBenchmarks.WriteYamlDotNet(Shape: \"Records\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 4 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 2066300.00 ns, 2.0663 ms/op
+WorkloadJitting  2: 30 op, 52857100.00 ns, 1.7619 ms/op
+WorkloadJitting  3: 30 op, 52974100.00 ns, 1.7658 ms/op
+WorkloadJitting  4: 1 op, 375000.00 ns, 375.0000 us/op
+
+WorkloadPilot    1: 1 op, 298900.00 ns, 298.9000 us/op
+
+WorkloadPilot    1: 16 op, 4030900.00 ns, 251.9313 us/op
+WorkloadPilot    2: 992 op, 272053300.00 ns, 274.2473 us/op
+WorkloadPilot    3: 912 op, 255943000.00 ns, 280.6393 us/op
+WorkloadPilot    4: 896 op, 252771800.00 ns, 282.1114 us/op
+
+WorkloadWarmup   1: 896 op, 244570900.00 ns, 272.9586 us/op
+WorkloadWarmup   2: 896 op, 251263700.00 ns, 280.4282 us/op
+WorkloadWarmup   3: 896 op, 260485900.00 ns, 290.7209 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 896 op, 247741300.00 ns, 276.4970 us/op
+WorkloadActual   2: 896 op, 233199200.00 ns, 260.2670 us/op
+WorkloadActual   3: 896 op, 236590000.00 ns, 264.0513 us/op
+WorkloadActual   4: 896 op, 240141700.00 ns, 268.0153 us/op
+WorkloadActual   5: 896 op, 277076200.00 ns, 309.2368 us/op
+WorkloadActual   6: 896 op, 230169600.00 ns, 256.8857 us/op
+WorkloadActual   7: 896 op, 237501900.00 ns, 265.0691 us/op
+WorkloadActual   8: 896 op, 226753700.00 ns, 253.0733 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 896 op, 227314900.00 ns, 253.6997 us/op
+WorkloadResult   1: 896 op, 247741300.00 ns, 276.4970 us/op
+WorkloadResult   2: 896 op, 233199200.00 ns, 260.2670 us/op
+WorkloadResult   3: 896 op, 236590000.00 ns, 264.0513 us/op
+WorkloadResult   4: 896 op, 240141700.00 ns, 268.0153 us/op
+WorkloadResult   5: 896 op, 230169600.00 ns, 256.8857 us/op
+WorkloadResult   6: 896 op, 237501900.00 ns, 265.0691 us/op
+WorkloadResult   7: 896 op, 226753700.00 ns, 253.0733 us/op
+// GC:  8 0 0 137504560 896
+
+// AfterAll
+// Benchmark Process 10124 has exited with code 0.
+
+Mean = 263.408 μs, StdErr = 2.907 μs (1.10%), N = 7, StdDev = 7.691 μs
+Min = 253.073 μs, Q1 = 258.576 μs, Median = 264.051 μs, Q3 = 266.542 μs, Max = 276.497 μs
+IQR = 7.966 μs, LowerFence = 246.628 μs, UpperFence = 278.491 μs
+ConfidenceInterval = [246.086 μs; 280.731 μs] (CI 99.9%), Margin = 17.322 μs (6.58% of Mean)
+Skewness = 0.29, Kurtosis = 1.76, MValue = 2
+
+// ** Remained 31 (86,1 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 3m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 52169 --benchmarkName "TypedThroughputBenchmarks.WriteJson(Shape: \"Records\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 5 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 151100.00 ns, 151.1000 us/op
+WorkloadJitting  2: 30 op, 828900.00 ns, 27.6300 us/op
+WorkloadJitting  3: 30 op, 819100.00 ns, 27.3033 us/op
+WorkloadJitting  4: 1 op, 26600.00 ns, 26.6000 us/op
+
+WorkloadPilot    1: 1 op, 16400.00 ns, 16.4000 us/op
+
+WorkloadPilot    1: 16 op, 136200.00 ns, 8.5125 us/op
+WorkloadPilot    2: 29376 op, 248079300.00 ns, 8.4450 us/op
+WorkloadPilot    3: 29616 op, 250066200.00 ns, 8.4436 us/op
+
+WorkloadWarmup   1: 29616 op, 249291400.00 ns, 8.4175 us/op
+WorkloadWarmup   2: 29616 op, 245211200.00 ns, 8.2797 us/op
+WorkloadWarmup   3: 29616 op, 251443800.00 ns, 8.4901 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 29616 op, 255420500.00 ns, 8.6244 us/op
+WorkloadActual   2: 29616 op, 251318900.00 ns, 8.4859 us/op
+WorkloadActual   3: 29616 op, 256084100.00 ns, 8.6468 us/op
+WorkloadActual   4: 29616 op, 260410700.00 ns, 8.7929 us/op
+WorkloadActual   5: 29616 op, 281958100.00 ns, 9.5205 us/op
+WorkloadActual   6: 29616 op, 346213500.00 ns, 11.6901 us/op
+WorkloadActual   7: 29616 op, 391409500.00 ns, 13.2162 us/op
+WorkloadActual   8: 29616 op, 351181000.00 ns, 11.8578 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 29616 op, 346612400.00 ns, 11.7036 us/op
+WorkloadResult   1: 29616 op, 255420500.00 ns, 8.6244 us/op
+WorkloadResult   2: 29616 op, 251318900.00 ns, 8.4859 us/op
+WorkloadResult   3: 29616 op, 256084100.00 ns, 8.6468 us/op
+WorkloadResult   4: 29616 op, 260410700.00 ns, 8.7929 us/op
+WorkloadResult   5: 29616 op, 281958100.00 ns, 9.5205 us/op
+WorkloadResult   6: 29616 op, 346213500.00 ns, 11.6901 us/op
+WorkloadResult   7: 29616 op, 391409500.00 ns, 13.2162 us/op
+WorkloadResult   8: 29616 op, 351181000.00 ns, 11.8578 us/op
+// GC:  10 0 0 167745024 29616
+
+// AfterAll
+// Benchmark Process 32236 has exited with code 0.
+
+Mean = 10.104 μs, StdErr = 0.658 μs (6.51%), N = 8, StdDev = 1.862 μs
+Min = 8.486 μs, Q1 = 8.641 μs, Median = 9.157 μs, Q3 = 11.732 μs, Max = 13.216 μs
+IQR = 3.091 μs, LowerFence = 4.005 μs, UpperFence = 16.368 μs
+ConfidenceInterval = [6.544 μs; 13.664 μs] (CI 99.9%), Margin = 3.560 μs (35.23% of Mean)
+Skewness = 0.51, Kurtosis = 1.34, MValue = 3.2
+
+// ** Remained 30 (83,3 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 3m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 62083 --benchmarkName "TypedThroughputBenchmarks.ReadYamlLib(Shape: \"Records\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 0 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 328600.00 ns, 328.6000 us/op
+WorkloadJitting  2: 30 op, 4676300.00 ns, 155.8767 us/op
+WorkloadJitting  3: 30 op, 6747100.00 ns, 224.9033 us/op
+WorkloadJitting  4: 1 op, 62200.00 ns, 62.2000 us/op
+
+WorkloadPilot    1: 1 op, 48900.00 ns, 48.9000 us/op
+
+WorkloadPilot    1: 16 op, 461500.00 ns, 28.8438 us/op
+WorkloadPilot    2: 8672 op, 211374100.00 ns, 24.3743 us/op
+WorkloadPilot    3: 10272 op, 214410700.00 ns, 20.8733 us/op
+WorkloadPilot    4: 11984 op, 297993100.00 ns, 24.8659 us/op
+WorkloadPilot    5: 10064 op, 288778200.00 ns, 28.6942 us/op
+WorkloadPilot    6: 8720 op, 234058700.00 ns, 26.8416 us/op
+WorkloadPilot    7: 9328 op, 259006600.00 ns, 27.7666 us/op
+
+WorkloadWarmup   1: 9328 op, 217700100.00 ns, 23.3383 us/op
+WorkloadWarmup   2: 9328 op, 193474500.00 ns, 20.7413 us/op
+WorkloadWarmup   3: 9328 op, 196242600.00 ns, 21.0380 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 9328 op, 202643500.00 ns, 21.7242 us/op
+WorkloadActual   2: 9328 op, 195727500.00 ns, 20.9828 us/op
+WorkloadActual   3: 9328 op, 241654800.00 ns, 25.9064 us/op
+WorkloadActual   4: 9328 op, 243250100.00 ns, 26.0774 us/op
+WorkloadActual   5: 9328 op, 253516000.00 ns, 27.1780 us/op
+WorkloadActual   6: 9328 op, 277937000.00 ns, 29.7960 us/op
+WorkloadActual   7: 9328 op, 251763400.00 ns, 26.9901 us/op
+WorkloadActual   8: 9328 op, 310810600.00 ns, 33.3202 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 9328 op, 283053800.00 ns, 30.3445 us/op
+WorkloadResult   1: 9328 op, 202643500.00 ns, 21.7242 us/op
+WorkloadResult   2: 9328 op, 195727500.00 ns, 20.9828 us/op
+WorkloadResult   3: 9328 op, 241654800.00 ns, 25.9064 us/op
+WorkloadResult   4: 9328 op, 243250100.00 ns, 26.0774 us/op
+WorkloadResult   5: 9328 op, 253516000.00 ns, 27.1780 us/op
+WorkloadResult   6: 9328 op, 277937000.00 ns, 29.7960 us/op
+WorkloadResult   7: 9328 op, 251763400.00 ns, 26.9901 us/op
+// GC:  2 0 0 40073088 9328
+
+// AfterAll
+// Benchmark Process 38796 has exited with code 0.
+
+Mean = 25.522 μs, StdErr = 1.182 μs (4.63%), N = 7, StdDev = 3.126 μs
+Min = 20.983 μs, Q1 = 23.815 μs, Median = 26.077 μs, Q3 = 27.084 μs, Max = 29.796 μs
+IQR = 3.269 μs, LowerFence = 18.912 μs, UpperFence = 31.987 μs
+ConfidenceInterval = [18.481 μs; 32.564 μs] (CI 99.9%), Margin = 7.041 μs (27.59% of Mean)
+Skewness = -0.29, Kurtosis = 1.46, MValue = 2.8
+
+// ** Remained 29 (80,6 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 3m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 64074 --benchmarkName "TypedThroughputBenchmarks.ReadYamlDotNet(Shape: \"Records\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 1 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 2450100.00 ns, 2.4501 ms/op
+WorkloadJitting  2: 30 op, 76686900.00 ns, 2.5562 ms/op
+WorkloadJitting  3: 30 op, 64447000.00 ns, 2.1482 ms/op
+WorkloadJitting  4: 1 op, 597400.00 ns, 597.4000 us/op
+
+WorkloadPilot    1: 1 op, 337300.00 ns, 337.3000 us/op
+
+WorkloadPilot    1: 16 op, 5175800.00 ns, 323.4875 us/op
+WorkloadPilot    2: 784 op, 371111100.00 ns, 473.3560 us/op
+WorkloadPilot    3: 528 op, 234783600.00 ns, 444.6659 us/op
+WorkloadPilot    4: 576 op, 265553100.00 ns, 461.0297 us/op
+WorkloadPilot    5: 544 op, 197406200.00 ns, 362.8790 us/op
+WorkloadPilot    6: 704 op, 261061600.00 ns, 370.8261 us/op
+
+WorkloadWarmup   1: 704 op, 326935600.00 ns, 464.3972 us/op
+WorkloadWarmup   2: 704 op, 293527800.00 ns, 416.9429 us/op
+WorkloadWarmup   3: 704 op, 275573400.00 ns, 391.4395 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 704 op, 329756200.00 ns, 468.4037 us/op
+WorkloadActual   2: 704 op, 259725500.00 ns, 368.9283 us/op
+WorkloadActual   3: 704 op, 242796100.00 ns, 344.8808 us/op
+WorkloadActual   4: 704 op, 275793100.00 ns, 391.7516 us/op
+WorkloadActual   5: 704 op, 292424900.00 ns, 415.3763 us/op
+WorkloadActual   6: 704 op, 278762500.00 ns, 395.9695 us/op
+WorkloadActual   7: 704 op, 272209900.00 ns, 386.6618 us/op
+WorkloadActual   8: 704 op, 398886400.00 ns, 566.6000 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 704 op, 355076500.00 ns, 504.3700 us/op
+WorkloadResult   1: 704 op, 329756200.00 ns, 468.4037 us/op
+WorkloadResult   2: 704 op, 259725500.00 ns, 368.9283 us/op
+WorkloadResult   3: 704 op, 242796100.00 ns, 344.8808 us/op
+WorkloadResult   4: 704 op, 275793100.00 ns, 391.7516 us/op
+WorkloadResult   5: 704 op, 292424900.00 ns, 415.3763 us/op
+WorkloadResult   6: 704 op, 278762500.00 ns, 395.9695 us/op
+WorkloadResult   7: 704 op, 272209900.00 ns, 386.6618 us/op
+// GC:  10 1 0 178198944 704
+
+// AfterAll
+// Benchmark Process 15284 has exited with code 0.
+
+Mean = 395.996 μs, StdErr = 14.695 μs (3.71%), N = 7, StdDev = 38.878 μs
+Min = 344.881 μs, Q1 = 377.795 μs, Median = 391.752 μs, Q3 = 405.673 μs, Max = 468.404 μs
+IQR = 27.878 μs, LowerFence = 335.978 μs, UpperFence = 447.490 μs
+ConfidenceInterval = [308.434 μs; 483.558 μs] (CI 99.9%), Margin = 87.562 μs (22.11% of Mean)
+Skewness = 0.57, Kurtosis = 2.19, MValue = 2
+
+// ** Remained 28 (77,8 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 2m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 64085 --benchmarkName "TypedThroughputBenchmarks.ReadJson(Shape: \"Records\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 2 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 267600.00 ns, 267.6000 us/op
+WorkloadJitting  2: 30 op, 1627400.00 ns, 54.2467 us/op
+WorkloadJitting  3: 30 op, 3327200.00 ns, 110.9067 us/op
+WorkloadJitting  4: 1 op, 47800.00 ns, 47.8000 us/op
+
+WorkloadPilot    1: 1 op, 40800.00 ns, 40.8000 us/op
+
+WorkloadPilot    1: 16 op, 369200.00 ns, 23.0750 us/op
+WorkloadPilot    2: 10848 op, 219962000.00 ns, 20.2767 us/op
+WorkloadPilot    3: 12336 op, 248572000.00 ns, 20.1501 us/op
+WorkloadPilot    4: 12416 op, 247670600.00 ns, 19.9477 us/op
+WorkloadPilot    5: 12544 op, 255060000.00 ns, 20.3332 us/op
+WorkloadPilot    6: 12304 op, 248620400.00 ns, 20.2065 us/op
+WorkloadPilot    7: 12384 op, 260448200.00 ns, 21.0310 us/op
+WorkloadPilot    8: 11888 op, 243297400.00 ns, 20.4658 us/op
+WorkloadPilot    9: 12224 op, 246372800.00 ns, 20.1548 us/op
+WorkloadPilot   10: 12416 op, 248641300.00 ns, 20.0259 us/op
+WorkloadPilot   11: 12496 op, 225843100.00 ns, 18.0732 us/op
+WorkloadPilot   12: 13840 op, 233519000.00 ns, 16.8728 us/op
+WorkloadPilot   13: 14832 op, 304384400.00 ns, 20.5221 us/op
+
+WorkloadWarmup   1: 14832 op, 297524100.00 ns, 20.0596 us/op
+WorkloadWarmup   2: 14832 op, 294263000.00 ns, 19.8397 us/op
+WorkloadWarmup   3: 14832 op, 284594500.00 ns, 19.1879 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 14832 op, 295915500.00 ns, 19.9512 us/op
+WorkloadActual   2: 14832 op, 291837200.00 ns, 19.6762 us/op
+WorkloadActual   3: 14832 op, 305218800.00 ns, 20.5784 us/op
+WorkloadActual   4: 14832 op, 296378500.00 ns, 19.9824 us/op
+WorkloadActual   5: 14832 op, 306032700.00 ns, 20.6333 us/op
+WorkloadActual   6: 14832 op, 306044100.00 ns, 20.6340 us/op
+WorkloadActual   7: 14832 op, 299460100.00 ns, 20.1901 us/op
+WorkloadActual   8: 14832 op, 312923600.00 ns, 21.0979 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 14832 op, 307654400.00 ns, 20.7426 us/op
+WorkloadResult   1: 14832 op, 295915500.00 ns, 19.9512 us/op
+WorkloadResult   2: 14832 op, 291837200.00 ns, 19.6762 us/op
+WorkloadResult   3: 14832 op, 305218800.00 ns, 20.5784 us/op
+WorkloadResult   4: 14832 op, 296378500.00 ns, 19.9824 us/op
+WorkloadResult   5: 14832 op, 306032700.00 ns, 20.6333 us/op
+WorkloadResult   6: 14832 op, 306044100.00 ns, 20.6340 us/op
+WorkloadResult   7: 14832 op, 299460100.00 ns, 20.1901 us/op
+WorkloadResult   8: 14832 op, 312923600.00 ns, 21.0979 us/op
+// GC:  4 0 0 70718976 14832
+
+// AfterAll
+// Benchmark Process 26040 has exited with code 0.
+
+Mean = 20.343 μs, StdErr = 0.166 μs (0.82%), N = 8, StdDev = 0.470 μs
+Min = 19.676 μs, Q1 = 19.975 μs, Median = 20.384 μs, Q3 = 20.633 μs, Max = 21.098 μs
+IQR = 0.659 μs, LowerFence = 18.986 μs, UpperFence = 21.622 μs
+ConfidenceInterval = [19.444 μs; 21.241 μs] (CI 99.9%), Margin = 0.898 μs (4.42% of Mean)
+Skewness = 0.1, Kurtosis = 1.49, MValue = 2
+
+// ** Remained 27 (75,0 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 2m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 64120 --benchmarkName "TypedThroughputBenchmarks.WriteYamlLib(Shape: \"Records\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 3 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 230800.00 ns, 230.8000 us/op
+WorkloadJitting  2: 30 op, 2699200.00 ns, 89.9733 us/op
+WorkloadJitting  3: 30 op, 498400.00 ns, 16.6133 us/op
+WorkloadJitting  4: 1 op, 26200.00 ns, 26.2000 us/op
+
+WorkloadPilot    1: 1 op, 24500.00 ns, 24.5000 us/op
+
+WorkloadPilot    1: 16 op, 265700.00 ns, 16.6063 us/op
+WorkloadPilot    2: 15056 op, 212984500.00 ns, 14.1462 us/op
+WorkloadPilot    3: 17680 op, 248191500.00 ns, 14.0380 us/op
+WorkloadPilot    4: 17824 op, 259827200.00 ns, 14.5774 us/op
+WorkloadPilot    5: 17152 op, 245748000.00 ns, 14.3277 us/op
+WorkloadPilot    6: 17456 op, 240135900.00 ns, 13.7566 us/op
+WorkloadPilot    7: 18176 op, 236986300.00 ns, 13.0384 us/op
+WorkloadPilot    8: 19184 op, 264528500.00 ns, 13.7890 us/op
+WorkloadPilot    9: 18144 op, 245434600.00 ns, 13.5270 us/op
+WorkloadPilot   10: 18496 op, 187352000.00 ns, 10.1293 us/op
+WorkloadPilot   11: 24688 op, 248292800.00 ns, 10.0572 us/op
+WorkloadPilot   12: 24864 op, 309502600.00 ns, 12.4478 us/op
+
+WorkloadWarmup   1: 24864 op, 253060100.00 ns, 10.1778 us/op
+WorkloadWarmup   2: 24864 op, 273269800.00 ns, 10.9906 us/op
+WorkloadWarmup   3: 24864 op, 275010000.00 ns, 11.0606 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 24864 op, 326086800.00 ns, 13.1148 us/op
+WorkloadActual   2: 24864 op, 236907800.00 ns, 9.5281 us/op
+WorkloadActual   3: 24864 op, 270943000.00 ns, 10.8970 us/op
+WorkloadActual   4: 24864 op, 265624100.00 ns, 10.6831 us/op
+WorkloadActual   5: 24864 op, 222656900.00 ns, 8.9550 us/op
+WorkloadActual   6: 24864 op, 251413300.00 ns, 10.1115 us/op
+WorkloadActual   7: 24864 op, 280505100.00 ns, 11.2816 us/op
+WorkloadActual   8: 24864 op, 288205400.00 ns, 11.5913 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 24864 op, 273062100.00 ns, 10.9822 us/op
+WorkloadResult   1: 24864 op, 326086800.00 ns, 13.1148 us/op
+WorkloadResult   2: 24864 op, 236907800.00 ns, 9.5281 us/op
+WorkloadResult   3: 24864 op, 270943000.00 ns, 10.8970 us/op
+WorkloadResult   4: 24864 op, 265624100.00 ns, 10.6831 us/op
+WorkloadResult   5: 24864 op, 222656900.00 ns, 8.9550 us/op
+WorkloadResult   6: 24864 op, 251413300.00 ns, 10.1115 us/op
+WorkloadResult   7: 24864 op, 280505100.00 ns, 11.2816 us/op
+WorkloadResult   8: 24864 op, 288205400.00 ns, 11.5913 us/op
+// GC:  9 0 0 155748096 24864
+
+// AfterAll
+// Benchmark Process 36316 has exited with code 0.
+
+Mean = 10.770 μs, StdErr = 0.458 μs (4.25%), N = 8, StdDev = 1.294 μs
+Min = 8.955 μs, Q1 = 9.966 μs, Median = 10.790 μs, Q3 = 11.359 μs, Max = 13.115 μs
+IQR = 1.393 μs, LowerFence = 7.876 μs, UpperFence = 13.449 μs
+ConfidenceInterval = [8.295 μs; 13.245 μs] (CI 99.9%), Margin = 2.475 μs (22.98% of Mean)
+Skewness = 0.31, Kurtosis = 1.97, MValue = 2
+
+// ** Remained 26 (72,2 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 2m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 64129 --benchmarkName "TypedThroughputBenchmarks.WriteYamlDotNet(Shape: \"Records\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 4 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 2277200.00 ns, 2.2772 ms/op
+WorkloadJitting  2: 30 op, 61073800.00 ns, 2.0358 ms/op
+WorkloadJitting  3: 30 op, 76283200.00 ns, 2.5428 ms/op
+WorkloadJitting  4: 1 op, 608400.00 ns, 608.4000 us/op
+
+WorkloadPilot    1: 1 op, 535100.00 ns, 535.1000 us/op
+
+WorkloadPilot    1: 16 op, 7020400.00 ns, 438.7750 us/op
+WorkloadPilot    2: 576 op, 223881300.00 ns, 388.6828 us/op
+WorkloadPilot    3: 656 op, 216356500.00 ns, 329.8117 us/op
+WorkloadPilot    4: 768 op, 321488600.00 ns, 418.6049 us/op
+WorkloadPilot    5: 608 op, 279244800.00 ns, 459.2842 us/op
+WorkloadPilot    6: 544 op, 256622200.00 ns, 471.7320 us/op
+
+WorkloadWarmup   1: 544 op, 143548900.00 ns, 263.8767 us/op
+WorkloadWarmup   2: 544 op, 225237400.00 ns, 414.0393 us/op
+WorkloadWarmup   3: 544 op, 237310800.00 ns, 436.2331 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 544 op, 263451400.00 ns, 484.2857 us/op
+WorkloadActual   2: 544 op, 223233400.00 ns, 410.3555 us/op
+WorkloadActual   3: 544 op, 231149200.00 ns, 424.9066 us/op
+WorkloadActual   4: 544 op, 230717300.00 ns, 424.1127 us/op
+WorkloadActual   5: 544 op, 234699300.00 ns, 431.4325 us/op
+WorkloadActual   6: 544 op, 229175300.00 ns, 421.2781 us/op
+WorkloadActual   7: 544 op, 239656600.00 ns, 440.5452 us/op
+WorkloadActual   8: 544 op, 217900200.00 ns, 400.5518 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 544 op, 219583100.00 ns, 403.6454 us/op
+WorkloadResult   1: 544 op, 223233400.00 ns, 410.3555 us/op
+WorkloadResult   2: 544 op, 231149200.00 ns, 424.9066 us/op
+WorkloadResult   3: 544 op, 230717300.00 ns, 424.1127 us/op
+WorkloadResult   4: 544 op, 234699300.00 ns, 431.4325 us/op
+WorkloadResult   5: 544 op, 229175300.00 ns, 421.2781 us/op
+WorkloadResult   6: 544 op, 239656600.00 ns, 440.5452 us/op
+WorkloadResult   7: 544 op, 217900200.00 ns, 400.5518 us/op
+// GC:  4 0 0 83396720 544
+
+// AfterAll
+// Benchmark Process 30312 has exited with code 0.
+
+Mean = 421.883 μs, StdErr = 4.981 μs (1.18%), N = 7, StdDev = 13.177 μs
+Min = 400.552 μs, Q1 = 415.817 μs, Median = 424.113 μs, Q3 = 428.170 μs, Max = 440.545 μs
+IQR = 12.353 μs, LowerFence = 397.288 μs, UpperFence = 446.699 μs
+ConfidenceInterval = [392.205 μs; 451.561 μs] (CI 99.9%), Margin = 29.678 μs (7.03% of Mean)
+Skewness = -0.24, Kurtosis = 1.68, MValue = 2
+
+// ** Remained 25 (69,4 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 2m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 64133 --benchmarkName "TypedThroughputBenchmarks.WriteJson(Shape: \"Records\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 5 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 184500.00 ns, 184.5000 us/op
+WorkloadJitting  2: 30 op, 1247600.00 ns, 41.5867 us/op
+WorkloadJitting  3: 30 op, 2047500.00 ns, 68.2500 us/op
+WorkloadJitting  4: 1 op, 30300.00 ns, 30.3000 us/op
+
+WorkloadPilot    1: 1 op, 22000.00 ns, 22.0000 us/op
+
+WorkloadPilot    1: 16 op, 283900.00 ns, 17.7438 us/op
+WorkloadPilot    2: 14096 op, 185878900.00 ns, 13.1866 us/op
+WorkloadPilot    3: 18960 op, 238976100.00 ns, 12.6042 us/op
+WorkloadPilot    4: 19840 op, 244764900.00 ns, 12.3369 us/op
+WorkloadPilot    5: 20272 op, 251947800.00 ns, 12.4284 us/op
+WorkloadPilot    6: 20128 op, 257371200.00 ns, 12.7867 us/op
+WorkloadPilot    7: 19552 op, 252244300.00 ns, 12.9012 us/op
+
+WorkloadWarmup   1: 19552 op, 222474500.00 ns, 11.3786 us/op
+WorkloadWarmup   2: 19552 op, 159351400.00 ns, 8.1501 us/op
+WorkloadWarmup   3: 19552 op, 160931300.00 ns, 8.2309 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 19552 op, 176765300.00 ns, 9.0408 us/op
+WorkloadActual   2: 19552 op, 185025800.00 ns, 9.4633 us/op
+WorkloadActual   3: 19552 op, 165838300.00 ns, 8.4819 us/op
+WorkloadActual   4: 19552 op, 155615200.00 ns, 7.9590 us/op
+WorkloadActual   5: 19552 op, 155570800.00 ns, 7.9568 us/op
+WorkloadActual   6: 19552 op, 166632600.00 ns, 8.5225 us/op
+WorkloadActual   7: 19552 op, 163056000.00 ns, 8.3396 us/op
+WorkloadActual   8: 19552 op, 155648900.00 ns, 7.9608 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 19552 op, 189183200.00 ns, 9.6759 us/op
+WorkloadResult   1: 19552 op, 176765300.00 ns, 9.0408 us/op
+WorkloadResult   2: 19552 op, 185025800.00 ns, 9.4633 us/op
+WorkloadResult   3: 19552 op, 165838300.00 ns, 8.4819 us/op
+WorkloadResult   4: 19552 op, 155615200.00 ns, 7.9590 us/op
+WorkloadResult   5: 19552 op, 155570800.00 ns, 7.9568 us/op
+WorkloadResult   6: 19552 op, 166632600.00 ns, 8.5225 us/op
+WorkloadResult   7: 19552 op, 163056000.00 ns, 8.3396 us/op
+WorkloadResult   8: 19552 op, 155648900.00 ns, 7.9608 us/op
+// GC:  6 0 0 110742528 19552
+
+// AfterAll
+// Benchmark Process 35668 has exited with code 0.
+
+Mean = 8.466 μs, StdErr = 0.194 μs (2.30%), N = 8, StdDev = 0.550 μs
+Min = 7.957 μs, Q1 = 7.960 μs, Median = 8.411 μs, Q3 = 8.652 μs, Max = 9.463 μs
+IQR = 0.692 μs, LowerFence = 6.923 μs, UpperFence = 9.690 μs
+ConfidenceInterval = [7.414 μs; 9.517 μs] (CI 99.9%), Margin = 1.051 μs (12.42% of Mean)
+Skewness = 0.6, Kurtosis = 1.78, MValue = 2.67
+
+// ** Remained 24 (66,7 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 2m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 64140 --benchmarkName "TypedThroughputBenchmarks.ReadYamlLib(Shape: \"Small\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 6 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 213200.00 ns, 213.2000 us/op
+WorkloadJitting  2: 30 op, 423000.00 ns, 14.1000 us/op
+WorkloadJitting  3: 30 op, 553200.00 ns, 18.4400 us/op
+WorkloadJitting  4: 1 op, 23500.00 ns, 23.5000 us/op
+
+WorkloadPilot    1: 1 op, 14200.00 ns, 14.2000 us/op
+
+WorkloadPilot    1: 16 op, 40900.00 ns, 2.5563 us/op
+WorkloadPilot    2: 97808 op, 176750000.00 ns, 1.8071 us/op
+WorkloadPilot    3: 138352 op, 225312200.00 ns, 1.6285 us/op
+WorkloadPilot    4: 153520 op, 284984000.00 ns, 1.8563 us/op
+WorkloadPilot    5: 134688 op, 218437300.00 ns, 1.6218 us/op
+WorkloadPilot    6: 154160 op, 279633000.00 ns, 1.8139 us/op
+WorkloadPilot    7: 137824 op, 235398800.00 ns, 1.7080 us/op
+WorkloadPilot    8: 146384 op, 174634100.00 ns, 1.1930 us/op
+WorkloadPilot    9: 209568 op, 271333700.00 ns, 1.2947 us/op
+
+WorkloadWarmup   1: 209568 op, 217070500.00 ns, 1.0358 us/op
+WorkloadWarmup   2: 209568 op, 241585600.00 ns, 1.1528 us/op
+WorkloadWarmup   3: 209568 op, 262012600.00 ns, 1.2503 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 209568 op, 262830500.00 ns, 1.2542 us/op
+WorkloadActual   2: 209568 op, 229034100.00 ns, 1.0929 us/op
+WorkloadActual   3: 209568 op, 256911100.00 ns, 1.2259 us/op
+WorkloadActual   4: 209568 op, 281522200.00 ns, 1.3433 us/op
+WorkloadActual   5: 209568 op, 234479100.00 ns, 1.1189 us/op
+WorkloadActual   6: 209568 op, 234124400.00 ns, 1.1172 us/op
+WorkloadActual   7: 209568 op, 233580800.00 ns, 1.1146 us/op
+WorkloadActual   8: 209568 op, 257923500.00 ns, 1.2307 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 209568 op, 231929500.00 ns, 1.1067 us/op
+WorkloadResult   1: 209568 op, 262830500.00 ns, 1.2542 us/op
+WorkloadResult   2: 209568 op, 229034100.00 ns, 1.0929 us/op
+WorkloadResult   3: 209568 op, 256911100.00 ns, 1.2259 us/op
+WorkloadResult   4: 209568 op, 281522200.00 ns, 1.3433 us/op
+WorkloadResult   5: 209568 op, 234479100.00 ns, 1.1189 us/op
+WorkloadResult   6: 209568 op, 234124400.00 ns, 1.1172 us/op
+WorkloadResult   7: 209568 op, 233580800.00 ns, 1.1146 us/op
+WorkloadResult   8: 209568 op, 257923500.00 ns, 1.2307 us/op
+// GC:  3 0 0 63708672 209568
+
+// AfterAll
+// Benchmark Process 22088 has exited with code 0.
+
+Mean = 1.187 μs, StdErr = 0.032 μs (2.66%), N = 8, StdDev = 0.089 μs
+Min = 1.093 μs, Q1 = 1.117 μs, Median = 1.172 μs, Q3 = 1.237 μs, Max = 1.343 μs
+IQR = 0.120 μs, LowerFence = 0.936 μs, UpperFence = 1.417 μs
+ConfidenceInterval = [1.016 μs; 1.358 μs] (CI 99.9%), Margin = 0.171 μs (14.40% of Mean)
+Skewness = 0.41, Kurtosis = 1.51, MValue = 2
+
+// ** Remained 23 (63,9 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 2m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 64144 --benchmarkName "TypedThroughputBenchmarks.ReadYamlDotNet(Shape: \"Small\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 7 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 518600.00 ns, 518.6000 us/op
+WorkloadJitting  2: 30 op, 4914600.00 ns, 163.8200 us/op
+WorkloadJitting  3: 30 op, 6004900.00 ns, 200.1633 us/op
+WorkloadJitting  4: 1 op, 191600.00 ns, 191.6000 us/op
+
+WorkloadPilot    1: 1 op, 92300.00 ns, 92.3000 us/op
+
+WorkloadPilot    1: 16 op, 567000.00 ns, 35.4375 us/op
+WorkloadPilot    2: 7056 op, 177939400.00 ns, 25.2182 us/op
+WorkloadPilot    3: 9920 op, 223215400.00 ns, 22.5016 us/op
+WorkloadPilot    4: 11120 op, 320032300.00 ns, 28.7799 us/op
+WorkloadPilot    5: 8688 op, 219550200.00 ns, 25.2705 us/op
+WorkloadPilot    6: 9904 op, 317562400.00 ns, 32.0641 us/op
+WorkloadPilot    7: 7808 op, 247760800.00 ns, 31.7317 us/op
+WorkloadPilot    8: 7888 op, 223184000.00 ns, 28.2941 us/op
+WorkloadPilot    9: 8848 op, 196716500.00 ns, 22.2329 us/op
+WorkloadPilot   10: 11248 op, 236660700.00 ns, 21.0402 us/op
+WorkloadPilot   11: 11888 op, 271148500.00 ns, 22.8086 us/op
+
+WorkloadWarmup   1: 11888 op, 235843300.00 ns, 19.8388 us/op
+WorkloadWarmup   2: 11888 op, 213142000.00 ns, 17.9292 us/op
+WorkloadWarmup   3: 11888 op, 230546200.00 ns, 19.3932 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 11888 op, 205528500.00 ns, 17.2887 us/op
+WorkloadActual   2: 11888 op, 211458000.00 ns, 17.7875 us/op
+WorkloadActual   3: 11888 op, 234464500.00 ns, 19.7228 us/op
+WorkloadActual   4: 11888 op, 252421500.00 ns, 21.2333 us/op
+WorkloadActual   5: 11888 op, 204420100.00 ns, 17.1955 us/op
+WorkloadActual   6: 11888 op, 206884800.00 ns, 17.4028 us/op
+WorkloadActual   7: 11888 op, 219114700.00 ns, 18.4316 us/op
+WorkloadActual   8: 11888 op, 217031200.00 ns, 18.2563 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 11888 op, 207064300.00 ns, 17.4179 us/op
+WorkloadResult   1: 11888 op, 205528500.00 ns, 17.2887 us/op
+WorkloadResult   2: 11888 op, 211458000.00 ns, 17.7875 us/op
+WorkloadResult   3: 11888 op, 234464500.00 ns, 19.7228 us/op
+WorkloadResult   4: 11888 op, 204420100.00 ns, 17.1955 us/op
+WorkloadResult   5: 11888 op, 206884800.00 ns, 17.4028 us/op
+WorkloadResult   6: 11888 op, 219114700.00 ns, 18.4316 us/op
+WorkloadResult   7: 11888 op, 217031200.00 ns, 18.2563 us/op
+// GC:  14 0 0 250149920 11888
+
+// AfterAll
+// Benchmark Process 16512 has exited with code 0.
+
+Mean = 18.012 μs, StdErr = 0.337 μs (1.87%), N = 7, StdDev = 0.892 μs
+Min = 17.195 μs, Q1 = 17.346 μs, Median = 17.788 μs, Q3 = 18.344 μs, Max = 19.723 μs
+IQR = 0.998 μs, LowerFence = 15.849 μs, UpperFence = 19.841 μs
+ConfidenceInterval = [16.003 μs; 20.021 μs] (CI 99.9%), Margin = 2.009 μs (11.15% of Mean)
+Skewness = 0.79, Kurtosis = 2.13, MValue = 2
+
+// ** Remained 22 (61,1 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 2m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 62722 --benchmarkName "TypedThroughputBenchmarks.ReadJson(Shape: \"Small\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 8 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 197100.00 ns, 197.1000 us/op
+WorkloadJitting  2: 30 op, 178400.00 ns, 5.9467 us/op
+WorkloadJitting  3: 30 op, 203500.00 ns, 6.7833 us/op
+WorkloadJitting  4: 1 op, 23600.00 ns, 23.6000 us/op
+
+WorkloadPilot    1: 1 op, 14000.00 ns, 14.0000 us/op
+
+WorkloadPilot    1: 16 op, 21900.00 ns, 1.3688 us/op
+WorkloadPilot    2: 182656 op, 243659300.00 ns, 1.3340 us/op
+WorkloadPilot    3: 187424 op, 257718700.00 ns, 1.3751 us/op
+WorkloadPilot    4: 181824 op, 223022200.00 ns, 1.2266 us/op
+WorkloadPilot    5: 203824 op, 279145000.00 ns, 1.3695 us/op
+WorkloadPilot    6: 182544 op, 256633900.00 ns, 1.4059 us/op
+
+WorkloadWarmup   1: 182544 op, 255558400.00 ns, 1.4000 us/op
+WorkloadWarmup   2: 182544 op, 235674300.00 ns, 1.2911 us/op
+WorkloadWarmup   3: 182544 op, 256649200.00 ns, 1.4060 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 182544 op, 208097900.00 ns, 1.1400 us/op
+WorkloadActual   2: 182544 op, 207924200.00 ns, 1.1390 us/op
+WorkloadActual   3: 182544 op, 193887500.00 ns, 1.0621 us/op
+WorkloadActual   4: 182544 op, 161812700.00 ns, 886.4312 ns/op
+WorkloadActual   5: 182544 op, 146747600.00 ns, 803.9026 ns/op
+WorkloadActual   6: 182544 op, 239514400.00 ns, 1.3121 us/op
+WorkloadActual   7: 182544 op, 187694700.00 ns, 1.0282 us/op
+WorkloadActual   8: 182544 op, 146375800.00 ns, 801.8659 ns/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 182544 op, 174358000.00 ns, 955.1560 ns/op
+WorkloadResult   1: 182544 op, 208097900.00 ns, 1.1400 us/op
+WorkloadResult   2: 182544 op, 207924200.00 ns, 1.1390 us/op
+WorkloadResult   3: 182544 op, 193887500.00 ns, 1.0621 us/op
+WorkloadResult   4: 182544 op, 161812700.00 ns, 886.4312 ns/op
+WorkloadResult   5: 182544 op, 146747600.00 ns, 803.9026 ns/op
+WorkloadResult   6: 182544 op, 239514400.00 ns, 1.3121 us/op
+WorkloadResult   7: 182544 op, 187694700.00 ns, 1.0282 us/op
+WorkloadResult   8: 182544 op, 146375800.00 ns, 801.8659 ns/op
+// GC:  8 0 0 141654144 182544
+
+// AfterAll
+// Benchmark Process 37960 has exited with code 0.
+
+Mean = 1.022 μs, StdErr = 0.064 μs (6.24%), N = 8, StdDev = 0.180 μs
+Min = 0.802 μs, Q1 = 0.866 μs, Median = 1.045 μs, Q3 = 1.139 μs, Max = 1.312 μs
+IQR = 0.273 μs, LowerFence = 0.456 μs, UpperFence = 1.549 μs
+ConfidenceInterval = [0.677 μs; 1.367 μs] (CI 99.9%), Margin = 0.345 μs (33.76% of Mean)
+Skewness = 0.09, Kurtosis = 1.47, MValue = 2
+
+// ** Remained 21 (58,3 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 2m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 57205 --benchmarkName "TypedThroughputBenchmarks.WriteYamlLib(Shape: \"Small\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 9 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 151600.00 ns, 151.6000 us/op
+WorkloadJitting  2: 30 op, 195100.00 ns, 6.5033 us/op
+WorkloadJitting  3: 30 op, 272800.00 ns, 9.0933 us/op
+WorkloadJitting  4: 1 op, 13100.00 ns, 13.1000 us/op
+
+WorkloadPilot    1: 1 op, 11900.00 ns, 11.9000 us/op
+
+WorkloadPilot    1: 16 op, 22500.00 ns, 1.4063 us/op
+WorkloadPilot    2: 177792 op, 129754900.00 ns, 729.8129 ns/op
+WorkloadPilot    3: 342560 op, 251809500.00 ns, 735.0814 ns/op
+WorkloadPilot    4: 340112 op, 236936700.00 ns, 696.6432 ns/op
+WorkloadPilot    5: 358864 op, 221270000.00 ns, 616.5846 ns/op
+WorkloadPilot    6: 405472 op, 263260300.00 ns, 649.2688 ns/op
+WorkloadPilot    7: 385056 op, 192250700.00 ns, 499.2798 ns/op
+WorkloadPilot    8: 500736 op, 248256600.00 ns, 495.7834 ns/op
+WorkloadPilot    9: 504256 op, 310736500.00 ns, 616.2277 ns/op
+
+WorkloadWarmup   1: 504256 op, 240579500.00 ns, 477.0979 ns/op
+WorkloadWarmup   2: 504256 op, 235320100.00 ns, 466.6679 ns/op
+WorkloadWarmup   3: 504256 op, 219914700.00 ns, 436.1172 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 504256 op, 212537700.00 ns, 421.4877 ns/op
+WorkloadActual   2: 504256 op, 213085800.00 ns, 422.5746 ns/op
+WorkloadActual   3: 504256 op, 213747700.00 ns, 423.8873 ns/op
+WorkloadActual   4: 504256 op, 211605500.00 ns, 419.6390 ns/op
+WorkloadActual   5: 504256 op, 214288900.00 ns, 424.9605 ns/op
+WorkloadActual   6: 504256 op, 210640300.00 ns, 417.7249 ns/op
+WorkloadActual   7: 504256 op, 230919000.00 ns, 457.9400 ns/op
+WorkloadActual   8: 504256 op, 247137100.00 ns, 490.1024 ns/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 504256 op, 226579300.00 ns, 449.3339 ns/op
+WorkloadResult   1: 504256 op, 212537700.00 ns, 421.4877 ns/op
+WorkloadResult   2: 504256 op, 213085800.00 ns, 422.5746 ns/op
+WorkloadResult   3: 504256 op, 213747700.00 ns, 423.8873 ns/op
+WorkloadResult   4: 504256 op, 211605500.00 ns, 419.6390 ns/op
+WorkloadResult   5: 504256 op, 214288900.00 ns, 424.9605 ns/op
+WorkloadResult   6: 504256 op, 210640300.00 ns, 417.7249 ns/op
+// GC:  10 0 0 169430016 504256
+
+// AfterAll
+// Benchmark Process 4224 has exited with code 0.
+
+Mean = 421.712 ns, StdErr = 1.100 ns (0.26%), N = 6, StdDev = 2.693 ns
+Min = 417.725 ns, Q1 = 420.101 ns, Median = 422.031 ns, Q3 = 423.559 ns, Max = 424.961 ns
+IQR = 3.458 ns, LowerFence = 414.914 ns, UpperFence = 428.746 ns
+ConfidenceInterval = [414.159 ns; 429.265 ns] (CI 99.9%), Margin = 7.553 ns (1.79% of Mean)
+Skewness = -0.23, Kurtosis = 1.28, MValue = 2
+
+// ** Remained 20 (55,6 %) benchmark(s) to run. Estimated finish 2026-11-13 17:25 (0h 2m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 60440 --benchmarkName "TypedThroughputBenchmarks.WriteYamlDotNet(Shape: \"Small\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 10 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 742400.00 ns, 742.4000 us/op
+WorkloadJitting  2: 30 op, 4808700.00 ns, 160.2900 us/op
+WorkloadJitting  3: 30 op, 5983100.00 ns, 199.4367 us/op
+WorkloadJitting  4: 1 op, 237900.00 ns, 237.9000 us/op
+
+WorkloadPilot    1: 1 op, 131700.00 ns, 131.7000 us/op
+
+WorkloadPilot    1: 16 op, 621400.00 ns, 38.8375 us/op
+WorkloadPilot    2: 6448 op, 217651600.00 ns, 33.7549 us/op
+WorkloadPilot    3: 7408 op, 167603700.00 ns, 22.6247 us/op
+WorkloadPilot    4: 11056 op, 250079800.00 ns, 22.6194 us/op
+
+WorkloadWarmup   1: 11056 op, 279032200.00 ns, 25.2381 us/op
+WorkloadWarmup   2: 11056 op, 288171100.00 ns, 26.0647 us/op
+WorkloadWarmup   3: 11056 op, 285673000.00 ns, 25.8387 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 11056 op, 304188600.00 ns, 27.5134 us/op
+WorkloadActual   2: 11056 op, 241945200.00 ns, 21.8836 us/op
+WorkloadActual   3: 11056 op, 235546100.00 ns, 21.3048 us/op
+WorkloadActual   4: 11056 op, 251104900.00 ns, 22.7121 us/op
+WorkloadActual   5: 11056 op, 225354400.00 ns, 20.3830 us/op
+WorkloadActual   6: 11056 op, 210981900.00 ns, 19.0830 us/op
+WorkloadActual   7: 11056 op, 222363100.00 ns, 20.1124 us/op
+WorkloadActual   8: 11056 op, 209442800.00 ns, 18.9438 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 11056 op, 216490900.00 ns, 19.5813 us/op
+WorkloadResult   1: 11056 op, 241945200.00 ns, 21.8836 us/op
+WorkloadResult   2: 11056 op, 235546100.00 ns, 21.3048 us/op
+WorkloadResult   3: 11056 op, 251104900.00 ns, 22.7121 us/op
+WorkloadResult   4: 11056 op, 225354400.00 ns, 20.3830 us/op
+WorkloadResult   5: 11056 op, 210981900.00 ns, 19.0830 us/op
+WorkloadResult   6: 11056 op, 222363100.00 ns, 20.1124 us/op
+WorkloadResult   7: 11056 op, 209442800.00 ns, 18.9438 us/op
+// GC:  13 0 0 233891232 11056
+
+// AfterAll
+// Benchmark Process 38872 has exited with code 0.
+
+Mean = 20.632 μs, StdErr = 0.533 μs (2.58%), N = 7, StdDev = 1.410 μs
+Min = 18.944 μs, Q1 = 19.598 μs, Median = 20.383 μs, Q3 = 21.594 μs, Max = 22.712 μs
+IQR = 1.996 μs, LowerFence = 16.603 μs, UpperFence = 24.589 μs
+ConfidenceInterval = [17.456 μs; 23.807 μs] (CI 99.9%), Margin = 3.175 μs (15.39% of Mean)
+Skewness = 0.13, Kurtosis = 1.28, MValue = 2
+
+// ** Remained 19 (52,8 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 2m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 60452 --benchmarkName "TypedThroughputBenchmarks.WriteJson(Shape: \"Small\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 11 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 127600.00 ns, 127.6000 us/op
+WorkloadJitting  2: 30 op, 134300.00 ns, 4.4767 us/op
+WorkloadJitting  3: 30 op, 227600.00 ns, 7.5867 us/op
+WorkloadJitting  4: 1 op, 22200.00 ns, 22.2000 us/op
+
+WorkloadPilot    1: 1 op, 10200.00 ns, 10.2000 us/op
+
+WorkloadPilot    1: 16 op, 18000.00 ns, 1.1250 us/op
+WorkloadPilot    2: 222224 op, 143852800.00 ns, 647.3324 ns/op
+WorkloadPilot    3: 386208 op, 303892200.00 ns, 786.8615 ns/op
+WorkloadPilot    4: 317728 op, 208099300.00 ns, 654.9605 ns/op
+WorkloadPilot    5: 381712 op, 241450600.00 ns, 632.5465 ns/op
+WorkloadPilot    6: 395232 op, 219395700.00 ns, 555.1061 ns/op
+WorkloadPilot    7: 450368 op, 277847300.00 ns, 616.9339 ns/op
+WorkloadPilot    8: 405232 op, 268405400.00 ns, 662.3500 ns/op
+
+WorkloadWarmup   1: 405232 op, 277792400.00 ns, 685.5145 ns/op
+WorkloadWarmup   2: 405232 op, 220728800.00 ns, 544.6974 ns/op
+WorkloadWarmup   3: 405232 op, 238120900.00 ns, 587.6162 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 405232 op, 237095200.00 ns, 585.0851 ns/op
+WorkloadActual   2: 405232 op, 301063700.00 ns, 742.9416 ns/op
+WorkloadActual   3: 405232 op, 255714800.00 ns, 631.0331 ns/op
+WorkloadActual   4: 405232 op, 246333000.00 ns, 607.8814 ns/op
+WorkloadActual   5: 405232 op, 299276000.00 ns, 738.5300 ns/op
+WorkloadActual   6: 405232 op, 289990400.00 ns, 715.6157 ns/op
+WorkloadActual   7: 405232 op, 332656700.00 ns, 820.9043 ns/op
+WorkloadActual   8: 405232 op, 245790800.00 ns, 606.5434 ns/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 405232 op, 235954600.00 ns, 582.2704 ns/op
+WorkloadResult   1: 405232 op, 237095200.00 ns, 585.0851 ns/op
+WorkloadResult   2: 405232 op, 301063700.00 ns, 742.9416 ns/op
+WorkloadResult   3: 405232 op, 255714800.00 ns, 631.0331 ns/op
+WorkloadResult   4: 405232 op, 246333000.00 ns, 607.8814 ns/op
+WorkloadResult   5: 405232 op, 299276000.00 ns, 738.5300 ns/op
+WorkloadResult   6: 405232 op, 289990400.00 ns, 715.6157 ns/op
+WorkloadResult   7: 405232 op, 332656700.00 ns, 820.9043 ns/op
+WorkloadResult   8: 405232 op, 245790800.00 ns, 606.5434 ns/op
+// GC:  14 0 0 246381056 405232
+
+// AfterAll
+// Benchmark Process 26104 has exited with code 0.
+
+Mean = 681.067 ns, StdErr = 30.031 ns (4.41%), N = 8, StdDev = 84.941 ns
+Min = 585.085 ns, Q1 = 607.547 ns, Median = 673.324 ns, Q3 = 739.633 ns, Max = 820.904 ns
+IQR = 132.086 ns, LowerFence = 409.418 ns, UpperFence = 937.762 ns
+ConfidenceInterval = [518.662 ns; 843.471 ns] (CI 99.9%), Margin = 162.404 ns (23.85% of Mean)
+Skewness = 0.28, Kurtosis = 1.34, MValue = 4
+
+// ** Remained 18 (50,0 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 1m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 60458 --benchmarkName "TypedThroughputBenchmarks.ReadYamlLib(Shape: \"Small\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 6 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 268100.00 ns, 268.1000 us/op
+WorkloadJitting  2: 30 op, 341400.00 ns, 11.3800 us/op
+WorkloadJitting  3: 30 op, 409500.00 ns, 13.6500 us/op
+WorkloadJitting  4: 1 op, 18500.00 ns, 18.5000 us/op
+
+WorkloadPilot    1: 1 op, 7900.00 ns, 7.9000 us/op
+
+WorkloadPilot    1: 16 op, 22300.00 ns, 1.3938 us/op
+WorkloadPilot    2: 179376 op, 178114200.00 ns, 992.9656 ns/op
+WorkloadPilot    3: 251776 op, 244552900.00 ns, 971.3114 ns/op
+WorkloadPilot    4: 257392 op, 274604100.00 ns, 1.0669 us/op
+WorkloadPilot    5: 234336 op, 230341500.00 ns, 982.9540 ns/op
+WorkloadPilot    6: 254336 op, 244954600.00 ns, 963.1141 ns/op
+WorkloadPilot    7: 259584 op, 247618900.00 ns, 953.9066 ns/op
+WorkloadPilot    8: 262080 op, 256190300.00 ns, 977.5271 ns/op
+WorkloadPilot    9: 255760 op, 279323800.00 ns, 1.0921 us/op
+
+WorkloadWarmup   1: 255760 op, 251731100.00 ns, 984.2473 ns/op
+WorkloadWarmup   2: 255760 op, 286050100.00 ns, 1.1184 us/op
+WorkloadWarmup   3: 255760 op, 248405000.00 ns, 971.2426 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 255760 op, 248368100.00 ns, 971.0983 ns/op
+WorkloadActual   2: 255760 op, 257527000.00 ns, 1.0069 us/op
+WorkloadActual   3: 255760 op, 247368900.00 ns, 967.1915 ns/op
+WorkloadActual   4: 255760 op, 246772200.00 ns, 964.8585 ns/op
+WorkloadActual   5: 255760 op, 262249000.00 ns, 1.0254 us/op
+WorkloadActual   6: 255760 op, 253012200.00 ns, 989.2563 ns/op
+WorkloadActual   7: 255760 op, 244283400.00 ns, 955.1275 ns/op
+WorkloadActual   8: 255760 op, 242277500.00 ns, 947.2846 ns/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 255760 op, 281585700.00 ns, 1.1010 us/op
+WorkloadResult   1: 255760 op, 248368100.00 ns, 971.0983 ns/op
+WorkloadResult   2: 255760 op, 257527000.00 ns, 1.0069 us/op
+WorkloadResult   3: 255760 op, 247368900.00 ns, 967.1915 ns/op
+WorkloadResult   4: 255760 op, 246772200.00 ns, 964.8585 ns/op
+WorkloadResult   5: 255760 op, 262249000.00 ns, 1.0254 us/op
+WorkloadResult   6: 255760 op, 253012200.00 ns, 989.2563 ns/op
+WorkloadResult   7: 255760 op, 244283400.00 ns, 955.1275 ns/op
+WorkloadResult   8: 255760 op, 242277500.00 ns, 947.2846 ns/op
+// GC:  4 0 0 77751040 255760
+
+// AfterAll
+// Benchmark Process 33016 has exited with code 0.
+
+Mean = 978.387 ns, StdErr = 9.458 ns (0.97%), N = 8, StdDev = 26.750 ns
+Min = 947.285 ns, Q1 = 962.426 ns, Median = 969.145 ns, Q3 = 993.669 ns, Max = 1,025.371 ns
+IQR = 31.244 ns, LowerFence = 915.560 ns, UpperFence = 1,040.535 ns
+ConfidenceInterval = [927.241 ns; 1,029.533 ns] (CI 99.9%), Margin = 51.146 ns (5.23% of Mean)
+Skewness = 0.53, Kurtosis = 1.67, MValue = 2
+
+// ** Remained 17 (47,2 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 1m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 60464 --benchmarkName "TypedThroughputBenchmarks.ReadYamlDotNet(Shape: \"Small\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 7 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 271900.00 ns, 271.9000 us/op
+WorkloadJitting  2: 30 op, 2626700.00 ns, 87.5567 us/op
+WorkloadJitting  3: 30 op, 4088000.00 ns, 136.2667 us/op
+WorkloadJitting  4: 1 op, 144100.00 ns, 144.1000 us/op
+
+WorkloadPilot    1: 1 op, 68000.00 ns, 68.0000 us/op
+
+WorkloadPilot    1: 16 op, 321500.00 ns, 20.0938 us/op
+WorkloadPilot    2: 12448 op, 218074700.00 ns, 17.5189 us/op
+WorkloadPilot    3: 14272 op, 254053800.00 ns, 17.8009 us/op
+WorkloadPilot    4: 14048 op, 251631600.00 ns, 17.9123 us/op
+WorkloadPilot    5: 13968 op, 239588100.00 ns, 17.1526 us/op
+WorkloadPilot    6: 14576 op, 248674500.00 ns, 17.0605 us/op
+WorkloadPilot    7: 14656 op, 258615400.00 ns, 17.6457 us/op
+
+WorkloadWarmup   1: 14656 op, 262937200.00 ns, 17.9406 us/op
+WorkloadWarmup   2: 14656 op, 262078700.00 ns, 17.8820 us/op
+WorkloadWarmup   3: 14656 op, 259125200.00 ns, 17.6805 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 14656 op, 266442300.00 ns, 18.1797 us/op
+WorkloadActual   2: 14656 op, 248307800.00 ns, 16.9424 us/op
+WorkloadActual   3: 14656 op, 250050900.00 ns, 17.0613 us/op
+WorkloadActual   4: 14656 op, 245192100.00 ns, 16.7298 us/op
+WorkloadActual   5: 14656 op, 245768900.00 ns, 16.7692 us/op
+WorkloadActual   6: 14656 op, 259516200.00 ns, 17.7072 us/op
+WorkloadActual   7: 14656 op, 245001200.00 ns, 16.7168 us/op
+WorkloadActual   8: 14656 op, 249046100.00 ns, 16.9928 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 14656 op, 256846200.00 ns, 17.5250 us/op
+WorkloadResult   1: 14656 op, 248307800.00 ns, 16.9424 us/op
+WorkloadResult   2: 14656 op, 250050900.00 ns, 17.0613 us/op
+WorkloadResult   3: 14656 op, 245192100.00 ns, 16.7298 us/op
+WorkloadResult   4: 14656 op, 245768900.00 ns, 16.7692 us/op
+WorkloadResult   5: 14656 op, 259516200.00 ns, 17.7072 us/op
+WorkloadResult   6: 14656 op, 245001200.00 ns, 16.7168 us/op
+WorkloadResult   7: 14656 op, 249046100.00 ns, 16.9928 us/op
+// GC:  18 0 0 311326880 14656
+
+// AfterAll
+// Benchmark Process 35292 has exited with code 0.
+
+Mean = 16.988 μs, StdErr = 0.130 μs (0.77%), N = 7, StdDev = 0.345 μs
+Min = 16.717 μs, Q1 = 16.749 μs, Median = 16.942 μs, Q3 = 17.027 μs, Max = 17.707 μs
+IQR = 0.278 μs, LowerFence = 16.333 μs, UpperFence = 17.443 μs
+ConfidenceInterval = [16.212 μs; 17.765 μs] (CI 99.9%), Margin = 0.776 μs (4.57% of Mean)
+Skewness = 1.13, Kurtosis = 2.82, MValue = 2
+
+// ** Remained 16 (44,4 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 1m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 60475 --benchmarkName "TypedThroughputBenchmarks.ReadJson(Shape: \"Small\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 8 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 167300.00 ns, 167.3000 us/op
+WorkloadJitting  2: 30 op, 195500.00 ns, 6.5167 us/op
+WorkloadJitting  3: 30 op, 251500.00 ns, 8.3833 us/op
+WorkloadJitting  4: 1 op, 15900.00 ns, 15.9000 us/op
+
+WorkloadPilot    1: 1 op, 7800.00 ns, 7.8000 us/op
+
+WorkloadPilot    1: 16 op, 17500.00 ns, 1.0938 us/op
+WorkloadPilot    2: 228576 op, 153773500.00 ns, 672.7456 ns/op
+WorkloadPilot    3: 371616 op, 240284600.00 ns, 646.5938 ns/op
+WorkloadPilot    4: 386656 op, 251511000.00 ns, 650.4774 ns/op
+WorkloadPilot    5: 384336 op, 241397800.00 ns, 628.0905 ns/op
+WorkloadPilot    6: 398032 op, 250689300.00 ns, 629.8220 ns/op
+WorkloadPilot    7: 396944 op, 248414400.00 ns, 625.8172 ns/op
+WorkloadPilot    8: 399488 op, 251202500.00 ns, 628.8111 ns/op
+
+WorkloadWarmup   1: 399488 op, 255467900.00 ns, 639.4883 ns/op
+WorkloadWarmup   2: 399488 op, 254933800.00 ns, 638.1513 ns/op
+WorkloadWarmup   3: 399488 op, 260487300.00 ns, 652.0529 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 399488 op, 271411300.00 ns, 679.3979 ns/op
+WorkloadActual   2: 399488 op, 263204800.00 ns, 658.8553 ns/op
+WorkloadActual   3: 399488 op, 277936200.00 ns, 695.7310 ns/op
+WorkloadActual   4: 399488 op, 257816000.00 ns, 645.3661 ns/op
+WorkloadActual   5: 399488 op, 258765700.00 ns, 647.7434 ns/op
+WorkloadActual   6: 399488 op, 257365500.00 ns, 644.2384 ns/op
+WorkloadActual   7: 399488 op, 258794100.00 ns, 647.8145 ns/op
+WorkloadActual   8: 399488 op, 258333400.00 ns, 646.6612 ns/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 399488 op, 269738200.00 ns, 675.2098 ns/op
+WorkloadResult   1: 399488 op, 271411300.00 ns, 679.3979 ns/op
+WorkloadResult   2: 399488 op, 263204800.00 ns, 658.8553 ns/op
+WorkloadResult   3: 399488 op, 257816000.00 ns, 645.3661 ns/op
+WorkloadResult   4: 399488 op, 258765700.00 ns, 647.7434 ns/op
+WorkloadResult   5: 399488 op, 257365500.00 ns, 644.2384 ns/op
+WorkloadResult   6: 399488 op, 258794100.00 ns, 647.8145 ns/op
+WorkloadResult   7: 399488 op, 258333400.00 ns, 646.6612 ns/op
+// GC:  18 0 0 310002688 399488
+
+// AfterAll
+// Benchmark Process 18108 has exited with code 0.
+
+Mean = 652.868 ns, StdErr = 4.783 ns (0.73%), N = 7, StdDev = 12.654 ns
+Min = 644.238 ns, Q1 = 646.014 ns, Median = 647.743 ns, Q3 = 653.335 ns, Max = 679.398 ns
+IQR = 7.321 ns, LowerFence = 635.032 ns, UpperFence = 664.317 ns
+ConfidenceInterval = [624.368 ns; 681.368 ns] (CI 99.9%), Margin = 28.500 ns (4.37% of Mean)
+Skewness = 1.22, Kurtosis = 2.83, MValue = 2
+
+// ** Remained 15 (41,7 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 1m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 60479 --benchmarkName "TypedThroughputBenchmarks.WriteYamlLib(Shape: \"Small\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 9 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 156600.00 ns, 156.6000 us/op
+WorkloadJitting  2: 30 op, 97800.00 ns, 3.2600 us/op
+WorkloadJitting  3: 30 op, 218200.00 ns, 7.2733 us/op
+WorkloadJitting  4: 1 op, 9700.00 ns, 9.7000 us/op
+
+WorkloadPilot    1: 1 op, 4600.00 ns, 4.6000 us/op
+
+WorkloadPilot    1: 16 op, 11500.00 ns, 718.7500 ns/op
+WorkloadPilot    2: 347840 op, 149420000.00 ns, 429.5653 ns/op
+WorkloadPilot    3: 581984 op, 228063400.00 ns, 391.8723 ns/op
+WorkloadPilot    4: 637968 op, 265650900.00 ns, 416.4016 ns/op
+WorkloadPilot    5: 600384 op, 235999300.00 ns, 393.0806 ns/op
+WorkloadPilot    6: 636016 op, 253846500.00 ns, 399.1197 ns/op
+WorkloadPilot    7: 626384 op, 258814900.00 ns, 413.1889 ns/op
+
+WorkloadWarmup   1: 626384 op, 269967000.00 ns, 430.9928 ns/op
+WorkloadWarmup   2: 626384 op, 242551400.00 ns, 387.2248 ns/op
+WorkloadWarmup   3: 626384 op, 242610400.00 ns, 387.3190 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 626384 op, 256022500.00 ns, 408.7309 ns/op
+WorkloadActual   2: 626384 op, 258417000.00 ns, 412.5536 ns/op
+WorkloadActual   3: 626384 op, 252269600.00 ns, 402.7395 ns/op
+WorkloadActual   4: 626384 op, 253796000.00 ns, 405.1764 ns/op
+WorkloadActual   5: 626384 op, 259783700.00 ns, 414.7355 ns/op
+WorkloadActual   6: 626384 op, 256577600.00 ns, 409.6171 ns/op
+WorkloadActual   7: 626384 op, 299634600.00 ns, 478.3561 ns/op
+WorkloadActual   8: 626384 op, 263869400.00 ns, 421.2582 ns/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 626384 op, 347915700.00 ns, 555.4352 ns/op
+WorkloadResult   1: 626384 op, 256022500.00 ns, 408.7309 ns/op
+WorkloadResult   2: 626384 op, 258417000.00 ns, 412.5536 ns/op
+WorkloadResult   3: 626384 op, 252269600.00 ns, 402.7395 ns/op
+WorkloadResult   4: 626384 op, 253796000.00 ns, 405.1764 ns/op
+WorkloadResult   5: 626384 op, 259783700.00 ns, 414.7355 ns/op
+WorkloadResult   6: 626384 op, 256577600.00 ns, 409.6171 ns/op
+WorkloadResult   7: 626384 op, 263869400.00 ns, 421.2582 ns/op
+// GC:  12 0 0 210465024 626384
+
+// AfterAll
+// Benchmark Process 15264 has exited with code 0.
+
+Mean = 410.687 ns, StdErr = 2.341 ns (0.57%), N = 7, StdDev = 6.193 ns
+Min = 402.740 ns, Q1 = 406.954 ns, Median = 409.617 ns, Q3 = 413.645 ns, Max = 421.258 ns
+IQR = 6.691 ns, LowerFence = 396.917 ns, UpperFence = 423.681 ns
+ConfidenceInterval = [396.739 ns; 424.636 ns] (CI 99.9%), Margin = 13.948 ns (3.40% of Mean)
+Skewness = 0.35, Kurtosis = 1.72, MValue = 2
+
+// ** Remained 14 (38,9 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 1m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 62626 --benchmarkName "TypedThroughputBenchmarks.WriteYamlDotNet(Shape: \"Small\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 10 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 545000.00 ns, 545.0000 us/op
+WorkloadJitting  2: 30 op, 3529000.00 ns, 117.6333 us/op
+WorkloadJitting  3: 30 op, 5471200.00 ns, 182.3733 us/op
+WorkloadJitting  4: 1 op, 182700.00 ns, 182.7000 us/op
+
+WorkloadPilot    1: 1 op, 53600.00 ns, 53.6000 us/op
+
+WorkloadPilot    1: 16 op, 331700.00 ns, 20.7313 us/op
+WorkloadPilot    2: 12064 op, 217860700.00 ns, 18.0587 us/op
+WorkloadPilot    3: 13856 op, 254026900.00 ns, 18.3334 us/op
+WorkloadPilot    4: 13648 op, 240085000.00 ns, 17.5912 us/op
+WorkloadPilot    5: 14224 op, 252558300.00 ns, 17.7558 us/op
+WorkloadPilot    6: 14080 op, 234286800.00 ns, 16.6397 us/op
+WorkloadPilot    7: 15024 op, 256131300.00 ns, 17.0481 us/op
+
+WorkloadWarmup   1: 15024 op, 266556700.00 ns, 17.7421 us/op
+WorkloadWarmup   2: 15024 op, 264298300.00 ns, 17.5917 us/op
+WorkloadWarmup   3: 15024 op, 256257500.00 ns, 17.0565 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 15024 op, 269799800.00 ns, 17.9579 us/op
+WorkloadActual   2: 15024 op, 261731400.00 ns, 17.4209 us/op
+WorkloadActual   3: 15024 op, 263923100.00 ns, 17.5668 us/op
+WorkloadActual   4: 15024 op, 307989400.00 ns, 20.4998 us/op
+WorkloadActual   5: 15024 op, 276014000.00 ns, 18.3715 us/op
+WorkloadActual   6: 15024 op, 306150100.00 ns, 20.3774 us/op
+WorkloadActual   7: 15024 op, 319426000.00 ns, 21.2610 us/op
+WorkloadActual   8: 15024 op, 319237000.00 ns, 21.2485 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 15024 op, 276252500.00 ns, 18.3874 us/op
+WorkloadResult   1: 15024 op, 269799800.00 ns, 17.9579 us/op
+WorkloadResult   2: 15024 op, 261731400.00 ns, 17.4209 us/op
+WorkloadResult   3: 15024 op, 263923100.00 ns, 17.5668 us/op
+WorkloadResult   4: 15024 op, 307989400.00 ns, 20.4998 us/op
+WorkloadResult   5: 15024 op, 276014000.00 ns, 18.3715 us/op
+WorkloadResult   6: 15024 op, 306150100.00 ns, 20.3774 us/op
+WorkloadResult   7: 15024 op, 319426000.00 ns, 21.2610 us/op
+WorkloadResult   8: 15024 op, 319237000.00 ns, 21.2485 us/op
+// GC:  18 0 0 315430928 15024
+
+// AfterAll
+// Benchmark Process 30564 has exited with code 0.
+
+Mean = 19.338 μs, StdErr = 0.589 μs (3.05%), N = 8, StdDev = 1.666 μs
+Min = 17.421 μs, Q1 = 17.860 μs, Median = 19.374 μs, Q3 = 20.687 μs, Max = 21.261 μs
+IQR = 2.827 μs, LowerFence = 13.620 μs, UpperFence = 24.927 μs
+ConfidenceInterval = [16.153 μs; 22.523 μs] (CI 99.9%), Margin = 3.185 μs (16.47% of Mean)
+Skewness = 0.02, Kurtosis = 0.94, MValue = 4
+
+// ** Remained 13 (36,1 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 1m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 58655 --benchmarkName "TypedThroughputBenchmarks.WriteJson(Shape: \"Small\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 11 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 161800.00 ns, 161.8000 us/op
+WorkloadJitting  2: 30 op, 209700.00 ns, 6.9900 us/op
+WorkloadJitting  3: 30 op, 173500.00 ns, 5.7833 us/op
+WorkloadJitting  4: 1 op, 14900.00 ns, 14.9000 us/op
+
+WorkloadPilot    1: 1 op, 12900.00 ns, 12.9000 us/op
+
+WorkloadPilot    1: 16 op, 15500.00 ns, 968.7500 ns/op
+WorkloadPilot    2: 258080 op, 137208700.00 ns, 531.6518 ns/op
+WorkloadPilot    3: 470240 op, 218224300.00 ns, 464.0700 ns/op
+WorkloadPilot    4: 538720 op, 247147100.00 ns, 458.7673 ns/op
+WorkloadPilot    5: 544944 op, 248303700.00 ns, 455.6499 ns/op
+WorkloadPilot    6: 548672 op, 252665000.00 ns, 460.5028 ns/op
+WorkloadPilot    7: 542896 op, 249629900.00 ns, 459.8116 ns/op
+WorkloadPilot    8: 543712 op, 246236800.00 ns, 452.8809 ns/op
+WorkloadPilot    9: 552032 op, 256738800.00 ns, 465.0796 ns/op
+WorkloadPilot   10: 537552 op, 260067300.00 ns, 483.7993 ns/op
+
+WorkloadWarmup   1: 537552 op, 321558800.00 ns, 598.1911 ns/op
+WorkloadWarmup   2: 537552 op, 299611800.00 ns, 557.3634 ns/op
+WorkloadWarmup   3: 537552 op, 324771900.00 ns, 604.1683 ns/op
+
+// BeforeActualRun
+WorkloadActual   1: 537552 op, 281403600.00 ns, 523.4909 ns/op
+WorkloadActual   2: 537552 op, 294186600.00 ns, 547.2710 ns/op
+WorkloadActual   3: 537552 op, 290352200.00 ns, 540.1379 ns/op
+WorkloadActual   4: 537552 op, 296436600.00 ns, 551.4566 ns/op
+WorkloadActual   5: 537552 op, 283998100.00 ns, 528.3174 ns/op
+WorkloadActual   6: 537552 op, 282761500.00 ns, 526.0170 ns/op
+WorkloadActual   7: 537552 op, 260158100.00 ns, 483.9682 ns/op
+WorkloadActual   8: 537552 op, 285160400.00 ns, 530.4797 ns/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 537552 op, 288382000.00 ns, 536.4728 ns/op
+WorkloadResult   1: 537552 op, 281403600.00 ns, 523.4909 ns/op
+WorkloadResult   2: 537552 op, 294186600.00 ns, 547.2710 ns/op
+WorkloadResult   3: 537552 op, 290352200.00 ns, 540.1379 ns/op
+WorkloadResult   4: 537552 op, 296436600.00 ns, 551.4566 ns/op
+WorkloadResult   5: 537552 op, 283998100.00 ns, 528.3174 ns/op
+WorkloadResult   6: 537552 op, 282761500.00 ns, 526.0170 ns/op
+WorkloadResult   7: 537552 op, 260158100.00 ns, 483.9682 ns/op
+WorkloadResult   8: 537552 op, 285160400.00 ns, 530.4797 ns/op
+// GC:  19 0 0 326831616 537552
+
+// AfterAll
+// Benchmark Process 31752 has exited with code 0.
+
+Mean = 528.892 ns, StdErr = 7.358 ns (1.39%), N = 8, StdDev = 20.812 ns
+Min = 483.968 ns, Q1 = 525.385 ns, Median = 529.399 ns, Q3 = 541.921 ns, Max = 551.457 ns
+IQR = 16.536 ns, LowerFence = 500.582 ns, UpperFence = 566.725 ns
+ConfidenceInterval = [489.101 ns; 568.684 ns] (CI 99.9%), Margin = 39.791 ns (7.52% of Mean)
+Skewness = -0.99, Kurtosis = 2.97, MValue = 2
+
+// ** Remained 12 (33,3 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 1m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 63007 --benchmarkName "TypedThroughputBenchmarks.ReadYamlLib(Shape: \"Text\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 12 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 215300.00 ns, 215.3000 us/op
+WorkloadJitting  2: 30 op, 835600.00 ns, 27.8533 us/op
+WorkloadJitting  3: 30 op, 939300.00 ns, 31.3100 us/op
+WorkloadJitting  4: 1 op, 27100.00 ns, 27.1000 us/op
+
+WorkloadPilot    1: 1 op, 13500.00 ns, 13.5000 us/op
+
+WorkloadPilot    1: 16 op, 75700.00 ns, 4.7313 us/op
+WorkloadPilot    2: 52848 op, 227537100.00 ns, 4.3055 us/op
+WorkloadPilot    3: 58080 op, 247818100.00 ns, 4.2668 us/op
+WorkloadPilot    4: 58592 op, 252367800.00 ns, 4.3072 us/op
+WorkloadPilot    5: 58048 op, 244247900.00 ns, 4.2077 us/op
+WorkloadPilot    6: 59424 op, 254183600.00 ns, 4.2775 us/op
+WorkloadPilot    7: 58448 op, 249678000.00 ns, 4.2718 us/op
+WorkloadPilot    8: 58528 op, 253614600.00 ns, 4.3332 us/op
+
+WorkloadWarmup   1: 58528 op, 253266500.00 ns, 4.3273 us/op
+WorkloadWarmup   2: 58528 op, 247105700.00 ns, 4.2220 us/op
+WorkloadWarmup   3: 58528 op, 248062600.00 ns, 4.2384 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 58528 op, 268630800.00 ns, 4.5898 us/op
+WorkloadActual   2: 58528 op, 263401000.00 ns, 4.5004 us/op
+WorkloadActual   3: 58528 op, 257947400.00 ns, 4.4072 us/op
+WorkloadActual   4: 58528 op, 307329500.00 ns, 5.2510 us/op
+WorkloadActual   5: 58528 op, 286398400.00 ns, 4.8934 us/op
+WorkloadActual   6: 58528 op, 260510600.00 ns, 4.4510 us/op
+WorkloadActual   7: 58528 op, 295437700.00 ns, 5.0478 us/op
+WorkloadActual   8: 58528 op, 301745800.00 ns, 5.1556 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 58528 op, 290924300.00 ns, 4.9707 us/op
+WorkloadResult   1: 58528 op, 268630800.00 ns, 4.5898 us/op
+WorkloadResult   2: 58528 op, 263401000.00 ns, 4.5004 us/op
+WorkloadResult   3: 58528 op, 257947400.00 ns, 4.4072 us/op
+WorkloadResult   4: 58528 op, 307329500.00 ns, 5.2510 us/op
+WorkloadResult   5: 58528 op, 286398400.00 ns, 4.8934 us/op
+WorkloadResult   6: 58528 op, 260510600.00 ns, 4.4510 us/op
+WorkloadResult   7: 58528 op, 295437700.00 ns, 5.0478 us/op
+WorkloadResult   8: 58528 op, 301745800.00 ns, 5.1556 us/op
+// GC:  22 0 0 382070784 58528
+
+// AfterAll
+// Benchmark Process 31116 has exited with code 0.
+
+Mean = 4.787 μs, StdErr = 0.120 μs (2.51%), N = 8, StdDev = 0.340 μs
+Min = 4.407 μs, Q1 = 4.488 μs, Median = 4.742 μs, Q3 = 5.075 μs, Max = 5.251 μs
+IQR = 0.587 μs, LowerFence = 3.608 μs, UpperFence = 5.955 μs
+ConfidenceInterval = [4.137 μs; 5.437 μs] (CI 99.9%), Margin = 0.650 μs (13.57% of Mean)
+Skewness = 0.14, Kurtosis = 1.04, MValue = 2
+
+// ** Remained 11 (30,6 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 1m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 56392 --benchmarkName "TypedThroughputBenchmarks.ReadYamlDotNet(Shape: \"Text\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 13 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 535100.00 ns, 535.1000 us/op
+WorkloadJitting  2: 30 op, 9693200.00 ns, 323.1067 us/op
+WorkloadJitting  3: 30 op, 8139200.00 ns, 271.3067 us/op
+WorkloadJitting  4: 1 op, 214200.00 ns, 214.2000 us/op
+
+WorkloadPilot    1: 1 op, 106700.00 ns, 106.7000 us/op
+
+WorkloadPilot    1: 16 op, 916000.00 ns, 57.2500 us/op
+WorkloadPilot    2: 4368 op, 211404800.00 ns, 48.3985 us/op
+WorkloadPilot    3: 5168 op, 237453500.00 ns, 45.9469 us/op
+WorkloadPilot    4: 5456 op, 258946500.00 ns, 47.4609 us/op
+WorkloadPilot    5: 5280 op, 257673300.00 ns, 48.8018 us/op
+WorkloadPilot    6: 5136 op, 256676800.00 ns, 49.9760 us/op
+
+WorkloadWarmup   1: 5136 op, 247240200.00 ns, 48.1387 us/op
+WorkloadWarmup   2: 5136 op, 252240000.00 ns, 49.1121 us/op
+WorkloadWarmup   3: 5136 op, 286814800.00 ns, 55.8440 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 5136 op, 276762400.00 ns, 53.8868 us/op
+WorkloadActual   2: 5136 op, 247248800.00 ns, 48.1403 us/op
+WorkloadActual   3: 5136 op, 256272900.00 ns, 49.8974 us/op
+WorkloadActual   4: 5136 op, 245422200.00 ns, 47.7847 us/op
+WorkloadActual   5: 5136 op, 234161800.00 ns, 45.5923 us/op
+WorkloadActual   6: 5136 op, 245350400.00 ns, 47.7707 us/op
+WorkloadActual   7: 5136 op, 245785600.00 ns, 47.8555 us/op
+WorkloadActual   8: 5136 op, 255466500.00 ns, 49.7404 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 5136 op, 246315700.00 ns, 47.9587 us/op
+WorkloadResult   1: 5136 op, 247248800.00 ns, 48.1403 us/op
+WorkloadResult   2: 5136 op, 256272900.00 ns, 49.8974 us/op
+WorkloadResult   3: 5136 op, 245422200.00 ns, 47.7847 us/op
+WorkloadResult   4: 5136 op, 234161800.00 ns, 45.5923 us/op
+WorkloadResult   5: 5136 op, 245350400.00 ns, 47.7707 us/op
+WorkloadResult   6: 5136 op, 245785600.00 ns, 47.8555 us/op
+WorkloadResult   7: 5136 op, 255466500.00 ns, 49.7404 us/op
+// GC:  11 1 0 187916544 5136
+
+// AfterAll
+// Benchmark Process 28404 has exited with code 0.
+
+Mean = 48.112 μs, StdErr = 0.545 μs (1.13%), N = 7, StdDev = 1.442 μs
+Min = 45.592 μs, Q1 = 47.778 μs, Median = 47.855 μs, Q3 = 48.940 μs, Max = 49.897 μs
+IQR = 1.163 μs, LowerFence = 46.034 μs, UpperFence = 50.684 μs
+ConfidenceInterval = [44.864 μs; 51.360 μs] (CI 99.9%), Margin = 3.248 μs (6.75% of Mean)
+Skewness = -0.29, Kurtosis = 1.9, MValue = 2
+
+// ** Remained 10 (27,8 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 1m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 54008 --benchmarkName "TypedThroughputBenchmarks.ReadJson(Shape: \"Text\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 14 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 236100.00 ns, 236.1000 us/op
+WorkloadJitting  2: 30 op, 1048600.00 ns, 34.9533 us/op
+WorkloadJitting  3: 30 op, 2021400.00 ns, 67.3800 us/op
+WorkloadJitting  4: 1 op, 29600.00 ns, 29.6000 us/op
+
+WorkloadPilot    1: 1 op, 21000.00 ns, 21.0000 us/op
+
+WorkloadPilot    1: 16 op, 210100.00 ns, 13.1313 us/op
+WorkloadPilot    2: 19040 op, 243272400.00 ns, 12.7769 us/op
+WorkloadPilot    3: 19568 op, 246768500.00 ns, 12.6108 us/op
+WorkloadPilot    4: 19824 op, 276096200.00 ns, 13.9274 us/op
+WorkloadPilot    5: 17952 op, 237369200.00 ns, 13.2224 us/op
+WorkloadPilot    6: 18912 op, 260030600.00 ns, 13.7495 us/op
+WorkloadPilot    7: 18192 op, 251599700.00 ns, 13.8302 us/op
+
+WorkloadWarmup   1: 18192 op, 231165800.00 ns, 12.7070 us/op
+WorkloadWarmup   2: 18192 op, 254259700.00 ns, 13.9765 us/op
+WorkloadWarmup   3: 18192 op, 234096200.00 ns, 12.8681 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 18192 op, 250014000.00 ns, 13.7431 us/op
+WorkloadActual   2: 18192 op, 263723600.00 ns, 14.4967 us/op
+WorkloadActual   3: 18192 op, 266755700.00 ns, 14.6634 us/op
+WorkloadActual   4: 18192 op, 257623300.00 ns, 14.1614 us/op
+WorkloadActual   5: 18192 op, 253177200.00 ns, 13.9170 us/op
+WorkloadActual   6: 18192 op, 244540700.00 ns, 13.4422 us/op
+WorkloadActual   7: 18192 op, 266038700.00 ns, 14.6239 us/op
+WorkloadActual   8: 18192 op, 282959000.00 ns, 15.5540 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 18192 op, 233574200.00 ns, 12.8394 us/op
+WorkloadResult   1: 18192 op, 250014000.00 ns, 13.7431 us/op
+WorkloadResult   2: 18192 op, 263723600.00 ns, 14.4967 us/op
+WorkloadResult   3: 18192 op, 266755700.00 ns, 14.6634 us/op
+WorkloadResult   4: 18192 op, 257623300.00 ns, 14.1614 us/op
+WorkloadResult   5: 18192 op, 253177200.00 ns, 13.9170 us/op
+WorkloadResult   6: 18192 op, 244540700.00 ns, 13.4422 us/op
+WorkloadResult   7: 18192 op, 266038700.00 ns, 14.6239 us/op
+WorkloadResult   8: 18192 op, 282959000.00 ns, 15.5540 us/op
+// GC:  7 0 0 127344000 18192
+
+// AfterAll
+// Benchmark Process 33040 has exited with code 0.
+
+Mean = 14.325 μs, StdErr = 0.234 μs (1.63%), N = 8, StdDev = 0.661 μs
+Min = 13.442 μs, Q1 = 13.873 μs, Median = 14.329 μs, Q3 = 14.634 μs, Max = 15.554 μs
+IQR = 0.760 μs, LowerFence = 12.733 μs, UpperFence = 15.774 μs
+ConfidenceInterval = [13.062 μs; 15.588 μs] (CI 99.9%), Margin = 1.263 μs (8.82% of Mean)
+Skewness = 0.42, Kurtosis = 2, MValue = 2.4
+
+// ** Remained 9 (25,0 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 0m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 54020 --benchmarkName "TypedThroughputBenchmarks.WriteYamlLib(Shape: \"Text\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 15 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 176300.00 ns, 176.3000 us/op
+WorkloadJitting  2: 30 op, 1732300.00 ns, 57.7433 us/op
+WorkloadJitting  3: 30 op, 1352000.00 ns, 45.0667 us/op
+WorkloadJitting  4: 1 op, 16000.00 ns, 16.0000 us/op
+
+WorkloadPilot    1: 1 op, 12100.00 ns, 12.1000 us/op
+
+WorkloadPilot    1: 16 op, 91000.00 ns, 5.6875 us/op
+WorkloadPilot    2: 43968 op, 229293300.00 ns, 5.2150 us/op
+WorkloadPilot    3: 47952 op, 249036600.00 ns, 5.1935 us/op
+WorkloadPilot    4: 48144 op, 265607800.00 ns, 5.5169 us/op
+WorkloadPilot    5: 45328 op, 232567600.00 ns, 5.1308 us/op
+WorkloadPilot    6: 48736 op, 252215000.00 ns, 5.1751 us/op
+WorkloadPilot    7: 48320 op, 246077500.00 ns, 5.0927 us/op
+WorkloadPilot    8: 49104 op, 265210300.00 ns, 5.4010 us/op
+
+WorkloadWarmup   1: 49104 op, 251893100.00 ns, 5.1298 us/op
+WorkloadWarmup   2: 49104 op, 254217100.00 ns, 5.1771 us/op
+WorkloadWarmup   3: 49104 op, 278582500.00 ns, 5.6733 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 49104 op, 288098300.00 ns, 5.8671 us/op
+WorkloadActual   2: 49104 op, 254038800.00 ns, 5.1735 us/op
+WorkloadActual   3: 49104 op, 253471600.00 ns, 5.1619 us/op
+WorkloadActual   4: 49104 op, 253738200.00 ns, 5.1674 us/op
+WorkloadActual   5: 49104 op, 274317100.00 ns, 5.5865 us/op
+WorkloadActual   6: 49104 op, 261347200.00 ns, 5.3223 us/op
+WorkloadActual   7: 49104 op, 255753300.00 ns, 5.2084 us/op
+WorkloadActual   8: 49104 op, 252442900.00 ns, 5.1410 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 49104 op, 255414000.00 ns, 5.2015 us/op
+WorkloadResult   1: 49104 op, 254038800.00 ns, 5.1735 us/op
+WorkloadResult   2: 49104 op, 253471600.00 ns, 5.1619 us/op
+WorkloadResult   3: 49104 op, 253738200.00 ns, 5.1674 us/op
+WorkloadResult   4: 49104 op, 274317100.00 ns, 5.5865 us/op
+WorkloadResult   5: 49104 op, 261347200.00 ns, 5.3223 us/op
+WorkloadResult   6: 49104 op, 255753300.00 ns, 5.2084 us/op
+WorkloadResult   7: 49104 op, 252442900.00 ns, 5.1410 us/op
+// GC:  24 0 0 416401920 49104
+
+// AfterAll
+// Benchmark Process 2532 has exited with code 0.
+
+Mean = 5.252 μs, StdErr = 0.060 μs (1.15%), N = 7, StdDev = 0.159 μs
+Min = 5.141 μs, Q1 = 5.165 μs, Median = 5.173 μs, Q3 = 5.265 μs, Max = 5.586 μs
+IQR = 0.101 μs, LowerFence = 5.014 μs, UpperFence = 5.416 μs
+ConfidenceInterval = [4.893 μs; 5.611 μs] (CI 99.9%), Margin = 0.359 μs (6.84% of Mean)
+Skewness = 1.22, Kurtosis = 2.86, MValue = 2
+
+// ** Remained 8 (22,2 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 0m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 54024 --benchmarkName "TypedThroughputBenchmarks.WriteYamlDotNet(Shape: \"Text\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 16 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 1548900.00 ns, 1.5489 ms/op
+WorkloadJitting  2: 30 op, 32281200.00 ns, 1.0760 ms/op
+WorkloadJitting  3: 30 op, 14793200.00 ns, 493.1067 us/op
+WorkloadJitting  4: 1 op, 227400.00 ns, 227.4000 us/op
+
+WorkloadPilot    1: 1 op, 121100.00 ns, 121.1000 us/op
+
+WorkloadPilot    1: 16 op, 1209300.00 ns, 75.5813 us/op
+WorkloadPilot    2: 3312 op, 251166400.00 ns, 75.8353 us/op
+
+WorkloadWarmup   1: 3312 op, 260742500.00 ns, 78.7266 us/op
+WorkloadWarmup   2: 3312 op, 246181900.00 ns, 74.3303 us/op
+WorkloadWarmup   3: 3312 op, 250769000.00 ns, 75.7153 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 3312 op, 254399100.00 ns, 76.8113 us/op
+WorkloadActual   2: 3312 op, 258748500.00 ns, 78.1245 us/op
+WorkloadActual   3: 3312 op, 245584700.00 ns, 74.1500 us/op
+WorkloadActual   4: 3312 op, 249407600.00 ns, 75.3042 us/op
+WorkloadActual   5: 3312 op, 250277800.00 ns, 75.5670 us/op
+WorkloadActual   6: 3312 op, 263526000.00 ns, 79.5670 us/op
+WorkloadActual   7: 3312 op, 251942000.00 ns, 76.0694 us/op
+WorkloadActual   8: 3312 op, 251692600.00 ns, 75.9941 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 3312 op, 252429800.00 ns, 76.2167 us/op
+WorkloadResult   1: 3312 op, 254399100.00 ns, 76.8113 us/op
+WorkloadResult   2: 3312 op, 258748500.00 ns, 78.1245 us/op
+WorkloadResult   3: 3312 op, 245584700.00 ns, 74.1500 us/op
+WorkloadResult   4: 3312 op, 249407600.00 ns, 75.3042 us/op
+WorkloadResult   5: 3312 op, 250277800.00 ns, 75.5670 us/op
+WorkloadResult   6: 3312 op, 263526000.00 ns, 79.5670 us/op
+WorkloadResult   7: 3312 op, 251942000.00 ns, 76.0694 us/op
+WorkloadResult   8: 3312 op, 251692600.00 ns, 75.9941 us/op
+// GC:  9 0 0 151873376 3312
+
+// AfterAll
+// Benchmark Process 12876 has exited with code 0.
+
+Mean = 76.448 μs, StdErr = 0.603 μs (0.79%), N = 8, StdDev = 1.707 μs
+Min = 74.150 μs, Q1 = 75.501 μs, Median = 76.032 μs, Q3 = 77.140 μs, Max = 79.567 μs
+IQR = 1.638 μs, LowerFence = 73.044 μs, UpperFence = 79.597 μs
+ConfidenceInterval = [73.186 μs; 79.711 μs] (CI 99.9%), Margin = 3.263 μs (4.27% of Mean)
+Skewness = 0.52, Kurtosis = 1.96, MValue = 2
+
+// ** Remained 7 (19,4 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 0m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 54027 --benchmarkName "TypedThroughputBenchmarks.WriteJson(Shape: \"Text\")" --job ".NET 10.0" --diagnoserRunMode 3 --benchmarkId 17 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\1\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 10.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 10.0.15+8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\10.0.15\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 145300.00 ns, 145.3000 us/op
+WorkloadJitting  2: 30 op, 515100.00 ns, 17.1700 us/op
+WorkloadJitting  3: 30 op, 407200.00 ns, 13.5733 us/op
+WorkloadJitting  4: 1 op, 27700.00 ns, 27.7000 us/op
+
+WorkloadPilot    1: 1 op, 18400.00 ns, 18.4000 us/op
+
+WorkloadPilot    1: 16 op, 138800.00 ns, 8.6750 us/op
+WorkloadPilot    2: 28832 op, 233745800.00 ns, 8.1072 us/op
+WorkloadPilot    3: 30848 op, 248282700.00 ns, 8.0486 us/op
+WorkloadPilot    4: 31072 op, 248733700.00 ns, 8.0051 us/op
+WorkloadPilot    5: 31232 op, 247665800.00 ns, 7.9299 us/op
+WorkloadPilot    6: 31536 op, 250867500.00 ns, 7.9550 us/op
+WorkloadPilot    7: 31440 op, 252607600.00 ns, 8.0346 us/op
+WorkloadPilot    8: 31120 op, 252517000.00 ns, 8.1143 us/op
+
+WorkloadWarmup   1: 31120 op, 256633500.00 ns, 8.2466 us/op
+WorkloadWarmup   2: 31120 op, 251283200.00 ns, 8.0747 us/op
+WorkloadWarmup   3: 31120 op, 255497800.00 ns, 8.2101 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 31120 op, 254963400.00 ns, 8.1929 us/op
+WorkloadActual   2: 31120 op, 265465500.00 ns, 8.5304 us/op
+WorkloadActual   3: 31120 op, 252797900.00 ns, 8.1233 us/op
+WorkloadActual   4: 31120 op, 251404900.00 ns, 8.0786 us/op
+WorkloadActual   5: 31120 op, 249357400.00 ns, 8.0128 us/op
+WorkloadActual   6: 31120 op, 279038600.00 ns, 8.9665 us/op
+WorkloadActual   7: 31120 op, 253143200.00 ns, 8.1344 us/op
+WorkloadActual   8: 31120 op, 251985600.00 ns, 8.0972 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 31120 op, 250389100.00 ns, 8.0459 us/op
+WorkloadResult   1: 31120 op, 254963400.00 ns, 8.1929 us/op
+WorkloadResult   2: 31120 op, 265465500.00 ns, 8.5304 us/op
+WorkloadResult   3: 31120 op, 252797900.00 ns, 8.1233 us/op
+WorkloadResult   4: 31120 op, 251404900.00 ns, 8.0786 us/op
+WorkloadResult   5: 31120 op, 249357400.00 ns, 8.0128 us/op
+WorkloadResult   6: 31120 op, 253143200.00 ns, 8.1344 us/op
+WorkloadResult   7: 31120 op, 251985600.00 ns, 8.0972 us/op
+// GC:  22 0 0 381904640 31120
+
+// AfterAll
+// Benchmark Process 35824 has exited with code 0.
+
+Mean = 8.167 μs, StdErr = 0.064 μs (0.78%), N = 7, StdDev = 0.169 μs
+Min = 8.013 μs, Q1 = 8.088 μs, Median = 8.123 μs, Q3 = 8.164 μs, Max = 8.530 μs
+IQR = 0.076 μs, LowerFence = 7.974 μs, UpperFence = 8.277 μs
+ConfidenceInterval = [7.786 μs; 8.549 μs] (CI 99.9%), Margin = 0.382 μs (4.67% of Mean)
+Skewness = 1.27, Kurtosis = 3.14, MValue = 2
+
+// ** Remained 6 (16,7 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 0m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 59063 --benchmarkName "TypedThroughputBenchmarks.ReadYamlLib(Shape: \"Text\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 12 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 175400.00 ns, 175.4000 us/op
+WorkloadJitting  2: 30 op, 691500.00 ns, 23.0500 us/op
+WorkloadJitting  3: 30 op, 1036500.00 ns, 34.5500 us/op
+WorkloadJitting  4: 1 op, 30700.00 ns, 30.7000 us/op
+
+WorkloadPilot    1: 1 op, 16800.00 ns, 16.8000 us/op
+
+WorkloadPilot    1: 16 op, 74700.00 ns, 4.6688 us/op
+WorkloadPilot    2: 53552 op, 223679500.00 ns, 4.1769 us/op
+WorkloadPilot    3: 59856 op, 243584900.00 ns, 4.0695 us/op
+WorkloadPilot    4: 61440 op, 245798600.00 ns, 4.0006 us/op
+WorkloadPilot    5: 62496 op, 255381500.00 ns, 4.0864 us/op
+WorkloadPilot    6: 61184 op, 250130000.00 ns, 4.0882 us/op
+WorkloadPilot    7: 61152 op, 263839000.00 ns, 4.3145 us/op
+
+WorkloadWarmup   1: 61152 op, 269598000.00 ns, 4.4087 us/op
+WorkloadWarmup   2: 61152 op, 261651500.00 ns, 4.2787 us/op
+WorkloadWarmup   3: 61152 op, 263897300.00 ns, 4.3154 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 61152 op, 268578100.00 ns, 4.3920 us/op
+WorkloadActual   2: 61152 op, 255099800.00 ns, 4.1716 us/op
+WorkloadActual   3: 61152 op, 249996800.00 ns, 4.0881 us/op
+WorkloadActual   4: 61152 op, 249581500.00 ns, 4.0813 us/op
+WorkloadActual   5: 61152 op, 254057900.00 ns, 4.1545 us/op
+WorkloadActual   6: 61152 op, 252438500.00 ns, 4.1280 us/op
+WorkloadActual   7: 61152 op, 251995800.00 ns, 4.1208 us/op
+WorkloadActual   8: 61152 op, 259676000.00 ns, 4.2464 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 61152 op, 253758100.00 ns, 4.1496 us/op
+WorkloadResult   1: 61152 op, 255099800.00 ns, 4.1716 us/op
+WorkloadResult   2: 61152 op, 249996800.00 ns, 4.0881 us/op
+WorkloadResult   3: 61152 op, 249581500.00 ns, 4.0813 us/op
+WorkloadResult   4: 61152 op, 254057900.00 ns, 4.1545 us/op
+WorkloadResult   5: 61152 op, 252438500.00 ns, 4.1280 us/op
+WorkloadResult   6: 61152 op, 251995800.00 ns, 4.1208 us/op
+WorkloadResult   7: 61152 op, 259676000.00 ns, 4.2464 us/op
+// GC:  23 0 0 399200256 61152
+
+// AfterAll
+// Benchmark Process 36200 has exited with code 0.
+
+Mean = 4.142 μs, StdErr = 0.021 μs (0.52%), N = 7, StdDev = 0.057 μs
+Min = 4.081 μs, Q1 = 4.104 μs, Median = 4.128 μs, Q3 = 4.163 μs, Max = 4.246 μs
+IQR = 0.059 μs, LowerFence = 4.017 μs, UpperFence = 4.251 μs
+ConfidenceInterval = [4.014 μs; 4.269 μs] (CI 99.9%), Margin = 0.127 μs (3.07% of Mean)
+Skewness = 0.63, Kurtosis = 2.01, MValue = 2
+
+// ** Remained 5 (13,9 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 0m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 59068 --benchmarkName "TypedThroughputBenchmarks.ReadYamlDotNet(Shape: \"Text\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 13 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 548000.00 ns, 548.0000 us/op
+WorkloadJitting  2: 30 op, 9162900.00 ns, 305.4300 us/op
+WorkloadJitting  3: 30 op, 8883100.00 ns, 296.1033 us/op
+WorkloadJitting  4: 1 op, 204200.00 ns, 204.2000 us/op
+
+WorkloadPilot    1: 1 op, 121400.00 ns, 121.4000 us/op
+
+WorkloadPilot    1: 16 op, 743100.00 ns, 46.4438 us/op
+WorkloadPilot    2: 5392 op, 252829200.00 ns, 46.8897 us/op
+WorkloadPilot    3: 5344 op, 261135500.00 ns, 48.8652 us/op
+WorkloadPilot    4: 5120 op, 248194000.00 ns, 48.4754 us/op
+WorkloadPilot    5: 5168 op, 249903100.00 ns, 48.3559 us/op
+WorkloadPilot    6: 5184 op, 236917100.00 ns, 45.7016 us/op
+WorkloadPilot    7: 5472 op, 246871500.00 ns, 45.1154 us/op
+WorkloadPilot    8: 5552 op, 258039000.00 ns, 46.4768 us/op
+
+WorkloadWarmup   1: 5552 op, 245280800.00 ns, 44.1788 us/op
+WorkloadWarmup   2: 5552 op, 248165300.00 ns, 44.6984 us/op
+WorkloadWarmup   3: 5552 op, 253461400.00 ns, 45.6523 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 5552 op, 253907800.00 ns, 45.7327 us/op
+WorkloadActual   2: 5552 op, 249273900.00 ns, 44.8980 us/op
+WorkloadActual   3: 5552 op, 246996500.00 ns, 44.4878 us/op
+WorkloadActual   4: 5552 op, 245564000.00 ns, 44.2298 us/op
+WorkloadActual   5: 5552 op, 282074300.00 ns, 50.8059 us/op
+WorkloadActual   6: 5552 op, 247942900.00 ns, 44.6583 us/op
+WorkloadActual   7: 5552 op, 245308500.00 ns, 44.1838 us/op
+WorkloadActual   8: 5552 op, 249001100.00 ns, 44.8489 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 5552 op, 272002800.00 ns, 48.9919 us/op
+WorkloadResult   1: 5552 op, 253907800.00 ns, 45.7327 us/op
+WorkloadResult   2: 5552 op, 249273900.00 ns, 44.8980 us/op
+WorkloadResult   3: 5552 op, 246996500.00 ns, 44.4878 us/op
+WorkloadResult   4: 5552 op, 245564000.00 ns, 44.2298 us/op
+WorkloadResult   5: 5552 op, 247942900.00 ns, 44.6583 us/op
+WorkloadResult   6: 5552 op, 245308500.00 ns, 44.1838 us/op
+WorkloadResult   7: 5552 op, 249001100.00 ns, 44.8489 us/op
+// GC:  12 1 0 201582688 5552
+
+// AfterAll
+// Benchmark Process 14552 has exited with code 0.
+
+Mean = 44.720 μs, StdErr = 0.199 μs (0.44%), N = 7, StdDev = 0.526 μs
+Min = 44.184 μs, Q1 = 44.359 μs, Median = 44.658 μs, Q3 = 44.873 μs, Max = 45.733 μs
+IQR = 0.515 μs, LowerFence = 43.587 μs, UpperFence = 45.645 μs
+ConfidenceInterval = [43.536 μs; 45.904 μs] (CI 99.9%), Margin = 1.184 μs (2.65% of Mean)
+Skewness = 0.75, Kurtosis = 2.23, MValue = 2
+
+// ** Remained 4 (11,1 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 0m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.ReadJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 59079 --benchmarkName "TypedThroughputBenchmarks.ReadJson(Shape: \"Text\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 14 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 248500.00 ns, 248.5000 us/op
+WorkloadJitting  2: 30 op, 920400.00 ns, 30.6800 us/op
+WorkloadJitting  3: 30 op, 3415800.00 ns, 113.8600 us/op
+WorkloadJitting  4: 1 op, 26700.00 ns, 26.7000 us/op
+
+WorkloadPilot    1: 1 op, 34100.00 ns, 34.1000 us/op
+
+WorkloadPilot    1: 16 op, 212000.00 ns, 13.2500 us/op
+WorkloadPilot    2: 18880 op, 272898800.00 ns, 14.4544 us/op
+WorkloadPilot    3: 17296 op, 266708800.00 ns, 15.4203 us/op
+WorkloadPilot    4: 16224 op, 228650500.00 ns, 14.0933 us/op
+WorkloadPilot    5: 17744 op, 243701400.00 ns, 13.7343 us/op
+WorkloadPilot    6: 18208 op, 261105200.00 ns, 14.3401 us/op
+
+WorkloadWarmup   1: 18208 op, 278920100.00 ns, 15.3185 us/op
+WorkloadWarmup   2: 18208 op, 252935200.00 ns, 13.8914 us/op
+WorkloadWarmup   3: 18208 op, 259995700.00 ns, 14.2792 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 18208 op, 240203300.00 ns, 13.1922 us/op
+WorkloadActual   2: 18208 op, 251803800.00 ns, 13.8293 us/op
+WorkloadActual   3: 18208 op, 242139700.00 ns, 13.2985 us/op
+WorkloadActual   4: 18208 op, 244124100.00 ns, 13.4075 us/op
+WorkloadActual   5: 18208 op, 250356500.00 ns, 13.7498 us/op
+WorkloadActual   6: 18208 op, 251185900.00 ns, 13.7954 us/op
+WorkloadActual   7: 18208 op, 232455600.00 ns, 12.7667 us/op
+WorkloadActual   8: 18208 op, 234205500.00 ns, 12.8628 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 18208 op, 241506300.00 ns, 13.2637 us/op
+WorkloadResult   1: 18208 op, 240203300.00 ns, 13.1922 us/op
+WorkloadResult   2: 18208 op, 251803800.00 ns, 13.8293 us/op
+WorkloadResult   3: 18208 op, 242139700.00 ns, 13.2985 us/op
+WorkloadResult   4: 18208 op, 244124100.00 ns, 13.4075 us/op
+WorkloadResult   5: 18208 op, 250356500.00 ns, 13.7498 us/op
+WorkloadResult   6: 18208 op, 251185900.00 ns, 13.7954 us/op
+WorkloadResult   7: 18208 op, 232455600.00 ns, 12.7667 us/op
+WorkloadResult   8: 18208 op, 234205500.00 ns, 12.8628 us/op
+// GC:  7 0 0 127456000 18208
+
+// AfterAll
+// Benchmark Process 37688 has exited with code 0.
+
+Mean = 13.363 μs, StdErr = 0.146 μs (1.09%), N = 8, StdDev = 0.413 μs
+Min = 12.767 μs, Q1 = 13.110 μs, Median = 13.353 μs, Q3 = 13.761 μs, Max = 13.829 μs
+IQR = 0.651 μs, LowerFence = 12.133 μs, UpperFence = 14.738 μs
+ConfidenceInterval = [12.573 μs; 14.153 μs] (CI 99.9%), Margin = 0.790 μs (5.91% of Mean)
+Skewness = -0.18, Kurtosis = 1.26, MValue = 2
+
+// ** Remained 3 (8,3 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 0m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 59098 --benchmarkName "TypedThroughputBenchmarks.WriteYamlLib(Shape: \"Text\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 15 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 152000.00 ns, 152.0000 us/op
+WorkloadJitting  2: 30 op, 612800.00 ns, 20.4267 us/op
+WorkloadJitting  3: 30 op, 1455100.00 ns, 48.5033 us/op
+WorkloadJitting  4: 1 op, 19600.00 ns, 19.6000 us/op
+
+WorkloadPilot    1: 1 op, 12000.00 ns, 12.0000 us/op
+
+WorkloadPilot    1: 16 op, 109100.00 ns, 6.8188 us/op
+WorkloadPilot    2: 36672 op, 196144700.00 ns, 5.3486 us/op
+WorkloadPilot    3: 46752 op, 240763300.00 ns, 5.1498 us/op
+WorkloadPilot    4: 48560 op, 274645000.00 ns, 5.6558 us/op
+WorkloadPilot    5: 44208 op, 277915300.00 ns, 6.2865 us/op
+WorkloadPilot    6: 39776 op, 242817000.00 ns, 6.1046 us/op
+WorkloadPilot    7: 40960 op, 235068800.00 ns, 5.7390 us/op
+WorkloadPilot    8: 43568 op, 262322900.00 ns, 6.0210 us/op
+
+WorkloadWarmup   1: 43568 op, 286217000.00 ns, 6.5694 us/op
+WorkloadWarmup   2: 43568 op, 241771700.00 ns, 5.5493 us/op
+WorkloadWarmup   3: 43568 op, 247300800.00 ns, 5.6762 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 43568 op, 240406600.00 ns, 5.5180 us/op
+WorkloadActual   2: 43568 op, 245307200.00 ns, 5.6304 us/op
+WorkloadActual   3: 43568 op, 253327500.00 ns, 5.8145 us/op
+WorkloadActual   4: 43568 op, 247183000.00 ns, 5.6735 us/op
+WorkloadActual   5: 43568 op, 262921700.00 ns, 6.0347 us/op
+WorkloadActual   6: 43568 op, 252705100.00 ns, 5.8002 us/op
+WorkloadActual   7: 43568 op, 259725400.00 ns, 5.9614 us/op
+WorkloadActual   8: 43568 op, 249254800.00 ns, 5.7211 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 43568 op, 231523400.00 ns, 5.3141 us/op
+WorkloadResult   1: 43568 op, 240406600.00 ns, 5.5180 us/op
+WorkloadResult   2: 43568 op, 245307200.00 ns, 5.6304 us/op
+WorkloadResult   3: 43568 op, 253327500.00 ns, 5.8145 us/op
+WorkloadResult   4: 43568 op, 247183000.00 ns, 5.6735 us/op
+WorkloadResult   5: 43568 op, 262921700.00 ns, 6.0347 us/op
+WorkloadResult   6: 43568 op, 252705100.00 ns, 5.8002 us/op
+WorkloadResult   7: 43568 op, 259725400.00 ns, 5.9614 us/op
+WorkloadResult   8: 43568 op, 249254800.00 ns, 5.7211 us/op
+// GC:  22 0 0 369456640 43568
+
+// AfterAll
+// Benchmark Process 32096 has exited with code 0.
+
+Mean = 5.769 μs, StdErr = 0.060 μs (1.05%), N = 8, StdDev = 0.171 μs
+Min = 5.518 μs, Q1 = 5.663 μs, Median = 5.761 μs, Q3 = 5.851 μs, Max = 6.035 μs
+IQR = 0.189 μs, LowerFence = 5.380 μs, UpperFence = 6.134 μs
+ConfidenceInterval = [5.443 μs; 6.096 μs] (CI 99.9%), Margin = 0.327 μs (5.66% of Mean)
+Skewness = 0.16, Kurtosis = 1.58, MValue = 2
+
+// ** Remained 2 (5,6 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 0m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 59120 --benchmarkName "TypedThroughputBenchmarks.WriteYamlDotNet(Shape: \"Text\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 16 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 1329300.00 ns, 1.3293 ms/op
+WorkloadJitting  2: 30 op, 27776900.00 ns, 925.8967 us/op
+WorkloadJitting  3: 30 op, 15854300.00 ns, 528.4767 us/op
+WorkloadJitting  4: 1 op, 210600.00 ns, 210.6000 us/op
+
+WorkloadPilot    1: 1 op, 114000.00 ns, 114.0000 us/op
+
+WorkloadPilot    1: 16 op, 1181500.00 ns, 73.8438 us/op
+WorkloadPilot    2: 3392 op, 253776900.00 ns, 74.8163 us/op
+WorkloadPilot    3: 3344 op, 247945900.00 ns, 74.1465 us/op
+WorkloadPilot    4: 3376 op, 251899300.00 ns, 74.6147 us/op
+WorkloadPilot    5: 3360 op, 243410200.00 ns, 72.4435 us/op
+WorkloadPilot    6: 3456 op, 248493900.00 ns, 71.9022 us/op
+WorkloadPilot    7: 3488 op, 252471000.00 ns, 72.3827 us/op
+
+WorkloadWarmup   1: 3488 op, 253739100.00 ns, 72.7463 us/op
+WorkloadWarmup   2: 3488 op, 262272900.00 ns, 75.1929 us/op
+WorkloadWarmup   3: 3488 op, 266061400.00 ns, 76.2791 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 3488 op, 285416500.00 ns, 81.8281 us/op
+WorkloadActual   2: 3488 op, 273249700.00 ns, 78.3399 us/op
+WorkloadActual   3: 3488 op, 281080200.00 ns, 80.5849 us/op
+WorkloadActual   4: 3488 op, 272226700.00 ns, 78.0466 us/op
+WorkloadActual   5: 3488 op, 262400200.00 ns, 75.2294 us/op
+WorkloadActual   6: 3488 op, 263680800.00 ns, 75.5966 us/op
+WorkloadActual   7: 3488 op, 271284500.00 ns, 77.7765 us/op
+WorkloadActual   8: 3488 op, 273037500.00 ns, 78.2791 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 3488 op, 261265200.00 ns, 74.9040 us/op
+WorkloadResult   1: 3488 op, 273249700.00 ns, 78.3399 us/op
+WorkloadResult   2: 3488 op, 281080200.00 ns, 80.5849 us/op
+WorkloadResult   3: 3488 op, 272226700.00 ns, 78.0466 us/op
+WorkloadResult   4: 3488 op, 262400200.00 ns, 75.2294 us/op
+WorkloadResult   5: 3488 op, 263680800.00 ns, 75.5966 us/op
+WorkloadResult   6: 3488 op, 271284500.00 ns, 77.7765 us/op
+WorkloadResult   7: 3488 op, 273037500.00 ns, 78.2791 us/op
+// GC:  9 0 0 158826464 3488
+
+// AfterAll
+// Benchmark Process 29584 has exited with code 0.
+
+Mean = 77.693 μs, StdErr = 0.685 μs (0.88%), N = 7, StdDev = 1.813 μs
+Min = 75.229 μs, Q1 = 76.687 μs, Median = 78.047 μs, Q3 = 78.310 μs, Max = 80.585 μs
+IQR = 1.623 μs, LowerFence = 74.252 μs, UpperFence = 80.744 μs
+ConfidenceInterval = [73.610 μs; 81.777 μs] (CI 99.9%), Margin = 4.083 μs (5.26% of Mean)
+Skewness = 0.01, Kurtosis = 1.67, MValue = 2
+
+// ** Remained 1 (2,8 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 0m from now) **
+Setup power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// **************************
+// Benchmark: TypedThroughputBenchmarks.WriteJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: C:\temp77\dotnet11\dotnet.exe YamlLib.TypedBenchmarks-gen.dll --ipcPort 59137 --benchmarkName "TypedThroughputBenchmarks.WriteJson(Shape: \"Text\")" --job ".NET 11.0" --diagnoserRunMode 3 --benchmarkId 17 in C:\Code\1003-yaml-publish\benchmarks\YamlLib.TypedBenchmarks\.bdn\2\b
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.16.0-preview.2
+// Runtime=.NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+// GC=Concurrent Workstation
+// HardwareIntrinsics=AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256
+// Job: .NET 11.0(IterationCount=8, IterationTime=250ms, WarmupCount=3)
+
+JSON: 11.0.0+297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f @ C:\temp77\dotnet11\shared\Microsoft.NETCore.App\11.0.0\System.Text.Json.dll
+WorkloadJitting  1: 1 op, 162200.00 ns, 162.2000 us/op
+WorkloadJitting  2: 30 op, 597400.00 ns, 19.9133 us/op
+WorkloadJitting  3: 30 op, 1454200.00 ns, 48.4733 us/op
+WorkloadJitting  4: 1 op, 17000.00 ns, 17.0000 us/op
+
+WorkloadPilot    1: 1 op, 11000.00 ns, 11.0000 us/op
+
+WorkloadPilot    1: 16 op, 107300.00 ns, 6.7063 us/op
+WorkloadPilot    2: 37280 op, 195868900.00 ns, 5.2540 us/op
+WorkloadPilot    3: 47584 op, 252598300.00 ns, 5.3085 us/op
+WorkloadPilot    4: 47104 op, 278280200.00 ns, 5.9078 us/op
+WorkloadPilot    5: 42320 op, 227144100.00 ns, 5.3673 us/op
+WorkloadPilot    6: 46592 op, 247379500.00 ns, 5.3095 us/op
+WorkloadPilot    7: 47088 op, 274835900.00 ns, 5.8366 us/op
+
+WorkloadWarmup   1: 47088 op, 274854400.00 ns, 5.8370 us/op
+WorkloadWarmup   2: 47088 op, 300259900.00 ns, 6.3766 us/op
+WorkloadWarmup   3: 47088 op, 276763000.00 ns, 5.8776 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 47088 op, 269086600.00 ns, 5.7145 us/op
+WorkloadActual   2: 47088 op, 265479100.00 ns, 5.6379 us/op
+WorkloadActual   3: 47088 op, 257205700.00 ns, 5.4622 us/op
+WorkloadActual   4: 47088 op, 252687400.00 ns, 5.3663 us/op
+WorkloadActual   5: 47088 op, 264773200.00 ns, 5.6229 us/op
+WorkloadActual   6: 47088 op, 249438100.00 ns, 5.2973 us/op
+WorkloadActual   7: 47088 op, 256149600.00 ns, 5.4398 us/op
+WorkloadActual   8: 47088 op, 324978500.00 ns, 6.9015 us/op
+
+// AfterActualRun
+// BeforeExtraIteration
+// AfterExtraIteration
+WorkloadExtra    1: 47088 op, 284450600.00 ns, 6.0408 us/op
+WorkloadResult   1: 47088 op, 269086600.00 ns, 5.7145 us/op
+WorkloadResult   2: 47088 op, 265479100.00 ns, 5.6379 us/op
+WorkloadResult   3: 47088 op, 257205700.00 ns, 5.4622 us/op
+WorkloadResult   4: 47088 op, 252687400.00 ns, 5.3663 us/op
+WorkloadResult   5: 47088 op, 264773200.00 ns, 5.6229 us/op
+WorkloadResult   6: 47088 op, 249438100.00 ns, 5.2973 us/op
+WorkloadResult   7: 47088 op, 256149600.00 ns, 5.4398 us/op
+// GC:  34 0 0 577863936 47088
+
+// AfterAll
+// Benchmark Process 26752 has exited with code 0.
+
+Mean = 5.506 μs, StdErr = 0.059 μs (1.06%), N = 7, StdDev = 0.155 μs
+Min = 5.297 μs, Q1 = 5.403 μs, Median = 5.462 μs, Q3 = 5.630 μs, Max = 5.715 μs
+IQR = 0.227 μs, LowerFence = 5.062 μs, UpperFence = 5.972 μs
+ConfidenceInterval = [5.157 μs; 5.855 μs] (CI 99.9%), Margin = 0.349 μs (6.34% of Mean)
+Skewness = 0.03, Kurtosis = 1.16, MValue = 2
+
+// ** Remained 0 (0,0 %) benchmark(s) to run. Estimated finish 2026-11-13 17:24 (0h 0m from now) **
+Successfully reverted power plan (GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c FriendlyName: High performance)
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  artifacts\typed-optimized-20261113\results\TypedThroughputBenchmarks-report.csv
+  artifacts\typed-optimized-20261113\results\TypedThroughputBenchmarks-report-github.md
+  artifacts\typed-optimized-20261113\results\TypedThroughputBenchmarks-report.html
+
+// * Detailed results *
+TypedThroughputBenchmarks.ReadYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 35.677 μs, StdErr = 0.458 μs (1.28%), N = 8, StdDev = 1.294 μs
+Min = 33.148 μs, Q1 = 35.290 μs, Median = 35.877 μs, Q3 = 36.528 μs, Max = 37.278 μs
+IQR = 1.238 μs, LowerFence = 33.434 μs, UpperFence = 38.384 μs
+ConfidenceInterval = [33.202 μs; 38.152 μs] (CI 99.9%), Margin = 2.475 μs (6.94% of Mean)
+Skewness = -0.69, Kurtosis = 2.22, MValue = 2
+-------------------- Histogram --------------------
+[33.033 μs ; 34.732 μs) | @@
+[34.732 μs ; 36.907 μs) | @@@@@
+[36.907 μs ; 38.128 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 25.522 μs, StdErr = 1.182 μs (4.63%), N = 7, StdDev = 3.126 μs
+Min = 20.983 μs, Q1 = 23.815 μs, Median = 26.077 μs, Q3 = 27.084 μs, Max = 29.796 μs
+IQR = 3.269 μs, LowerFence = 18.912 μs, UpperFence = 31.987 μs
+ConfidenceInterval = [18.481 μs; 32.564 μs] (CI 99.9%), Margin = 7.041 μs (27.59% of Mean)
+Skewness = -0.29, Kurtosis = 1.46, MValue = 2.8
+-------------------- Histogram --------------------
+[18.838 μs ; 23.499 μs) | @@
+[23.499 μs ; 25.706 μs) | 
+[25.706 μs ; 29.996 μs) | @@@@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 309.157 μs, StdErr = 3.579 μs (1.16%), N = 8, StdDev = 10.122 μs
+Min = 296.883 μs, Q1 = 301.352 μs, Median = 307.595 μs, Q3 = 317.858 μs, Max = 323.507 μs
+IQR = 16.506 μs, LowerFence = 276.592 μs, UpperFence = 342.617 μs
+ConfidenceInterval = [289.804 μs; 328.510 μs] (CI 99.9%), Margin = 19.353 μs (6.26% of Mean)
+Skewness = 0.14, Kurtosis = 1.18, MValue = 2
+-------------------- Histogram --------------------
+[296.840 μs ; 310.125 μs) | @@@@@
+[310.125 μs ; 326.995 μs) | @@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 395.996 μs, StdErr = 14.695 μs (3.71%), N = 7, StdDev = 38.878 μs
+Min = 344.881 μs, Q1 = 377.795 μs, Median = 391.752 μs, Q3 = 405.673 μs, Max = 468.404 μs
+IQR = 27.878 μs, LowerFence = 335.978 μs, UpperFence = 447.490 μs
+ConfidenceInterval = [308.434 μs; 483.558 μs] (CI 99.9%), Margin = 87.562 μs (22.11% of Mean)
+Skewness = 0.57, Kurtosis = 2.19, MValue = 2
+-------------------- Histogram --------------------
+[318.206 μs ; 365.477 μs) | @
+[365.477 μs ; 418.827 μs) | @@@@@
+[418.827 μs ; 441.729 μs) | 
+[441.729 μs ; 495.079 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 12.122 μs, StdErr = 0.201 μs (1.66%), N = 8, StdDev = 0.570 μs
+Min = 11.404 μs, Q1 = 11.675 μs, Median = 11.987 μs, Q3 = 12.570 μs, Max = 12.931 μs
+IQR = 0.895 μs, LowerFence = 10.333 μs, UpperFence = 13.913 μs
+ConfidenceInterval = [11.033 μs; 13.211 μs] (CI 99.9%), Margin = 1.089 μs (8.99% of Mean)
+Skewness = 0.27, Kurtosis = 1.27, MValue = 2
+-------------------- Histogram --------------------
+[11.349 μs ; 12.330 μs) | @@@@@
+[12.330 μs ; 13.078 μs) | @@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 20.343 μs, StdErr = 0.166 μs (0.82%), N = 8, StdDev = 0.470 μs
+Min = 19.676 μs, Q1 = 19.975 μs, Median = 20.384 μs, Q3 = 20.633 μs, Max = 21.098 μs
+IQR = 0.659 μs, LowerFence = 18.986 μs, UpperFence = 21.622 μs
+ConfidenceInterval = [19.444 μs; 21.241 μs] (CI 99.9%), Margin = 0.898 μs (4.42% of Mean)
+Skewness = 0.1, Kurtosis = 1.49, MValue = 2
+-------------------- Histogram --------------------
+[19.368 μs ; 20.104 μs) | @@@
+[20.104 μs ; 20.720 μs) | @@@@
+[20.720 μs ; 21.406 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 8.403 μs, StdErr = 0.091 μs (1.09%), N = 8, StdDev = 0.259 μs
+Min = 8.145 μs, Q1 = 8.195 μs, Median = 8.304 μs, Q3 = 8.653 μs, Max = 8.784 μs
+IQR = 0.458 μs, LowerFence = 7.508 μs, UpperFence = 9.341 μs
+ConfidenceInterval = [7.909 μs; 8.898 μs] (CI 99.9%), Margin = 0.494 μs (5.88% of Mean)
+Skewness = 0.31, Kurtosis = 1.1, MValue = 2
+-------------------- Histogram --------------------
+[8.101 μs ; 8.547 μs) | @@@@@
+[8.547 μs ; 8.953 μs) | @@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 10.770 μs, StdErr = 0.458 μs (4.25%), N = 8, StdDev = 1.294 μs
+Min = 8.955 μs, Q1 = 9.966 μs, Median = 10.790 μs, Q3 = 11.359 μs, Max = 13.115 μs
+IQR = 1.393 μs, LowerFence = 7.876 μs, UpperFence = 13.449 μs
+ConfidenceInterval = [8.295 μs; 13.245 μs] (CI 99.9%), Margin = 2.475 μs (22.98% of Mean)
+Skewness = 0.31, Kurtosis = 1.97, MValue = 2
+-------------------- Histogram --------------------
+[ 8.106 μs ; 10.002 μs) | @@
+[10.002 μs ; 12.265 μs) | @@@@@
+[12.265 μs ; 13.964 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 263.408 μs, StdErr = 2.907 μs (1.10%), N = 7, StdDev = 7.691 μs
+Min = 253.073 μs, Q1 = 258.576 μs, Median = 264.051 μs, Q3 = 266.542 μs, Max = 276.497 μs
+IQR = 7.966 μs, LowerFence = 246.628 μs, UpperFence = 278.491 μs
+ConfidenceInterval = [246.086 μs; 280.731 μs] (CI 99.9%), Margin = 17.322 μs (6.58% of Mean)
+Skewness = 0.29, Kurtosis = 1.76, MValue = 2
+-------------------- Histogram --------------------
+[247.796 μs ; 258.864 μs) | @@
+[258.864 μs ; 269.418 μs) | @@@@
+[269.418 μs ; 281.774 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 421.883 μs, StdErr = 4.981 μs (1.18%), N = 7, StdDev = 13.177 μs
+Min = 400.552 μs, Q1 = 415.817 μs, Median = 424.113 μs, Q3 = 428.170 μs, Max = 440.545 μs
+IQR = 12.353 μs, LowerFence = 397.288 μs, UpperFence = 446.699 μs
+ConfidenceInterval = [392.205 μs; 451.561 μs] (CI 99.9%), Margin = 29.678 μs (7.03% of Mean)
+Skewness = -0.24, Kurtosis = 1.68, MValue = 2
+-------------------- Histogram --------------------
+[396.412 μs ; 417.314 μs) | @@
+[417.314 μs ; 435.397 μs) | @@@@
+[435.397 μs ; 449.586 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 10.104 μs, StdErr = 0.658 μs (6.51%), N = 8, StdDev = 1.862 μs
+Min = 8.486 μs, Q1 = 8.641 μs, Median = 9.157 μs, Q3 = 11.732 μs, Max = 13.216 μs
+IQR = 3.091 μs, LowerFence = 4.005 μs, UpperFence = 16.368 μs
+ConfidenceInterval = [6.544 μs; 13.664 μs] (CI 99.9%), Margin = 3.560 μs (35.23% of Mean)
+Skewness = 0.51, Kurtosis = 1.34, MValue = 3.2
+-------------------- Histogram --------------------
+[ 7.781 μs ; 10.225 μs) | @@@@@
+[10.225 μs ; 11.231 μs) | 
+[11.231 μs ; 13.675 μs) | @@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Records]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 8.466 μs, StdErr = 0.194 μs (2.30%), N = 8, StdDev = 0.550 μs
+Min = 7.957 μs, Q1 = 7.960 μs, Median = 8.411 μs, Q3 = 8.652 μs, Max = 9.463 μs
+IQR = 0.692 μs, LowerFence = 6.923 μs, UpperFence = 9.690 μs
+ConfidenceInterval = [7.414 μs; 9.517 μs] (CI 99.9%), Margin = 1.051 μs (12.42% of Mean)
+Skewness = 0.6, Kurtosis = 1.78, MValue = 2.67
+-------------------- Histogram --------------------
+[7.879 μs ; 8.600 μs) | @@@@@@
+[8.600 μs ; 8.891 μs) | 
+[8.891 μs ; 9.613 μs) | @@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 1.187 μs, StdErr = 0.032 μs (2.66%), N = 8, StdDev = 0.089 μs
+Min = 1.093 μs, Q1 = 1.117 μs, Median = 1.172 μs, Q3 = 1.237 μs, Max = 1.343 μs
+IQR = 0.120 μs, LowerFence = 0.936 μs, UpperFence = 1.417 μs
+ConfidenceInterval = [1.016 μs; 1.358 μs] (CI 99.9%), Margin = 0.171 μs (14.40% of Mean)
+Skewness = 0.41, Kurtosis = 1.51, MValue = 2
+-------------------- Histogram --------------------
+[1.034 μs ; 1.114 μs) | @
+[1.114 μs ; 1.231 μs) | @@@@@
+[1.231 μs ; 1.357 μs) | @@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 978.387 ns, StdErr = 9.458 ns (0.97%), N = 8, StdDev = 26.750 ns
+Min = 947.285 ns, Q1 = 962.426 ns, Median = 969.145 ns, Q3 = 993.669 ns, Max = 1,025.371 ns
+IQR = 31.244 ns, LowerFence = 915.560 ns, UpperFence = 1,040.535 ns
+ConfidenceInterval = [927.241 ns; 1,029.533 ns] (CI 99.9%), Margin = 51.146 ns (5.23% of Mean)
+Skewness = 0.53, Kurtosis = 1.67, MValue = 2
+-------------------- Histogram --------------------
+[  941.637 ns ;   976.746 ns) | @@@@@
+[  976.746 ns ; 1,015.637 ns) | @@
+[1,015.637 ns ; 1,042.926 ns) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 18.012 μs, StdErr = 0.337 μs (1.87%), N = 7, StdDev = 0.892 μs
+Min = 17.195 μs, Q1 = 17.346 μs, Median = 17.788 μs, Q3 = 18.344 μs, Max = 19.723 μs
+IQR = 0.998 μs, LowerFence = 15.849 μs, UpperFence = 19.841 μs
+ConfidenceInterval = [16.003 μs; 20.021 μs] (CI 99.9%), Margin = 2.009 μs (11.15% of Mean)
+Skewness = 0.79, Kurtosis = 2.13, MValue = 2
+-------------------- Histogram --------------------
+[17.114 μs ; 18.338 μs) | @@@@@
+[18.338 μs ; 19.044 μs) | @
+[19.044 μs ; 20.335 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 16.988 μs, StdErr = 0.130 μs (0.77%), N = 7, StdDev = 0.345 μs
+Min = 16.717 μs, Q1 = 16.749 μs, Median = 16.942 μs, Q3 = 17.027 μs, Max = 17.707 μs
+IQR = 0.278 μs, LowerFence = 16.333 μs, UpperFence = 17.443 μs
+ConfidenceInterval = [16.212 μs; 17.765 μs] (CI 99.9%), Margin = 0.776 μs (4.57% of Mean)
+Skewness = 1.13, Kurtosis = 2.82, MValue = 2
+-------------------- Histogram --------------------
+[16.653 μs ; 17.126 μs) | @@@@@@
+[17.126 μs ; 17.471 μs) | 
+[17.471 μs ; 17.944 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 1.022 μs, StdErr = 0.064 μs (6.24%), N = 8, StdDev = 0.180 μs
+Min = 0.802 μs, Q1 = 0.866 μs, Median = 1.045 μs, Q3 = 1.139 μs, Max = 1.312 μs
+IQR = 0.273 μs, LowerFence = 0.456 μs, UpperFence = 1.549 μs
+ConfidenceInterval = [0.677 μs; 1.367 μs] (CI 99.9%), Margin = 0.345 μs (33.76% of Mean)
+Skewness = 0.09, Kurtosis = 1.47, MValue = 2
+-------------------- Histogram --------------------
+[0.683 μs ; 0.966 μs) | @@@
+[0.966 μs ; 1.202 μs) | @@@@
+[1.202 μs ; 1.430 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 652.868 ns, StdErr = 4.783 ns (0.73%), N = 7, StdDev = 12.654 ns
+Min = 644.238 ns, Q1 = 646.014 ns, Median = 647.743 ns, Q3 = 653.335 ns, Max = 679.398 ns
+IQR = 7.321 ns, LowerFence = 635.032 ns, UpperFence = 664.317 ns
+ConfidenceInterval = [624.368 ns; 681.368 ns] (CI 99.9%), Margin = 28.500 ns (4.37% of Mean)
+Skewness = 1.22, Kurtosis = 2.83, MValue = 2
+-------------------- Histogram --------------------
+[642.865 ns ; 670.716 ns) | @@@@@@
+[670.716 ns ; 688.080 ns) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 421.712 ns, StdErr = 1.100 ns (0.26%), N = 6, StdDev = 2.693 ns
+Min = 417.725 ns, Q1 = 420.101 ns, Median = 422.031 ns, Q3 = 423.559 ns, Max = 424.961 ns
+IQR = 3.458 ns, LowerFence = 414.914 ns, UpperFence = 428.746 ns
+ConfidenceInterval = [414.159 ns; 429.265 ns] (CI 99.9%), Margin = 7.553 ns (1.79% of Mean)
+Skewness = -0.23, Kurtosis = 1.28, MValue = 2
+-------------------- Histogram --------------------
+[415.779 ns ; 426.906 ns) | @@@@@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 410.687 ns, StdErr = 2.341 ns (0.57%), N = 7, StdDev = 6.193 ns
+Min = 402.740 ns, Q1 = 406.954 ns, Median = 409.617 ns, Q3 = 413.645 ns, Max = 421.258 ns
+IQR = 6.691 ns, LowerFence = 396.917 ns, UpperFence = 423.681 ns
+ConfidenceInterval = [396.739 ns; 424.636 ns] (CI 99.9%), Margin = 13.948 ns (3.40% of Mean)
+Skewness = 0.35, Kurtosis = 1.72, MValue = 2
+-------------------- Histogram --------------------
+[398.490 ns ; 407.484 ns) | @@
+[407.484 ns ; 415.982 ns) | @@@@
+[415.982 ns ; 425.507 ns) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 20.632 μs, StdErr = 0.533 μs (2.58%), N = 7, StdDev = 1.410 μs
+Min = 18.944 μs, Q1 = 19.598 μs, Median = 20.383 μs, Q3 = 21.594 μs, Max = 22.712 μs
+IQR = 1.996 μs, LowerFence = 16.603 μs, UpperFence = 24.589 μs
+ConfidenceInterval = [17.456 μs; 23.807 μs] (CI 99.9%), Margin = 3.175 μs (15.39% of Mean)
+Skewness = 0.13, Kurtosis = 1.28, MValue = 2
+-------------------- Histogram --------------------
+[18.696 μs ; 20.631 μs) | @@@@
+[20.631 μs ; 22.976 μs) | @@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 19.338 μs, StdErr = 0.589 μs (3.05%), N = 8, StdDev = 1.666 μs
+Min = 17.421 μs, Q1 = 17.860 μs, Median = 19.374 μs, Q3 = 20.687 μs, Max = 21.261 μs
+IQR = 2.827 μs, LowerFence = 13.620 μs, UpperFence = 24.927 μs
+ConfidenceInterval = [16.153 μs; 22.523 μs] (CI 99.9%), Margin = 3.185 μs (16.47% of Mean)
+Skewness = 0.02, Kurtosis = 0.94, MValue = 4
+-------------------- Histogram --------------------
+[16.803 μs ; 18.990 μs) | @@@@
+[18.990 μs ; 19.726 μs) | 
+[19.726 μs ; 21.913 μs) | @@@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 681.067 ns, StdErr = 30.031 ns (4.41%), N = 8, StdDev = 84.941 ns
+Min = 585.085 ns, Q1 = 607.547 ns, Median = 673.324 ns, Q3 = 739.633 ns, Max = 820.904 ns
+IQR = 132.086 ns, LowerFence = 409.418 ns, UpperFence = 937.762 ns
+ConfidenceInterval = [518.662 ns; 843.471 ns] (CI 99.9%), Margin = 162.404 ns (23.85% of Mean)
+Skewness = 0.28, Kurtosis = 1.34, MValue = 4
+-------------------- Histogram --------------------
+[552.317 ns ; 663.801 ns) | @@@@
+[663.801 ns ; 712.518 ns) | 
+[712.518 ns ; 824.002 ns) | @@@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Small]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 528.892 ns, StdErr = 7.358 ns (1.39%), N = 8, StdDev = 20.812 ns
+Min = 483.968 ns, Q1 = 525.385 ns, Median = 529.399 ns, Q3 = 541.921 ns, Max = 551.457 ns
+IQR = 16.536 ns, LowerFence = 500.582 ns, UpperFence = 566.725 ns
+ConfidenceInterval = [489.101 ns; 568.684 ns] (CI 99.9%), Margin = 39.791 ns (7.52% of Mean)
+Skewness = -0.99, Kurtosis = 2.97, MValue = 2
+-------------------- Histogram --------------------
+[470.311 ns ; 497.626 ns) | @
+[497.626 ns ; 521.723 ns) | 
+[521.723 ns ; 549.038 ns) | @@@@@@
+[549.038 ns ; 565.114 ns) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 4.787 μs, StdErr = 0.120 μs (2.51%), N = 8, StdDev = 0.340 μs
+Min = 4.407 μs, Q1 = 4.488 μs, Median = 4.742 μs, Q3 = 5.075 μs, Max = 5.251 μs
+IQR = 0.587 μs, LowerFence = 3.608 μs, UpperFence = 5.955 μs
+ConfidenceInterval = [4.137 μs; 5.437 μs] (CI 99.9%), Margin = 0.650 μs (13.57% of Mean)
+Skewness = 0.14, Kurtosis = 1.04, MValue = 2
+-------------------- Histogram --------------------
+[4.275 μs ; 4.849 μs) | @@@@
+[4.849 μs ; 5.295 μs) | @@@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 4.142 μs, StdErr = 0.021 μs (0.52%), N = 7, StdDev = 0.057 μs
+Min = 4.081 μs, Q1 = 4.104 μs, Median = 4.128 μs, Q3 = 4.163 μs, Max = 4.246 μs
+IQR = 0.059 μs, LowerFence = 4.017 μs, UpperFence = 4.251 μs
+ConfidenceInterval = [4.014 μs; 4.269 μs] (CI 99.9%), Margin = 0.127 μs (3.07% of Mean)
+Skewness = 0.63, Kurtosis = 2.01, MValue = 2
+-------------------- Histogram --------------------
+[4.077 μs ; 4.251 μs) | @@@@@@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 48.112 μs, StdErr = 0.545 μs (1.13%), N = 7, StdDev = 1.442 μs
+Min = 45.592 μs, Q1 = 47.778 μs, Median = 47.855 μs, Q3 = 48.940 μs, Max = 49.897 μs
+IQR = 1.163 μs, LowerFence = 46.034 μs, UpperFence = 50.684 μs
+ConfidenceInterval = [44.864 μs; 51.360 μs] (CI 99.9%), Margin = 3.248 μs (6.75% of Mean)
+Skewness = -0.29, Kurtosis = 1.9, MValue = 2
+-------------------- Histogram --------------------
+[44.603 μs ; 46.582 μs) | @
+[46.582 μs ; 47.766 μs) | 
+[47.766 μs ; 49.745 μs) | @@@@@
+[49.745 μs ; 50.887 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 44.720 μs, StdErr = 0.199 μs (0.44%), N = 7, StdDev = 0.526 μs
+Min = 44.184 μs, Q1 = 44.359 μs, Median = 44.658 μs, Q3 = 44.873 μs, Max = 45.733 μs
+IQR = 0.515 μs, LowerFence = 43.587 μs, UpperFence = 45.645 μs
+ConfidenceInterval = [43.536 μs; 45.904 μs] (CI 99.9%), Margin = 1.184 μs (2.65% of Mean)
+Skewness = 0.75, Kurtosis = 2.23, MValue = 2
+-------------------- Histogram --------------------
+[44.096 μs ; 46.093 μs) | @@@@@@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 14.325 μs, StdErr = 0.234 μs (1.63%), N = 8, StdDev = 0.661 μs
+Min = 13.442 μs, Q1 = 13.873 μs, Median = 14.329 μs, Q3 = 14.634 μs, Max = 15.554 μs
+IQR = 0.760 μs, LowerFence = 12.733 μs, UpperFence = 15.774 μs
+ConfidenceInterval = [13.062 μs; 15.588 μs] (CI 99.9%), Margin = 1.263 μs (8.82% of Mean)
+Skewness = 0.42, Kurtosis = 2, MValue = 2.4
+-------------------- Histogram --------------------
+[13.009 μs ; 13.857 μs) | @@
+[13.857 μs ; 14.724 μs) | @@@@@
+[14.724 μs ; 15.120 μs) | 
+[15.120 μs ; 15.988 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.ReadJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 13.363 μs, StdErr = 0.146 μs (1.09%), N = 8, StdDev = 0.413 μs
+Min = 12.767 μs, Q1 = 13.110 μs, Median = 13.353 μs, Q3 = 13.761 μs, Max = 13.829 μs
+IQR = 0.651 μs, LowerFence = 12.133 μs, UpperFence = 14.738 μs
+ConfidenceInterval = [12.573 μs; 14.153 μs] (CI 99.9%), Margin = 0.790 μs (5.91% of Mean)
+Skewness = -0.18, Kurtosis = 1.26, MValue = 2
+-------------------- Histogram --------------------
+[12.708 μs ; 13.293 μs) | @@@
+[13.293 μs ; 13.835 μs) | @@@@@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 5.252 μs, StdErr = 0.060 μs (1.15%), N = 7, StdDev = 0.159 μs
+Min = 5.141 μs, Q1 = 5.165 μs, Median = 5.173 μs, Q3 = 5.265 μs, Max = 5.586 μs
+IQR = 0.101 μs, LowerFence = 5.014 μs, UpperFence = 5.416 μs
+ConfidenceInterval = [4.893 μs; 5.611 μs] (CI 99.9%), Margin = 0.359 μs (6.84% of Mean)
+Skewness = 1.22, Kurtosis = 2.86, MValue = 2
+-------------------- Histogram --------------------
+[5.122 μs ; 5.341 μs) | @@@@@@
+[5.341 μs ; 5.477 μs) | 
+[5.477 μs ; 5.696 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlLib: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 5.769 μs, StdErr = 0.060 μs (1.05%), N = 8, StdDev = 0.171 μs
+Min = 5.518 μs, Q1 = 5.663 μs, Median = 5.761 μs, Q3 = 5.851 μs, Max = 6.035 μs
+IQR = 0.189 μs, LowerFence = 5.380 μs, UpperFence = 6.134 μs
+ConfidenceInterval = [5.443 μs; 6.096 μs] (CI 99.9%), Margin = 0.327 μs (5.66% of Mean)
+Skewness = 0.16, Kurtosis = 1.58, MValue = 2
+-------------------- Histogram --------------------
+[5.406 μs ; 5.610 μs) | @
+[5.610 μs ; 5.886 μs) | @@@@@
+[5.886 μs ; 6.147 μs) | @@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 76.448 μs, StdErr = 0.603 μs (0.79%), N = 8, StdDev = 1.707 μs
+Min = 74.150 μs, Q1 = 75.501 μs, Median = 76.032 μs, Q3 = 77.140 μs, Max = 79.567 μs
+IQR = 1.638 μs, LowerFence = 73.044 μs, UpperFence = 79.597 μs
+ConfidenceInterval = [73.186 μs; 79.711 μs] (CI 99.9%), Margin = 3.263 μs (4.27% of Mean)
+Skewness = 0.52, Kurtosis = 1.96, MValue = 2
+-------------------- Histogram --------------------
+[73.030 μs ; 74.938 μs) | @
+[74.938 μs ; 77.178 μs) | @@@@@
+[77.178 μs ; 79.966 μs) | @@
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 77.693 μs, StdErr = 0.685 μs (0.88%), N = 7, StdDev = 1.813 μs
+Min = 75.229 μs, Q1 = 76.687 μs, Median = 78.047 μs, Q3 = 78.310 μs, Max = 80.585 μs
+IQR = 1.623 μs, LowerFence = 74.252 μs, UpperFence = 80.744 μs
+ConfidenceInterval = [73.610 μs; 81.777 μs] (CI 99.9%), Margin = 4.083 μs (5.26% of Mean)
+Skewness = 0.01, Kurtosis = 1.67, MValue = 2
+-------------------- Histogram --------------------
+[73.985 μs ; 76.814 μs) | @@
+[76.814 μs ; 79.302 μs) | @@@@
+[79.302 μs ; 81.829 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteJson: .NET 10.0(Runtime=.NET 10.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 8.167 μs, StdErr = 0.064 μs (0.78%), N = 7, StdDev = 0.169 μs
+Min = 8.013 μs, Q1 = 8.088 μs, Median = 8.123 μs, Q3 = 8.164 μs, Max = 8.530 μs
+IQR = 0.076 μs, LowerFence = 7.974 μs, UpperFence = 8.277 μs
+ConfidenceInterval = [7.786 μs; 8.549 μs] (CI 99.9%), Margin = 0.382 μs (4.67% of Mean)
+Skewness = 1.27, Kurtosis = 3.14, MValue = 2
+-------------------- Histogram --------------------
+[7.987 μs ; 8.219 μs) | @@@@@@
+[8.219 μs ; 8.414 μs) | 
+[8.414 μs ; 8.647 μs) | @
+---------------------------------------------------
+
+TypedThroughputBenchmarks.WriteJson: .NET 11.0(Runtime=.NET 11.0, Toolchain=CsProjCore, IterationCount=8, IterationTime=250ms, WarmupCount=3) [Shape=Text]
+Runtime = .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3; GC = Concurrent Workstation
+Mean = 5.506 μs, StdErr = 0.059 μs (1.06%), N = 7, StdDev = 0.155 μs
+Min = 5.297 μs, Q1 = 5.403 μs, Median = 5.462 μs, Q3 = 5.630 μs, Max = 5.715 μs
+IQR = 0.227 μs, LowerFence = 5.062 μs, UpperFence = 5.972 μs
+ConfidenceInterval = [5.157 μs; 5.855 μs] (CI 99.9%), Margin = 0.349 μs (6.34% of Mean)
+Skewness = 0.03, Kurtosis = 1.16, MValue = 2
+-------------------- Histogram --------------------
+[5.273 μs ; 5.486 μs) | @@@@
+[5.486 μs ; 5.775 μs) | @@@
+---------------------------------------------------
+
+// * Summary *
+
+BenchmarkDotNet v0.16.0-preview.2, Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2)
+AMD Ryzen 5 5600X 3.69GHz, 1 CPU, 12 logical and 6 physical cores
+Memory: 31,91 GB Total, 14,35 GB Available
+.NET SDK 11.0.100
+  [Host]    : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+  .NET 10.0 : .NET 10.0.15 (10.0.15, 10.0.1526.53008), X64 RyuJIT x86-64-v3
+  .NET 11.0 : .NET 11.0.0 (11.0.0, 11.0.26.53018), X64 RyuJIT x86-64-v3
+
+IterationCount=8  IterationTime=250ms  WarmupCount=3  
+
+| Method          | Job       | Runtime   | Shape   | Mean         | Error        | StdDev       | Ratio | RatioSD | Gen0    | Gen1   | Allocated | Alloc Ratio |
+|---------------- |---------- |---------- |-------- |-------------:|-------------:|-------------:|------:|--------:|--------:|-------:|----------:|------------:|
+| ReadYamlLib     | .NET 10.0 | .NET 10.0 | Records |  35,677.1 ns |  2,474.64 ns |  1,294.28 ns |  1.00 |    0.00 |  0.1499 |      - |    4296 B |        1.00 |
+| ReadYamlLib     | .NET 11.0 | .NET 11.0 | Records |  25,522.1 ns |  7,041.46 ns |  3,126.45 ns |  0.72 |    0.09 |  0.2144 |      - |    4296 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| ReadYamlDotNet  | .NET 10.0 | .NET 10.0 | Records | 309,157.0 ns | 19,352.57 ns | 10,121.77 ns |  1.00 |    0.00 | 15.6250 | 1.2019 |  267526 B |        1.00 |
+| ReadYamlDotNet  | .NET 11.0 | .NET 11.0 | Records | 395,996.0 ns | 87,562.05 ns | 38,878.09 ns |  1.28 |    0.12 | 14.2045 | 1.4205 |  253124 B |        0.95 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| ReadJson        | .NET 10.0 | .NET 10.0 | Records |  12,122.0 ns |  1,089.46 ns |    569.81 ns |  1.00 |    0.00 |  0.2692 |      - |    4768 B |        1.00 |
+| ReadJson        | .NET 11.0 | .NET 11.0 | Records |  20,342.9 ns |    898.49 ns |    469.93 ns |  1.68 |    0.08 |  0.2697 |      - |    4768 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| WriteYamlLib    | .NET 10.0 | .NET 10.0 | Records |   8,403.4 ns |    494.36 ns |    258.56 ns |  1.00 |    0.00 |  0.3490 |      - |    6264 B |        1.00 |
+| WriteYamlLib    | .NET 11.0 | .NET 11.0 | Records |  10,770.3 ns |  2,474.84 ns |  1,294.39 ns |  1.28 |    0.15 |  0.3620 |      - |    6264 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| WriteYamlDotNet | .NET 10.0 | .NET 10.0 | Records | 263,408.4 ns | 17,322.43 ns |  7,691.27 ns |  1.00 |    0.00 |  8.9286 |      - |  153465 B |        1.00 |
+| WriteYamlDotNet | .NET 11.0 | .NET 11.0 | Records | 421,883.2 ns | 29,678.27 ns | 13,177.34 ns |  1.60 |    0.06 |  7.3529 |      - |  153303 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| WriteJson       | .NET 10.0 | .NET 10.0 | Records |  10,104.3 ns |  3,559.95 ns |  1,861.92 ns |  1.00 |    0.00 |  0.3377 |      - |    5664 B |        1.00 |
+| WriteJson       | .NET 11.0 | .NET 11.0 | Records |   8,465.6 ns |  1,051.19 ns |    549.79 ns |  0.86 |    0.15 |  0.3069 |      - |    5664 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| ReadYamlLib     | .NET 10.0 | .NET 10.0 | Small   |   1,187.2 ns |    171.01 ns |     89.44 ns |  1.00 |    0.00 |  0.0143 |      - |     304 B |        1.00 |
+| ReadYamlLib     | .NET 11.0 | .NET 11.0 | Small   |     978.4 ns |     51.15 ns |     26.75 ns |  0.83 |    0.06 |  0.0156 |      - |     304 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| ReadYamlDotNet  | .NET 10.0 | .NET 10.0 | Small   |  18,012.2 ns |  2,008.94 ns |    891.98 ns |  1.00 |    0.00 |  1.1777 |      - |   21042 B |        1.00 |
+| ReadYamlDotNet  | .NET 11.0 | .NET 11.0 | Small   |  16,988.5 ns |    776.27 ns |    344.67 ns |  0.95 |    0.05 |  1.2282 |      - |   21242 B |        1.01 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| ReadJson        | .NET 10.0 | .NET 10.0 | Small   |   1,021.7 ns |    344.93 ns |    180.41 ns |  1.00 |    0.00 |  0.0438 |      - |     776 B |        1.00 |
+| ReadJson        | .NET 11.0 | .NET 11.0 | Small   |     652.9 ns |     28.50 ns |     12.65 ns |  0.66 |    0.11 |  0.0451 |      - |     776 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| WriteYamlLib    | .NET 10.0 | .NET 10.0 | Small   |     421.7 ns |      7.55 ns |      2.69 ns |  1.00 |    0.00 |  0.0198 |      - |     336 B |        1.00 |
+| WriteYamlLib    | .NET 11.0 | .NET 11.0 | Small   |     410.7 ns |     13.95 ns |      6.19 ns |  0.97 |    0.01 |  0.0192 |      - |     336 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| WriteYamlDotNet | .NET 10.0 | .NET 10.0 | Small   |  20,631.8 ns |  3,175.45 ns |  1,409.92 ns |  1.00 |    0.00 |  1.1758 |      - |   21155 B |        1.00 |
+| WriteYamlDotNet | .NET 11.0 | .NET 11.0 | Small   |  19,338.0 ns |  3,185.40 ns |  1,666.02 ns |  0.94 |    0.10 |  1.1981 |      - |   20995 B |        0.99 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| WriteJson       | .NET 10.0 | .NET 10.0 | Small   |     681.1 ns |    162.40 ns |     84.94 ns |  1.00 |    0.00 |  0.0345 |      - |     608 B |        1.00 |
+| WriteJson       | .NET 11.0 | .NET 11.0 | Small   |     528.9 ns |     39.79 ns |     20.81 ns |  0.79 |    0.09 |  0.0353 |      - |     608 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| ReadYamlLib     | .NET 10.0 | .NET 10.0 | Text    |   4,787.0 ns |    649.81 ns |    339.87 ns |  1.00 |    0.00 |  0.3759 |      - |    6528 B |        1.00 |
+| ReadYamlLib     | .NET 11.0 | .NET 11.0 | Text    |   4,141.5 ns |    127.26 ns |     56.51 ns |  0.87 |    0.06 |  0.3761 |      - |    6528 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| ReadYamlDotNet  | .NET 10.0 | .NET 10.0 | Text    |  48,111.6 ns |  3,248.00 ns |  1,442.13 ns |  1.00 |    0.00 |  2.1417 | 0.1947 |   36588 B |        1.00 |
+| ReadYamlDotNet  | .NET 11.0 | .NET 11.0 | Text    |  44,719.9 ns |  1,184.40 ns |    525.88 ns |  0.93 |    0.03 |  2.1614 | 0.1801 |   36308 B |        0.99 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| ReadJson        | .NET 10.0 | .NET 10.0 | Text    |  14,325.2 ns |  1,263.12 ns |    660.64 ns |  1.00 |    0.00 |  0.3848 |      - |    7000 B |        1.00 |
+| ReadJson        | .NET 11.0 | .NET 11.0 | Text    |  13,362.8 ns |    790.02 ns |    413.20 ns |  0.93 |    0.05 |  0.3844 |      - |    7000 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| WriteYamlLib    | .NET 10.0 | .NET 10.0 | Text    |   5,251.6 ns |    359.02 ns |    159.41 ns |  1.00 |    0.00 |  0.4888 |      - |    8480 B |        1.00 |
+| WriteYamlLib    | .NET 11.0 | .NET 11.0 | Text    |   5,769.2 ns |    326.65 ns |    170.84 ns |  1.10 |    0.04 |  0.5050 |      - |    8480 B |        1.00 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| WriteYamlDotNet | .NET 10.0 | .NET 10.0 | Text    |  76,448.5 ns |  3,262.85 ns |  1,706.53 ns |  1.00 |    0.00 |  2.7174 |      - |   45855 B |        1.00 |
+| WriteYamlDotNet | .NET 11.0 | .NET 11.0 | Text    |  77,693.3 ns |  4,083.25 ns |  1,812.99 ns |  1.02 |    0.03 |  2.5803 |      - |   45535 B |        0.99 |
+|                 |           |           |         |              |              |              |       |         |         |        |           |             |
+| WriteJson       | .NET 10.0 | .NET 10.0 | Text    |   8,167.1 ns |    381.51 ns |    169.39 ns |  1.00 |    0.00 |  0.7069 |      - |   12272 B |        1.00 |
+| WriteJson       | .NET 11.0 | .NET 11.0 | Text    |   5,505.9 ns |    348.86 ns |    154.90 ns |  0.67 |    0.02 |  0.7221 |      - |   12272 B |        1.00 |
+
+// * Hints *
+Outliers
+  TypedThroughputBenchmarks.ReadYamlLib: .NET 10.0     -> 1 outlier  was  detected (33.15 μs)
+  TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0     -> 1 outlier  was  removed (33.32 μs)
+  TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0  -> 1 outlier  was  removed (566.60 μs)
+  TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0 -> 1 outlier  was  removed (309.24 μs)
+  TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0 -> 1 outlier  was  removed (484.29 μs)
+  TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0  -> 1 outlier  was  removed (21.23 μs)
+  TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0  -> 1 outlier  was  removed (18.18 μs)
+  TypedThroughputBenchmarks.ReadJson: .NET 11.0        -> 1 outlier  was  removed (695.73 ns)
+  TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0    -> 2 outliers were removed (457.94 ns, 490.10 ns)
+  TypedThroughputBenchmarks.WriteYamlLib: .NET 11.0    -> 1 outlier  was  removed (478.36 ns)
+  TypedThroughputBenchmarks.WriteYamlDotNet: .NET 10.0 -> 1 outlier  was  removed (27.51 μs)
+  TypedThroughputBenchmarks.WriteJson: .NET 11.0       -> 1 outlier  was  detected (483.97 ns)
+  TypedThroughputBenchmarks.ReadYamlLib: .NET 11.0     -> 1 outlier  was  removed (4.39 μs)
+  TypedThroughputBenchmarks.ReadYamlDotNet: .NET 10.0  -> 1 outlier  was  removed (53.89 μs)
+  TypedThroughputBenchmarks.ReadYamlDotNet: .NET 11.0  -> 1 outlier  was  removed (50.81 μs)
+  TypedThroughputBenchmarks.WriteYamlLib: .NET 10.0    -> 1 outlier  was  removed (5.87 μs)
+  TypedThroughputBenchmarks.WriteYamlDotNet: .NET 11.0 -> 1 outlier  was  removed (81.83 μs)
+  TypedThroughputBenchmarks.WriteJson: .NET 10.0       -> 1 outlier  was  removed (8.97 μs)
+  TypedThroughputBenchmarks.WriteJson: .NET 11.0       -> 1 outlier  was  removed (6.90 μs)
+
+// * Legends *
+  Shape       : Value of the 'Shape' parameter
+  Mean        : Arithmetic mean of all measurements
+  Error       : Half of 99.9% confidence interval
+  StdDev      : Standard deviation of all measurements
+  Ratio       : Mean of the ratio distribution ([Current]/[Baseline])
+  RatioSD     : Standard deviation of the ratio distribution ([Current]/[Baseline])
+  Gen0        : GC Generation 0 collects per 1000 operations
+  Gen1        : GC Generation 1 collects per 1000 operations
+  Allocated   : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  Alloc Ratio : Allocated memory ratio distribution ([Current]/[Baseline])
+  1 ns        : 1 Nanosecond (0.000000001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:03:44 (224.32 sec), executed benchmarks: 36
+
+Global total time: 00:04:06 (246.34 sec), executed benchmarks: 36
+// * Artifacts cleanup *
+Artifacts cleanup is finished

@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/YamlLib.Benchmarks/YamlLib.Benchmarks.csproj" />
+    <Project Path="benchmarks/YamlLib.TypedBenchmarks/YamlLib.TypedBenchmarks.csproj" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/YamlLib.Demo/YamlLib.Demo.csproj" />
@@ -10,6 +11,10 @@
     <Project Path="src/YamlLib/YamlLib.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/YamlLib.AotSmoke/YamlLib.AotSmoke.csproj" />
+    <Project Path="tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj" />
     <Project Path="tests/YamlLib.Tests/YamlLib.Tests.csproj" />
+    <Project Path="tests/YamlLib.FallbackTests/YamlLib.FallbackTests.csproj" />
+    <Project Path="tests/YamlLib.FrameworkSmoke/YamlLib.FrameworkSmoke.csproj" />
   </Folder>
 </Solution>

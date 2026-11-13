@@ -48,6 +48,8 @@ internal struct YamlTokenRecorder : IYamlEventHandler
 
     public readonly int Count => count;
 
+    public int DocumentCount { get; private set; }
+
     public readonly YamlToken[] Tokens => tokens;
 
     public readonly ReadOnlySpan<char> Value(in YamlToken token) => Slice(token.ValueStart, token.ValueLength);
@@ -66,12 +68,16 @@ internal struct YamlTokenRecorder : IYamlEventHandler
 
         if (chars.Length != 0)
         {
-            ArrayPool<char>.Shared.Return(chars);
+            ArrayPool<char>.Shared.Return(chars, clearArray: true);
             chars = [];
         }
     }
 
-    public void OnDocumentStart() => Add(YamlTokenKind.DocumentStart, default, default, default, default);
+    public void OnDocumentStart()
+    {
+        DocumentCount++;
+        Add(YamlTokenKind.DocumentStart, default, default, default, default);
+    }
 
     public readonly void OnDocumentEnd()
     {
@@ -134,7 +140,7 @@ internal struct YamlTokenRecorder : IYamlEventHandler
             chars.AsSpan(0, charCount).CopyTo(next);
             if (chars.Length != 0)
             {
-                ArrayPool<char>.Shared.Return(chars);
+                ArrayPool<char>.Shared.Return(chars, clearArray: true);
             }
 
             chars = next;

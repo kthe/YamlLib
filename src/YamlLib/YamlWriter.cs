@@ -321,18 +321,23 @@ public sealed class YamlWriter : IDisposable
             return;
         }
 
-        if (output is not null && length > 0)
+        try
         {
-            output.Write(buffer, 0, length);
+            if (output is not null && length > 0) output.Write(buffer, 0, length);
+        }
+        finally
+        {
+            ReleaseArray(buffer, length);
+            buffer = [];
             length = 0;
         }
-
-        ReleaseArray(buffer);
-        buffer = [];
     }
 
-    private void ReleaseArray(char[] array)
+    private void ReleaseArray(char[] array, int used)
     {
+        // Flushed TextWriter buffers can contain data beyond the current position.
+        // Clear document data before either thread-local reuse or shared-pool return.
+        array.AsSpan(0, output is null ? used : array.Length).Clear();
         if (!ReferenceEquals(array, ownedBuffer))
         {
             ArrayPool<char>.Shared.Return(array);
@@ -343,7 +348,7 @@ public sealed class YamlWriter : IDisposable
     {
         for (var i = 0; i < chunkCount; i++)
         {
-            ReleaseArray(chunks[i]);
+            ReleaseArray(chunks[i], chunkLengths[i]);
             chunks[i] = null!;
         }
 
@@ -375,6 +380,11 @@ public sealed class YamlWriter : IDisposable
         if (writer.frames.Length > 64)
         {
             writer.frames = new Frame[16];
+        }
+        if (writer.chunks.Length > 64)
+        {
+            writer.chunks = [];
+            writer.chunkLengths = [];
         }
 
         cachedStringWriter = writer;
@@ -851,7 +861,7 @@ public sealed class YamlWriter : IDisposable
 
         var next = ArrayPool<char>.Shared.Rent(Math.Max(buffer.Length * 2, length + additional));
         buffer.AsSpan(0, length).CopyTo(next);
-        ReleaseArray(buffer);
+        ReleaseArray(buffer, length);
         buffer = next;
     }
 }
