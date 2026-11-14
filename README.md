@@ -10,6 +10,27 @@ The `netstandard2.0` asset covers .NET Framework 4.8 and older runtimes. The
 `netstandard2.1` asset is available to .NET Core 3.0+ and other compatible runtimes;
 it uses the compatibility implementation. .NET 10 and 11 select optimized assets.
 
+## Evaluate it
+
+**Status:** preview source; NuGet packages are not published. The maintained runtime
+test targets are .NET 10 (LTS) and .NET 11 (STS). .NET 8 reached end of Microsoft
+support on November 10, 2026. This repository still runs a .NET 8 fallback test to
+check the `netstandard2.0` asset, but does not claim .NET 8 as a supported runtime.
+
+Start with the [capability gaps](#capability-gaps-and-trade-offs), then review the
+[measured results and raw data](docs/performance/2026-11-14/report.md). To reproduce
+the core checks from a clone, install the .NET 11 SDK and run:
+
+```powershell
+dotnet restore YamlLib.slnx
+dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f net10.0
+dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f net11.0
+dotnet test tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj -c Release
+```
+
+The full correctness, package, compatibility, and benchmark reproduction steps are
+in the [evaluation guide](docs/performance.md) and the sections below.
+
 ## Why consider it?
 
 - Single-pass event parser with span-based handler callbacks.
