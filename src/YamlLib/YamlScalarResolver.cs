@@ -70,7 +70,7 @@ public static class YamlScalarResolver
             return false;
         }
 
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
         return long.TryParse(value.ToString(), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out result);
 #else
         return long.TryParse(value, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out result);
@@ -89,7 +89,7 @@ public static class YamlScalarResolver
             value = value[1..];
         }
 
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
         return ulong.TryParse(value.ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out result);
 #else
         return ulong.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out result);
@@ -118,7 +118,7 @@ public static class YamlScalarResolver
         }
 
         return double.TryParse(
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
             value.ToString(),
 #else
             value,

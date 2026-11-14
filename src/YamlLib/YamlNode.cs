@@ -941,7 +941,7 @@ internal struct YamlDomBuilder : IYamlEventHandler
 
     public void OnAlias(ReadOnlySpan<char> name)
     {
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
         if (anchors is null || !anchors.TryGetValue(name.ToString(), out var node))
 #else
         if (anchors is null || !anchors.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(name, out var node))

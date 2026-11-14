@@ -126,7 +126,7 @@ public static class YamlFlattener
 
             BeginValue(ref frame);
             var key = path.AsSpan(0, pathLength);
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
             var keyText = key.ToString();
             if (containers.Contains(keyText) ||
                 !data.TryAdd(keyText, YamlScalarResolver.IsNull(value, style, tag) ? null : value.ToString()))
@@ -156,7 +156,7 @@ public static class YamlFlattener
 
                 BeginValue(ref parent);
                 var key = path.AsSpan(0, pathLength);
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                 var keyText = key.ToString();
                 if (containers.Contains(keyText) || data.ContainsKey(keyText))
                 {

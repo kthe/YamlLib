@@ -70,7 +70,7 @@ internal static class YamlScalarSetterCompiler
     }
 
     private static bool TryParseDecimal(ReadOnlySpan<char> text, out decimal value) =>
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
         decimal.TryParse(text.ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
 #else
         decimal.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);

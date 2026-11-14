@@ -3,12 +3,12 @@
 A YAML parser, mutable document model, forward-only writer, object serializer, and
 `Microsoft.Extensions.Configuration` provider for .NET.
 
-YamlLib targets `netstandard2.0`, `net10.0`, and `net11.0`. It is being prepared
+YamlLib targets `netstandard2.0`, `netstandard2.1`, `net10.0`, and `net11.0`. It is being prepared
 for a future public NuGet release; no package is published yet.
 
-The `netstandard2.0` asset covers .NET Framework 4.8 and .NET versions without a
-dedicated asset. A `netstandard2.1` asset would not enable the .NET 10/11 optimized
-paths, which use newer runtime APIs, so it is not included.
+The `netstandard2.0` asset covers .NET Framework 4.8 and older runtimes. The
+`netstandard2.1` asset is available to .NET Core 3.0+ and other compatible runtimes;
+it uses the compatibility implementation. .NET 10 and 11 select optimized assets.
 
 ## Why consider it?
 
@@ -122,6 +122,7 @@ document and rejects aliases, merge keys, complex/empty keys, and duplicate keys
 
 Run commands from the repository root. Building all target frameworks requires the
 .NET 11 SDK. PowerShell scripts work with PowerShell 7 on Windows, Linux, and macOS.
+Restore packages with `dotnet restore YamlLib.slnx` before running the checks.
 
 ### Unit, integration, and public API tests
 
@@ -129,6 +130,17 @@ Run commands from the repository root. Building all target frameworks requires t
 dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f net10.0
 dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f net11.0
 dotnet test tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj -c Release
+```
+
+### .NET Standard fallback and YAML Test Suite
+
+The .NET 8 fallback project consumes the `netstandard2.0` asset; the framework smoke
+project also verifies the .NET Framework 4.8 consumer. The package itself builds
+both `netstandard2.0` and `netstandard2.1` assets.
+
+```powershell
+dotnet test tests/YamlLib.FallbackTests/YamlLib.FallbackTests.csproj -c Release
+dotnet build tests/YamlLib.FrameworkSmoke/YamlLib.FrameworkSmoke.csproj -c Release
 ```
 
 ### YAML Test Suite
@@ -206,7 +218,7 @@ methodology](docs/performance.md) are available for rerunning the comparison.
 - Comments and original formatting are not preserved.
 - File writes overwrite existing files and are not atomic.
 - Parsing and emitting are synchronous; async helpers only make file I/O asynchronous.
-- The `netstandard2.0` asset does not directly bind newer scalar types such as
+- The `netstandard2.0` and `netstandard2.1` assets do not directly bind newer scalar types such as
   `Int128`, `UInt128`, `Half`, `DateOnly`, and `TimeOnly`.
 
 See [security guidance](SECURITY.md), [support policy](SUPPORT.md),

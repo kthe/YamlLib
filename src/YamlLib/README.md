@@ -12,12 +12,12 @@ var serializer = new YamlSerializer();
 var text = serializer.Serialize(new { Name = "example", Port = 8080 });
 ```
 
-The package contains `netstandard2.0`, `net10.0`, and `net11.0` assets. The
-`netstandard2.0` asset is the compatibility fallback for .NET Framework 4.8 and
-other supported .NET consumers without a dedicated asset. A `netstandard2.1`
-asset is not needed for this code path: the optimized span and lookup paths use
-newer runtime APIs. The fallback does not directly recognize `Int128`, `UInt128`,
-`Half`, `DateOnly`, or `TimeOnly` as scalar types.
+The package contains `netstandard2.0`, `netstandard2.1`, `net10.0`, and `net11.0`
+assets. The 2.0 asset supports .NET Framework 4.8 and older runtimes; 2.1 supports
+compatible runtimes such as .NET Core 3.0+. Both use compatibility code. The .NET
+10/11 assets have optimized span and lookup paths. The compatibility assets do not
+directly recognize `Int128`, `UInt128`, `Half`, `DateOnly`, or `TimeOnly` as scalar
+types.
 
 The writer emits block style. The document writer does not currently preserve comments or emit tags, anchors, aliases, and complex mapping keys. Check whether these limits fit your use case before relying on round trips for arbitrary YAML.
 

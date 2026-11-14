@@ -49,7 +49,7 @@ public static class YamlParser
 
 internal static class YamlChars
 {
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
     public const string BlockPlainStops = ":#\r\n";
     public const string FlowPlainStops = ":#\r\n,[]{}";
     public const string DoubleQuotedStops = "\"\\\r\n";
@@ -1142,7 +1142,7 @@ internal struct YamlParserCore<THandler>
     {
         uint value = 0;
         if (i + digits > length ||
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
             !uint.TryParse(text.Substring(i, digits), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out value))
 #else
             !uint.TryParse(text.AsSpan(i, digits), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out value))
@@ -1806,7 +1806,7 @@ internal struct YamlParserCore<THandler>
         var second = tag[1..].IndexOf('!');
         var handleLength = second < 0 ? 1 : second + 2;
         var handle = tag[..handleLength];
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
         if (tagHandles is null || !tagHandles.TryGetValue(handle.ToString(), out var prefix))
 #else
         if (tagHandles is null || !tagHandles.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(handle, out var prefix))

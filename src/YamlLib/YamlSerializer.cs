@@ -127,7 +127,7 @@ public sealed class YamlSerializer
     {
         YamlGuard.ThrowIfNullOrWhiteSpace(path);
         cancellationToken.ThrowIfCancellationRequested();
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
         using var reader = new StreamReader(path, Encoding.UTF8);
         var buffer = new char[4096];
         var builder = new StringBuilder();
@@ -155,7 +155,7 @@ public sealed class YamlSerializer
         YamlGuard.ThrowIfNullOrWhiteSpace(path);
         cancellationToken.ThrowIfCancellationRequested();
         var text = Serialize(value);
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
         var bytes = Utf8NoBom.GetBytes(text);
         using var stream = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None, 4096, useAsync: true);
         await stream.WriteAsync(bytes, 0, bytes.Length, cancellationToken).ConfigureAwait(false);
@@ -287,7 +287,7 @@ public sealed class YamlSerializer
             case ScalarCode.UInt32: writer.WriteNumberValue((uint)value); break;
             case ScalarCode.Int64: writer.WriteNumberValue((long)value); break;
             case ScalarCode.UInt64: writer.WriteNumberValue((ulong)value); break;
-#if !NETSTANDARD2_0
+#if !NETSTANDARD2_0 && !NETSTANDARD2_1
             case ScalarCode.Int128: writer.WriteRawValue(((Int128)value).ToString(invariant)); break;
             case ScalarCode.UInt128: writer.WriteRawValue(((UInt128)value).ToString(invariant)); break;
             case ScalarCode.Half: writer.WriteNumberValue((float)(Half)value); break;
@@ -299,7 +299,7 @@ public sealed class YamlSerializer
             case ScalarCode.Guid: writer.WriteStringValue(((Guid)value).ToString("D", invariant)); break;
             case ScalarCode.DateTime: writer.WriteStringValue(((DateTime)value).ToString("O", invariant)); break;
             case ScalarCode.DateTimeOffset: writer.WriteStringValue(((DateTimeOffset)value).ToString("O", invariant)); break;
-#if !NETSTANDARD2_0
+#if !NETSTANDARD2_0 && !NETSTANDARD2_1
             case ScalarCode.DateOnly: writer.WriteStringValue(((DateOnly)value).ToString("O", invariant)); break;
             case ScalarCode.TimeOnly: writer.WriteStringValue(((TimeOnly)value).ToString("O", invariant)); break;
 #endif
@@ -365,7 +365,7 @@ public sealed class YamlSerializer
 
         private object? ResolveAlias(ReadOnlySpan<char> name, YamlTypeInfo info)
         {
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
             if (anchors is null || !anchors.TryGetValue(name.ToString(), out var entry))
 #else
             if (anchors is null || !anchors.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(name, out var entry))
@@ -523,7 +523,7 @@ public sealed class YamlSerializer
 
                 var key = recorder.Value(keyToken);
                 position++;
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                 if (!info.PropertyLookup.TryGetValue(key.ToString(), out var property))
 #else
                 if (!info.PropertyLookup.TryGetValue(key, out var property))
@@ -676,7 +676,7 @@ public sealed class YamlSerializer
             {
                 position++;
                 var name = recorder.Value(token);
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                 if (anchors is null || !anchors.TryGetValue(name.ToString(), out var entry) ||
 #else
                 if (anchors is null || !anchors.GetAlternateLookup<ReadOnlySpan<char>>().TryGetValue(name, out var entry) ||
@@ -839,7 +839,7 @@ public sealed class YamlSerializer
                     }
 
                     break;
-#if !NETSTANDARD2_0
+#if !NETSTANDARD2_0 && !NETSTANDARD2_1
                 case ScalarCode.Int128:
                     if (Int128.TryParse(value, NumberStyles.AllowLeadingSign, invariant, out var int128))
                     {
@@ -855,7 +855,7 @@ public sealed class YamlSerializer
 
                     break;
 #endif
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                 case ScalarCode.Single or ScalarCode.Double:
 #else
                 case ScalarCode.Half or ScalarCode.Single or ScalarCode.Double:
@@ -864,7 +864,7 @@ public sealed class YamlSerializer
                     {
                         return code switch
                         {
-#if !NETSTANDARD2_0
+#if !NETSTANDARD2_0 && !NETSTANDARD2_1
                             ScalarCode.Half => (Half)number,
 #endif
                             ScalarCode.Single => (float)number,
@@ -874,7 +874,7 @@ public sealed class YamlSerializer
 
                     break;
                 case ScalarCode.Decimal:
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                     if (decimal.TryParse(value.ToString(), NumberStyles.Float, invariant, out var dec))
 #else
                     if (decimal.TryParse(value, NumberStyles.Float, invariant, out var dec))
@@ -885,7 +885,7 @@ public sealed class YamlSerializer
 
                     break;
                 case ScalarCode.Enum:
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                     if (NetStandardCompat.TryParseEnum(info.Type, value, out var enumValue))
 #else
                     if (Enum.TryParse(info.Type, value, ignoreCase: true, out var enumValue))
@@ -896,7 +896,7 @@ public sealed class YamlSerializer
 
                     break;
                 case ScalarCode.Guid:
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                     if (Guid.TryParse(value.ToString(), out var guid))
 #else
                     if (Guid.TryParse(value, out var guid))
@@ -907,7 +907,7 @@ public sealed class YamlSerializer
 
                     break;
                 case ScalarCode.DateTime:
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                     if (DateTime.TryParse(value.ToString(), invariant, DateTimeStyles.RoundtripKind, out var dateTime))
 #else
                     if (DateTime.TryParse(value, invariant, DateTimeStyles.RoundtripKind, out var dateTime))
@@ -918,7 +918,7 @@ public sealed class YamlSerializer
 
                     break;
                 case ScalarCode.DateTimeOffset:
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                     if (DateTimeOffset.TryParse(value.ToString(), invariant, DateTimeStyles.None, out var offset))
 #else
                     if (DateTimeOffset.TryParse(value, invariant, DateTimeStyles.None, out var offset))
@@ -928,7 +928,7 @@ public sealed class YamlSerializer
                     }
 
                     break;
-#if !NETSTANDARD2_0
+#if !NETSTANDARD2_0 && !NETSTANDARD2_1
                 case ScalarCode.DateOnly:
                     if (DateOnly.TryParse(value, invariant, out var date))
                     {
@@ -945,7 +945,7 @@ public sealed class YamlSerializer
                     break;
 #endif
                 case ScalarCode.TimeSpan:
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                     if (TimeSpan.TryParse(value.ToString(), invariant, out var span))
 #else
                     if (TimeSpan.TryParse(value, invariant, out var span))
@@ -963,7 +963,7 @@ public sealed class YamlSerializer
 
                     break;
                 case ScalarCode.Version:
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
                     if (Version.TryParse(value.ToString(), out var version))
 #else
                     if (Version.TryParse(value, out var version))

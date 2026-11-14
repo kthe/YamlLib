@@ -17,7 +17,7 @@ public sealed class YamlWriter : IDisposable
     private static YamlWriter? cachedStringWriter;
 
     // Printable ASCII except ':' and '#', the only ASCII characters whose meaning in a plain scalar depends on context.
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
     private const string PlainBodyChars =
         " !\"$%&'()*+,-./0123456789;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
 #else
@@ -284,7 +284,7 @@ public sealed class YamlWriter : IDisposable
             return new string(buffer, 0, length);
         }
 
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
         var destinationArray = new char[chunkedLength + length];
         var destination = destinationArray.AsSpan();
         var offset = 0;
@@ -390,7 +390,7 @@ public sealed class YamlWriter : IDisposable
         cachedStringWriter = writer;
     }
 
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
     private void WriteFormattable<T>(T value)
         where T : IFormattable => WriteRawValue(value.ToString(null, CultureInfo.InvariantCulture));
 #else

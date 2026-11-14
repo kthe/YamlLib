@@ -102,7 +102,7 @@ internal sealed class YamlTypeInfo
 
     public Action<YamlSerializer, YamlWriter, object, int>? WriteObject => ObjectWriterFactory?.Value;
 
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
     public Dictionary<string, YamlPropertyInfo> PropertyLookup { get; init; } = null!;
 #else
     public Dictionary<string, YamlPropertyInfo>.AlternateLookup<ReadOnlySpan<char>> PropertyLookup { get; init; }
@@ -130,7 +130,7 @@ internal sealed class YamlTypeCache(YamlSerializerOptions options)
         [typeof(uint)] = ScalarCode.UInt32,
         [typeof(long)] = ScalarCode.Int64,
         [typeof(ulong)] = ScalarCode.UInt64,
-#if !NETSTANDARD2_0
+#if !NETSTANDARD2_0 && !NETSTANDARD2_1
         [typeof(Int128)] = ScalarCode.Int128,
         [typeof(UInt128)] = ScalarCode.UInt128,
         [typeof(Half)] = ScalarCode.Half,
@@ -141,7 +141,7 @@ internal sealed class YamlTypeCache(YamlSerializerOptions options)
         [typeof(Guid)] = ScalarCode.Guid,
         [typeof(DateTime)] = ScalarCode.DateTime,
         [typeof(DateTimeOffset)] = ScalarCode.DateTimeOffset,
-#if !NETSTANDARD2_0
+#if !NETSTANDARD2_0 && !NETSTANDARD2_1
         [typeof(DateOnly)] = ScalarCode.DateOnly,
         [typeof(TimeOnly)] = ScalarCode.TimeOnly,
 #endif
@@ -434,7 +434,7 @@ internal sealed class YamlTypeCache(YamlSerializerOptions options)
             Create = create,
             Properties = [.. properties],
             ObjectWriterFactory = new(() => YamlObjectWriterCompiler.Compile(type, members, properties, options.OmitNullValues)),
-#if NETSTANDARD2_0
+#if NETSTANDARD2_0 || NETSTANDARD2_1
             PropertyLookup = byName,
 #else
             PropertyLookup = byName.GetAlternateLookup<ReadOnlySpan<char>>(),

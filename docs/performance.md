@@ -19,18 +19,32 @@ separately from the current YamlDotNet run.
 
 ## Reproduce
 
-Run from the repository root with the .NET 11 SDK. BenchmarkDotNet needs to launch
-worker processes and use local interprocess communication. Python chart rendering
-requires `matplotlib` and `numpy`.
+Run from the repository root with the .NET 11 SDK. First restore and run the
+correctness checks:
+
+```powershell
+dotnet restore YamlLib.slnx
+dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f net10.0
+dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release -f net11.0
+dotnet test tests/YamlLib.FallbackTests/YamlLib.FallbackTests.csproj -c Release
+dotnet test tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj -c Release
+dotnet pack src/YamlLib/YamlLib.csproj -c Release -o artifacts/packages
+dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages
+```
+
+BenchmarkDotNet needs to launch worker processes and use local interprocess
+communication. Python chart rendering requires `matplotlib` and `numpy`.
 
 ```powershell
 ./tools/Run-Public-Benchmarks.ps1 -Job Short
+dotnet run --project benchmarks/YamlLib.TypedBenchmarks -c Release -- --job short --runtimes net10.0 net11.0 --artifacts artifacts/typed-yaml-benchmarks
 dotnet run --project benchmarks/YamlLib.ExternalBenchmarks -c Release -- `
   --filter '*RealWorldYamlBenchmarks*' --job short --runtimes net10.0 net11.0 `
   --artifacts artifacts/real-world-yaml-benchmarks
 dotnet run --project benchmarks/YamlLib.ExternalBenchmarks -c Release -- `
   --filter '*LargeTypedYamlBenchmarks*' --job short --runtimes net10.0 net11.0 `
   --artifacts artifacts/large-typed-yaml-benchmarks
+dotnet run --project benchmarks/YamlLib.RuntimeBenchmarks -c Release -- --job short --runtimes net10.0 net11.0 --artifacts artifacts/runtime-yaml-benchmarks
 ```
 
 The large typed generator can also be run without timing:
