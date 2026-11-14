@@ -23,19 +23,12 @@ The writer emits block style. The document writer does not currently preserve co
 
 Parsing defaults to a maximum depth of 256 and 16 Mi UTF-16 characters. `YamlSerializerOptions` exposes lower `MaxDepth` and `MaxInputLength` limits for untrusted input. The character limit applies after decoding, so limit bytes at the transport or file boundary too.
 
-See the [compatibility report](https://github.com/kthe/1003-yaml/blob/main/docs/compatibility.md),
-[migration guide](https://github.com/kthe/1003-yaml/blob/main/docs/migration-from-yamldotnet.md),
-[security guidance](https://github.com/kthe/1003-yaml/blob/main/SECURITY.md), and
-[support policy](https://github.com/kthe/1003-yaml/blob/main/SUPPORT.md) before adopting
-a preview release.
+See [runtime support](https://github.com/kthe/1003-yaml/blob/main/SUPPORT.md) and
+[the repository overview](https://github.com/kthe/1003-yaml/blob/main/README.md)
+before adopting a preview release.
 
-## Measured performance
-
-The [public benchmark report](https://github.com/kthe/1003-yaml/blob/main/docs/performance/2026-11-14/report.md)
-compares YamlLib with YamlDotNet 18.1.0 on .NET 10 and 11. It includes workload sizes,
-operation counts, times, allocations, and raw CSVs. The largest generated typed YAML
-input was 134,999,224 UTF-8 bytes. Results are directional BenchmarkDotNet ShortRun
-measurements from one machine; see the report for method and feature limits.
+For verification and benchmark reproduction, see the repository's
+[testing guide](https://github.com/kthe/1003-yaml/blob/main/TESTING.md).
 
 ## Performance and runtime limits
 

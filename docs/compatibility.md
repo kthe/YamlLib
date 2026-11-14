@@ -27,10 +27,10 @@ Remove-Item Env:UPDATE_PUBLIC_API
 - **fail**: supported syntax differs from the suite;
 - **unsupported**: intentionally outside the documented product surface.
 
-The checked-in result contains 402 passes, 0 failures, and 0 unsupported parser
-cases. Stream start/end and explicit document-marker flags are normalized because
-the public event interface exposes document events rather than those presentation
-flags. Run the command from the root to regenerate a local per-case JSON report.
+The runner writes a local per-case JSON report under ignored `artifacts/`. Stream
+start/end and explicit document-marker flags are normalized because the public event
+interface exposes document events rather than those presentation flags. Run
+`./tools/Test-YamlLib.ps1 -Conformance` from the root to reproduce the check.
 
 Known unsupported writer/round-trip areas include comment and formatting
 preservation, tag/anchor emission, aliases, and complex mapping keys. The

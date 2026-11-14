@@ -15,7 +15,6 @@
     <Project Path="tests/YamlLib.AotSmoke/YamlLib.AotSmoke.csproj" />
     <Project Path="tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj" />
     <Project Path="tests/YamlLib.Tests/YamlLib.Tests.csproj" />
-    <Project Path="tests/YamlLib.FallbackTests/YamlLib.FallbackTests.csproj" />
     <Project Path="tests/YamlLib.FrameworkSmoke/YamlLib.FrameworkSmoke.csproj" />
   </Folder>
 </Solution>

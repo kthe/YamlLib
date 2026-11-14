@@ -20,3 +20,6 @@ artifacts/large-typed-yaml-benchmarks/
 artifacts/real-world-yaml-benchmarks/
 artifacts/yaml-test-suite/
 artifacts/yaml-test-suite-results.local.json
+/artifacts/*
+!/artifacts/local-nuget-feed/
+!/artifacts/local-nuget-feed/*.nupkg
