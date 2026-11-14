@@ -1,0 +1,27 @@
+{
+  "title": "Runtime YAML parser and emitter snapshot",
+  "subtitle": "AppSettings large fixture · YamlLib and YamlDotNet · .NET 10 and .NET 11",
+  "run_details": "BenchmarkDotNet 0.16.0-preview.2 ShortRun · 3 warmups + 3 measured iterations per case · MemoryDiagnoser. Setup and semantic equivalence checks are excluded.",
+  "footer": "Values are per operation; lower is better. Time charts show BenchmarkDotNet error bars. One fixed AppSettings fixture is used for all cases.",
+  "columns": {
+    "method": "Method",
+    "workload": "Fixture",
+    "runtime": "Runtime",
+    "mean": "Mean",
+    "error": "Error",
+    "allocated": "Allocated"
+  },
+  "workload_constant": "AppSettings · Large · 4,439 input bytes",
+  "method_pattern": "(?P<operation>Parse|Write)Yaml(?P<series>Lib1|DotNet)",
+  "runtime_pattern": "(?P<runtime>\\.NET (?:10|11))\\.0",
+  "operation_group": "operation",
+  "series_group": "series",
+  "runtimes": [".NET 10", ".NET 11"],
+  "operations": ["Parse", "Write"],
+  "operation_labels": {"Parse": "Parse YAML", "Write": "Emit YAML"},
+  "workloads": ["AppSettings · Large · 4,439 input bytes"],
+  "series": ["Lib1", "DotNet"],
+  "series_labels": {"Lib1": "YamlLib", "DotNet": "YamlDotNet"},
+  "colors": {"Lib1": "#2878B5", "DotNet": "#F28E2B"},
+  "log_threshold": 100
+}

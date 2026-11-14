@@ -6,6 +6,10 @@ A YAML parser, mutable document model, forward-only writer, object serializer, a
 YamlLib targets `netstandard2.0`, `net10.0`, and `net11.0`. It is being prepared
 for a future public NuGet release; no package is published yet.
 
+The `netstandard2.0` asset covers .NET Framework 4.8 and .NET versions without a
+dedicated asset. A `netstandard2.1` asset would not enable the .NET 10/11 optimized
+paths, which use newer runtime APIs, so it is not included.
+
 ## Why consider it?
 
 - Single-pass event parser with span-based handler callbacks.
@@ -176,41 +180,25 @@ Pack creates local `.nupkg` and `.snupkg` files with package validation enabled.
 The manual **Prepare release packages** workflow performs the same preparation and
 uploads artifacts for inspection. It does not publish to NuGet.
 
-## Reproducible YamlLib vs YamlDotNet benchmarks
+## Performance evidence
 
-The benchmark project references YamlDotNet only as a comparison dependency. Both
-libraries parse the same YAML text and write an already-parsed document. Setup checks
-semantic fingerprints before timing. Parsing and writing are reported separately,
-and BenchmarkDotNet reports time and allocation separately.
+[Measured results from 14 November 2026](docs/performance/2026-11-14/report.md)
+compare YamlLib with YamlDotNet 18.1.0 on shared YAML, Azure Pipelines,
+Kubernetes, AppVeyor, and generated typed inputs up to 134,999,224 UTF-8 bytes.
+The report shows exact input sizes and record counts, operations, runtimes,
+per-operation means and allocations, iteration counts, charts, and raw CSVs.
 
-| Complexity | Scenarios | Small | Medium | Large |
-| --- | --- | ---: | ---: | ---: |
-| Simple/common | Minimal API, appsettings | 1 repeated item | 10 items | 50 items |
-| Complex/nested | Services, mixed typed values, synthetic ISA-95/B2MML | 1 repeated item | 10 items | 50 items |
+On the 128.745 MiB typed input under .NET 10, YamlLib deserialized in 393.0 ms
+with 294.13 MB allocated versus YamlDotNet at 3,006.5 ms with 1769.52 MB allocated
+(BenchmarkDotNet's reported units).
+Serialization was 123.7 ms versus 3,460.8 ms, respectively. Both libraries'
+outputs were read by both libraries and checked against the original typed data.
 
-This produces 15 fixtures and 60 measured cases: YamlLib and YamlDotNet, parse and
-write, across five scenarios and three sizes. Fixtures are deterministically generated
-into ignored repository-local artifacts and verified by byte length and SHA-256.
-
-Fast functional smoke:
-
-```powershell
-./tools/Run-Public-Benchmarks.ps1 -Job Dry
-```
-
-Timing evidence:
-
-```powershell
-./tools/Run-Public-Benchmarks.ps1 -Job Short
-```
-
-Reports are written under `artifacts/public-benchmarks/results`. Dry results prove
-only that the full matrix runs; never use Dry timings as performance evidence.
-ShortRun is useful directional evidence, but stable public claims should use a quiet
-machine and a longer BenchmarkDotNet job. Do not publish a single aggregate score.
-
-CI builds the benchmark project but intentionally does not run noisy timing jobs.
-
+These are directional BenchmarkDotNet ShortRun results from one Windows machine
+(three warmups and three measured iterations per case). They establish an
+advantage for the measured workloads, not a fastest-library claim across all
+C# YAML implementations. [Reproduction commands, chart template, and
+methodology](docs/performance.md) are available for rerunning the comparison.
 ## Current limitations
 
 - The writer emits block style only.

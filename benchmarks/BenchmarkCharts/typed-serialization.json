@@ -1,0 +1,35 @@
+{
+  "title": "Serialization performance comparison",
+  "subtitle": "YamlLib, YamlDotNet and System.Text.Json · .NET 10 and .NET 11",
+  "run_details": "BenchmarkDotNet 0.16.0-preview.2 ShortRun · 3 warmups + 3 measured iterations per case\nYamlDotNet 18.1.0 · System.Text.Json version follows the selected runtime · serializers/options reused; setup excluded.",
+  "footer": "Values are per operation. Lower is better. Time chart error bars show BenchmarkDotNet reported Error. JSON is a cross-format reference.",
+  "columns": {
+    "method": "Method",
+    "workload": "Shape",
+    "runtime": "Runtime",
+    "mean": "Mean",
+    "error": "Error",
+    "allocated": "Allocated"
+  },
+  "method_pattern": "(?P<operation>Read|Write)(?P<series>YamlLib|YamlDotNet|Json)",
+  "runtime_pattern": "(?P<runtime>\\.NET (?:10|11))\\.0",
+  "operation_group": "operation",
+  "series_group": "series",
+  "runtimes": [".NET 10", ".NET 11"],
+  "operations": ["Read", "Write"],
+  "operation_labels": {"Read": "Deserialize", "Write": "Serialize"},
+  "workloads": ["Small", "Records", "Text"],
+  "workload_descriptions": {
+    "Small": "1 record",
+    "Records": "32 records",
+    "Text": "1 record · 80 repeated text values"
+  },
+  "series": ["YamlLib", "YamlDotNet", "Json"],
+  "series_labels": {"YamlLib": "YamlLib", "YamlDotNet": "YamlDotNet", "Json": "System.Text.Json"},
+  "colors": {
+    "YamlLib": "#2878B5",
+    "YamlDotNet": "#F28E2B",
+    "Json": "#7A7A7A"
+  },
+  "log_threshold": 100
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Large typed YAML performance comparison",
+  "subtitle": "Generated .NET object graphs · YamlLib and YamlDotNet · .NET 10 and .NET 11",
+  "run_details": "BenchmarkDotNet 0.16.0-preview.2 ShortRun · 3 warmups + 3 measured iterations per case. Generated typed YAML targets: 16, 64 and 128 MiB. Exact UTF-8 byte size and record count are written beside each input as JSON. Each record contains enum, integer and floating point types, decimal, booleans, DateTime, DateTimeOffset, Guid, nullable values, typed dictionaries, lists and nested objects. Setup and semantic round-trip checks are excluded from measurements.",
+  "footer": "Lower is better. Time and allocated bytes are per operation. YAML formatting may differ; setup verifies that both serializers read each other's output into equivalent typed values.",
+  "columns": {
+    "method": "Method",
+    "workload": "TargetMiB",
+    "runtime": "Runtime",
+    "mean": "Mean",
+    "error": "Error",
+    "allocated": "Allocated"
+  },
+  "method_pattern": "(?P<operation>Deserialize|Serialize)Yaml(?P<series>Lib|DotNet)",
+  "runtime_pattern": "(?P<runtime>\\.NET (?:10|11))\\.0",
+  "operation_group": "operation",
+  "series_group": "series",
+  "runtimes": [".NET 10", ".NET 11"],
+  "operations": ["Deserialize", "Serialize"],
+  "operation_labels": {"Deserialize": "Deserialize", "Serialize": "Serialize"},
+  "workloads": ["16", "64", "128"],
+  "workload_descriptions": {
+    "16": "16 MiB target · 16,843,188 UTF-8 bytes",
+    "64": "64 MiB target · 67,461,742 UTF-8 bytes",
+    "128": "128 MiB target · 134,999,224 UTF-8 bytes"
+  },
+  "series": ["Lib", "DotNet"],
+  "series_labels": {"Lib": "YamlLib", "DotNet": "YamlDotNet"},
+  "colors": {"Lib": "#2878B5", "DotNet": "#F28E2B"},
+  "log_threshold": 100
+}

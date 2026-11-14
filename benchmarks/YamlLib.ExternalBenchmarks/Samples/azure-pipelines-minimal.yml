@@ -1,0 +1,10 @@
+# Adapted from Microsoft Azure Pipelines starter examples.
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: echo Hello from the build pipeline
+    displayName: Run starter step

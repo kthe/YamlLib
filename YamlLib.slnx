@@ -2,6 +2,7 @@
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/YamlLib.Benchmarks/YamlLib.Benchmarks.csproj" />
     <Project Path="benchmarks/YamlLib.TypedBenchmarks/YamlLib.TypedBenchmarks.csproj" />
+    <Project Path="benchmarks/YamlLib.ExternalBenchmarks/YamlLib.ExternalBenchmarks.csproj" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/YamlLib.Demo/YamlLib.Demo.csproj" />

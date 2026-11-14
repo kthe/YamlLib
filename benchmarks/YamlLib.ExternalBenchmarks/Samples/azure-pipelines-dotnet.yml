@@ -1,0 +1,26 @@
+# Adapted from Microsoft Azure Pipelines .NET Core examples.
+trigger:
+  branches:
+    include:
+      - main
+      - releases/*
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  buildConfiguration: Release
+  dotnetVersion: 10.0.x
+
+steps:
+  - task: UseDotNet@2
+    displayName: Install .NET SDK
+    inputs:
+      packageType: sdk
+      version: $(dotnetVersion)
+  - script: dotnet restore
+    displayName: Restore packages
+  - script: dotnet build --configuration $(buildConfiguration) --no-restore
+    displayName: Build solution
+  - script: dotnet test --configuration $(buildConfiguration) --no-build
+    displayName: Run tests

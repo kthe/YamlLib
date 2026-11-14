@@ -1,0 +1,31 @@
+{
+  "title": "Typed serializer before/after comparison",
+  "subtitle": "Same YAML model, inputs and runtime · previous package vs working tree · .NET 10 and .NET 11",
+  "run_details": "BenchmarkDotNet 0.16.0-preview.2 ShortRun · 3 warmups + 3 measured iterations per case. Previous package is loaded in an isolated AssemblyLoadContext. Setup and equivalence checks are excluded.",
+  "footer": "Values are per operation; lower is better. Time charts include BenchmarkDotNet error bars. Compare each shape and runtime separately.",
+  "columns": {
+    "method": "Method",
+    "workload": "Shape",
+    "runtime": "Runtime",
+    "mean": "Mean",
+    "error": "Error",
+    "allocated": "Allocated"
+  },
+  "method_pattern": "(?P<series>Before|After)(?P<operation>Read|Write)",
+  "runtime_pattern": "(?P<runtime>\\.NET (?:10|11))\\.0",
+  "operation_group": "operation",
+  "series_group": "series",
+  "runtimes": [".NET 10", ".NET 11"],
+  "operations": ["Read", "Write"],
+  "operation_labels": {"Read": "Deserialize", "Write": "Serialize"},
+  "workloads": ["Small", "Records", "Text"],
+  "workload_descriptions": {
+    "Small": "1 record",
+    "Records": "32 records",
+    "Text": "1 record · 80 repeated text values"
+  },
+  "series": ["Before", "After"],
+  "series_labels": {"Before": "Previous package", "After": "Working tree"},
+  "colors": {"Before": "#F28E2B", "After": "#2878B5"},
+  "log_threshold": 100
+}

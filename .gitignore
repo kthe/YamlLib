@@ -14,5 +14,9 @@ artifacts/local-nuget-feed/*.snupkg
 artifacts/**/*.svg
 artifacts/public-benchmark-data/
 artifacts/public-benchmarks/
+artifacts/performance-run-*/
+artifacts/packages/
+artifacts/large-typed-yaml-benchmarks/
+artifacts/real-world-yaml-benchmarks/
 artifacts/yaml-test-suite/
 artifacts/yaml-test-suite-results.local.json

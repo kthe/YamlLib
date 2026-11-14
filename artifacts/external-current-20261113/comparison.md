@@ -1,6 +1,8 @@
 # Current typed-library comparison — 13 November 2026
 
-![Time and allocation comparison](typed-comparison.png)
+![Exact per-operation serialization and deserialization times](typed-comparison-time.png)
+
+![Managed allocation per serialization and deserialization operation](typed-comparison-allocation.png)
 
 [Raw CSV](results/TypedThroughputBenchmarks-report.csv) contains all 36 cases. [Generated report](results/TypedThroughputBenchmarks-report-github.md) includes means, errors, and the machine environment. Measurements use BenchmarkDotNet 0.16.0-preview.2, three warmups and eight measured iterations of 250 ms, sequentially under the shared benchmark lock. This is one Windows/Ryzen 5 5600X machine, not a cross-platform performance guarantee.
 
@@ -8,7 +10,7 @@ The candidate is current uncommitted YamlLib source on perf/typed-yaml-throughpu
 
 ## Workloads and fairness
 
-Small contains one record in an envelope; Records contains 32; Text contains one record with repeated escaped Unicode text. Records include strings, signed integers, decimal, double and Boolean members. Both YAML readers receive identical YAML. All serializers receive equivalent CLR values. Setup compares the full model and independently reads generated YAML with YamlDotNet. JSON uses the framework's default escaping policy and camelCase naming, with no source generation. YAML and JSON output lengths and escaping rules differ; Text results especially reflect this difference. JSON is a cross-format reference, not a YAML implementation.
+Small contains one record in an envelope; Records contains 32 records; Text contains one record whose text field repeats an escaped Unicode payload 80 times. Each record includes strings, signed integers, decimal, double and Boolean members. Each plotted value is the mean time or allocated bytes for one operation. Every case ran 3 warmup iterations and 8 measured iterations of 250 ms each; setup and serializer first-use are excluded. Serializers/options are reused. Both YAML readers receive identical YAML. All serializers receive equivalent CLR values. Setup compares the full model and independently reads generated YAML with YamlDotNet. JSON uses the framework's default escaping policy and camelCase naming, with no source generation. YAML and JSON output lengths and escaping rules differ; Text results especially reflect this difference. JSON is a cross-format reference, not a YAML implementation.
 
 ## .NET 11 results
 
@@ -29,4 +31,10 @@ This does not establish general feature equivalence or a fastest-library claim. 
 
 ## Reproduction
 
-Run benchmarks/YamlLib.TypedBenchmarks/Run-Benchmarks.ps1 with -Filter '*TypedThroughputBenchmarks*' and the desired -DotnetExe and -OutputDirectory. Render the CSV with benchmarks/YamlLib.TypedBenchmarks/plot_typed_comparison.py CSV_PATH PNG_PATH. This machine's Python chart dependencies are in C:\temp77\pydeps (set PYTHONPATH). The chart script rejects missing/duplicate cases rather than silently graphing partial data.
+Run `benchmarks/YamlLib.TypedBenchmarks/Run-Benchmarks.ps1` with
+`-Filter '*TypedThroughputBenchmarks*'` and the desired `-DotnetExe` and
+`-OutputDirectory`. Render with `benchmarks/BenchmarkCharts/plot_benchmarks.py`,
+using the reusable `typed-serialization.json` config. The generated time image shows
+per-operation means with BenchmarkDotNet error bars and exact labels; the allocation
+image shows managed bytes per operation. The generic renderer rejects missing,
+duplicate, or unexpected cases rather than silently charting partial data.
