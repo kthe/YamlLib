@@ -20,7 +20,7 @@ Remove-Item Env:UPDATE_PUBLIC_API
 
 ## YAML Test Suite
 
-`tools/Run-YamlTestSuite.ps1` clones pinned commit
+`tools/Test-YamlLib.ps1 -Conformance` clones pinned commit
 `6e6c296ae9c9d2d5c4134b4b64d01b29ac19ff6f` and publishes every recursive case as:
 
 - **pass**: emitted events or expected rejection match the suite;
@@ -46,16 +46,15 @@ drop-in feature-equivalent replacement.
 
 The public benchmark compares YamlLib directly with YamlDotNet across five
 deterministic scenarios and Small/Medium/Large sizes. It reports parse and write
-time and allocation separately. Reproduce a functional matrix smoke or ShortRun with:
+time and allocation separately. Reproduce the benchmark runs with:
 
 ```powershell
-./tools/Run-Public-Benchmarks.ps1 -Job Dry
-./tools/Run-Public-Benchmarks.ps1 -Job Short
+./tools/Test-YamlLib.ps1 -Benchmarks
 ```
 
-Dry runs are smoke checks only and are not performance evidence. Do not publish a
-weighted aggregate score or compare reports with different jobs, toolchains, corpus
-hashes, or case sets.
+ShortRun results are directional, not release claims. Do not publish a weighted
+aggregate score or compare reports with different jobs, toolchains, corpus hashes,
+or case sets.
 
 ## Trimming and Native AOT
 
