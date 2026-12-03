@@ -96,6 +96,9 @@ def summary(meta,rows,path,details,run,previous=None):
         '## Speed chart', '', '![Relative speed: YamlDotNet equals 1.00; higher is better](relative-speed.svg)', '',
         '## Allocation chart', '', '![Relative allocation: YamlDotNet equals 1.00; lower is better](relative-allocation.svg)', '',
         '## Does .NET 11 help?', '', '**Here the reference changes: each library on .NET 10 = 1.00.** The table shows its speed on .NET 11. YamlLib and JSON allocation is unchanged between these runtimes.']
+    runtime_start=lines.index('## Does .NET 11 help?')
+    from scenario_report import sections as scenario_sections
+    lines[runtime_start:runtime_start]=scenario_sections(meta,rows,base)+['']
     values=[]
     for op,shape,label in CASES:
         values_row=[label]

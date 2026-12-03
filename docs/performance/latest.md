@@ -41,6 +41,32 @@ JSON uses a different format and escaping rules, so it is a useful reference rat
 
 ![Relative allocation: YamlDotNet equals 1.00; lower is better](relative-allocation.svg)
 
+
+## Large YAML files — .NET 10
+
+**YamlDotNet = 1.00 for each task.** Speed above 1 is faster; allocation below 1 uses fewer bytes. Read/write excludes disk I/O. Saved results are .NET 10 only.
+
+| Input size | YamlLib read speed ↑ | YamlLib write speed ↑ | Read allocation ↓ | Write allocation ↓ |
+| --- | --- | --- | --- | --- |
+| 16 MiB target | 7.78† | 32.85 | 0.162 | 0.260 |
+| 64 MiB target | 7.97 | 30.86 | 0.166 | 0.260 |
+| 128 MiB target | 7.65† | 29.81 | 0.166 | 0.260 |
+
+† Especially wide timing uncertainty. [See the large-file charts and actual 128 MiB values](large-files.md).
+
+## Kubernetes YAML files — .NET 10
+
+**YamlDotNet = 1.00 for each task.** Speed above 1 is faster; allocation below 1 uses fewer bytes. Read/write excludes disk I/O. Saved results are .NET 10 only.
+
+| Sample file | YamlLib read speed ↑ | YamlLib write speed ↑ | Read allocation ↓ | Write allocation ↓ |
+| --- | --- | --- | --- | --- |
+| [Kubernetes: ConfigMap](../../benchmarks/YamlLib.ExternalBenchmarks/Samples/k8s-configmap.yml) | 9.30 | 12.96 | 0.076 | 0.066 |
+| [Kubernetes: Deployment](../../benchmarks/YamlLib.ExternalBenchmarks/Samples/k8s-deployment.yml) | 8.51 | 12.28† | 0.090 | 0.079 |
+| [Kubernetes: scaled Deployment](../../benchmarks/YamlLib.ExternalBenchmarks/Samples/k8s-deployment-scale.yml) | 8.24 | 12.98† | 0.090 | 0.079 |
+| [Kubernetes: Service](../../benchmarks/YamlLib.ExternalBenchmarks/Samples/k8s-service.yml) | 8.47† | 13.65 | 0.085 | 0.069 |
+
+† Wide timing uncertainty. [See all 10 sample files and the Kubernetes charts](yaml-samples.md).
+
 ## Does .NET 11 help?
 
 **Here the reference changes: each library on .NET 10 = 1.00.** The table shows its speed on .NET 11. YamlLib and JSON allocation is unchanged between these runtimes.

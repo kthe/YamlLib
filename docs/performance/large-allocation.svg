@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="759" viewBox="0 0 1080 759" role="img" aria-labelledby="title desc">
+<title id="title">Large typed YAML · Allocation ↓</title>
+<desc id="desc">.NET 10. YamlDotNet is 1.00 in each task. Speed is reference time divided by current time; allocation is current bytes divided by reference bytes.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#17243a">
+<text x="30" y="38" font-size="25" font-weight="700">Large typed YAML · Allocation ↓</text>
+<text x="30" y="67" font-size="15">YamlDotNet = 1.00 per task · lower is better</text>
+<text x="30" y="90" font-size="13" fill="#536278">.NET 10 · recorded run 2026-12-03-short · operations exclude reading/writing files on disk</text>
+<rect x="30" y="108" width="13" height="13" fill="#dc7b22"/>
+<text x="51" y="120" font-size="14">YamlDotNet</text>
+<rect x="275" y="108" width="13" height="13" fill="#2468c9"/>
+<text x="296" y="120" font-size="14">YamlLib</text>
+<line x1="300.0" x2="300.0" y1="146" y2="667" stroke="#e1e7f0"/>
+<text x="300.0" y="689" text-anchor="middle" font-size="12" fill="#536278">0</text>
+<line x1="441.304347826087" x2="441.304347826087" y1="146" y2="667" stroke="#e1e7f0"/>
+<text x="441.304347826087" y="689" text-anchor="middle" font-size="12" fill="#536278">0.25</text>
+<line x1="582.608695652174" x2="582.608695652174" y1="146" y2="667" stroke="#e1e7f0"/>
+<text x="582.608695652174" y="689" text-anchor="middle" font-size="12" fill="#536278">0.5</text>
+<line x1="723.9130434782609" x2="723.9130434782609" y1="146" y2="667" stroke="#e1e7f0"/>
+<text x="723.9130434782609" y="689" text-anchor="middle" font-size="12" fill="#536278">0.75</text>
+<line x1="865.2173913043479" x2="865.2173913043479" y1="146" y2="667" stroke="#e1e7f0"/>
+<text x="865.2173913043479" y="689" text-anchor="middle" font-size="12" fill="#536278">1</text>
+<line x1="865.2173913043479" x2="865.2173913043479" y1="146" y2="667" stroke="#dc7b22" stroke-dasharray="4 4"/>
+<text x="30" y="176" font-size="15" font-weight="600">Read: 16 MiB target</text>
+<text x="30" y="197" font-size="12" fill="#536278">Reference: 227.61 MiB / operation</text>
+<rect x="300" y="158" width="565.2174" height="17" rx="2" fill="#dc7b22"/>
+<text x="873.2174" y="172" font-size="13">1.000</text>
+<rect x="300" y="182" width="91.3099" height="17" rx="2" fill="#2468c9"/>
+<text x="399.3099" y="196" font-size="13">0.162</text>
+<line x1="30" x2="1040" y1="222" y2="222" stroke="#eef1f6"/>
+<text x="30" y="262" font-size="15" font-weight="600">Read: 64 MiB target</text>
+<text x="30" y="283" font-size="12" fill="#536278">Reference: 884.72 MiB / operation</text>
+<rect x="300" y="244" width="565.2174" height="17" rx="2" fill="#dc7b22"/>
+<text x="873.2174" y="258" font-size="13">1.000</text>
+<rect x="300" y="268" width="93.9580" height="17" rx="2" fill="#2468c9"/>
+<text x="401.9580" y="282" font-size="13">0.166</text>
+<line x1="30" x2="1040" y1="308" y2="308" stroke="#eef1f6"/>
+<text x="30" y="348" font-size="15" font-weight="600">Read: 128 MiB target</text>
+<text x="30" y="369" font-size="12" fill="#536278">Reference: 1,769.53 MiB / operation</text>
+<rect x="300" y="330" width="565.2174" height="17" rx="2" fill="#dc7b22"/>
+<text x="873.2174" y="344" font-size="13">1.000</text>
+<rect x="300" y="354" width="93.9532" height="17" rx="2" fill="#2468c9"/>
+<text x="401.9532" y="368" font-size="13">0.166</text>
+<line x1="30" x2="1040" y1="394" y2="394" stroke="#eef1f6"/>
+<text x="30" y="434" font-size="15" font-weight="600">Write: 16 MiB target</text>
+<text x="30" y="455" font-size="12" fill="#536278">Reference: 141.33 MiB / operation</text>
+<rect x="300" y="416" width="565.2174" height="17" rx="2" fill="#dc7b22"/>
+<text x="873.2174" y="430" font-size="13">1.000</text>
+<rect x="300" y="440" width="146.8933" height="17" rx="2" fill="#2468c9"/>
+<text x="454.8933" y="454" font-size="13">0.260</text>
+<line x1="30" x2="1040" y1="480" y2="480" stroke="#eef1f6"/>
+<text x="30" y="520" font-size="15" font-weight="600">Write: 64 MiB target</text>
+<text x="30" y="541" font-size="12" fill="#536278">Reference: 566.44 MiB / operation</text>
+<rect x="300" y="502" width="565.2174" height="17" rx="2" fill="#dc7b22"/>
+<text x="873.2174" y="516" font-size="13">1.000</text>
+<rect x="300" y="526" width="146.7925" height="17" rx="2" fill="#2468c9"/>
+<text x="454.7925" y="540" font-size="13">0.260</text>
+<line x1="30" x2="1040" y1="566" y2="566" stroke="#eef1f6"/>
+<text x="30" y="606" font-size="15" font-weight="600">Write: 128 MiB target</text>
+<text x="30" y="627" font-size="12" fill="#536278">Reference: 1,133.87 MiB / operation</text>
+<rect x="300" y="588" width="565.2174" height="17" rx="2" fill="#dc7b22"/>
+<text x="873.2174" y="602" font-size="13">1.000</text>
+<rect x="300" y="612" width="146.7142" height="17" rx="2" fill="#2468c9"/>
+<text x="454.7142" y="626" font-size="13">0.260</text>
+<line x1="30" x2="1040" y1="652" y2="652" stroke="#eef1f6"/>
+<text x="30" y="727" font-size="13" fill="#536278">0.50 = half the allocation. Allocation is not peak RAM; CPU utilization was not measured.</text>
+<text x="30" y="749" font-size="12" fill="#536278">Saved ShortRun measurements. Actual mean/error values are preserved in the detail report.</text>
+</g></svg>
