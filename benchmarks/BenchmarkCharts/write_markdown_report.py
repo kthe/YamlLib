@@ -211,9 +211,11 @@ def main():
     parser.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[2])
     parser.add_argument('--run-id',default='2026-12-03-short')
     parser.add_argument('--compare',type=Path)
+    parser.add_argument('--appendix-only',action='store_true',help='Keep the current quick-run overview and images unchanged.')
     args=parser.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,80}',args.run_id): raise ValueError('Run ID must be a short filename-safe identifier.')
     root=args.repo.resolve(); base=root/'docs'/'performance'; run=base/'runs'/args.run_id
+    if (base/'quick-latest.json').exists(): args.appendix_only=True
     rows,reports=load(root,run)
     fingerprint=digest({'measurements':[{k:v for k,v in r.items() if k!='report'} for r in rows], 'sources':[(r['path'],r['sha256']) for r in reports]})
     destination=run/'results.json'
@@ -253,8 +255,8 @@ def main():
     (run/'measurements.md').write_text('\n'.join(measurements).rstrip()+'\n',encoding='utf-8')
     for report_path in (base/'details.md',run/'REPORT.md'):
         report_path.write_text(describe(snapshot['meta'],snapshot['rows'],report_path,run,previous),encoding='utf-8')
-    (base/'latest.md').write_text(simple_summary(snapshot['meta'],snapshot['rows'],base/'latest.md',base/'details.md',run,previous),encoding='utf-8')
-    print(f'{base / "latest.md"}\nRun: {args.run_id}; {len(rows)} recorded measurements; no benchmarks executed.\nReport generation: {time.perf_counter()-started:.2f} seconds.')
+    if not args.appendix_only: (base/'latest.md').write_text(simple_summary(snapshot['meta'],snapshot['rows'],base/'latest.md',base/'details.md',run,previous),encoding='utf-8')
+    print(f'{base / ("details.md" if args.appendix_only else "latest.md")}\nRun: {args.run_id}; {len(rows)} recorded measurements; no benchmarks executed.\nReport generation: {time.perf_counter()-started:.2f} seconds.')
 
 if __name__=='__main__':
     try: main()

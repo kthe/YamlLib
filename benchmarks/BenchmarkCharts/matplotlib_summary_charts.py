@@ -60,7 +60,7 @@ def draw(payload, out, metric):
     ax.set_xlabel(('Speed — YamlDotNet .NET 10 = 1 · higher is better' if metric=='speed' else 'Allocated memory — % of YamlDotNet .NET 10 · lower is better'),loc='left',fontsize=10,labelpad=9)
     target=out/('summary-speed.svg' if metric=='speed' else 'summary-allocation.svg')
     fig.savefig(target,format='svg',facecolor='white',metadata={'Date':None,'Creator':'YamlLib / Matplotlib'})
-    target.write_text('\n'.join(line.rstrip() for line in target.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8')
+    target.write_text('\n'.join(line.rstrip() for line in target.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8',newline='\n')
     fig.savefig(target.with_suffix('.png'),format='png',facecolor='white',dpi=120);plt.close(fig)
 
 

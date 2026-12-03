@@ -3,6 +3,8 @@ from __future__ import annotations
 import argparse, hashlib, json, math, re, shutil, subprocess, sys
 from pathlib import Path
 from matplotlib_summary_charts import draw
+from quick_report_tables import compare_runs, tables
+from report_assets import image_assets, verify_report
 
 SIZES={'Small':(768,2),'Medium':(4096,16),'Large':(262144,1024)}
 LIBRARIES={'YamlDotNet':'YamlDotNet','YamlLib':'YamlLib','Json':'System.Text.Json'}
@@ -10,7 +12,7 @@ LIBRARIES={'YamlDotNet':'YamlDotNet','YamlLib':'YamlLib','Json':'System.Text.Jso
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def read(path): return json.loads(path.read_text(encoding='utf-8-sig'))
-def write(path, value): path.write_text(json.dumps(value,ensure_ascii=False,allow_nan=False,indent=2)+'\n',encoding='utf-8')
+def write(path, value): path.write_text(json.dumps(value,ensure_ascii=False,allow_nan=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 def git(root,*args): return subprocess.check_output(['git','-C',str(root),*args],text=True).strip()
 def overlaps(a,b): return not(a['mean']+a['error']<b['mean']-b['error'] or b['mean']+b['error']<a['mean']-a['error'])
 def validate_snapshot(path):
@@ -103,8 +105,8 @@ def main():
     if previous_path and previous_path.resolve()==(destination/'results.json').resolve(): previous_path=None
     if not args.snapshot and previous_path: meta['previous_snapshot']=str(previous_path.resolve().relative_to(base)).replace('\\','/')
     previous=validate_snapshot(previous_path) if previous_path else None
-    comparable=bool(previous and previous['meta']['fixtures']==meta['fixtures'] and previous['meta']['configuration']==meta['configuration'] and
-                    [(h['ProcessorName'],h['OsVersion'],h['RuntimeVersion']) for h in previous['meta']['hosts']]==[(h['ProcessorName'],h['OsVersion'],h['RuntimeVersion']) for h in hosts])
+    comparison=compare_runs(meta,rows,previous)
+    comparable=comparison['comparable']
     payload={'groups':[]}; values=[]
     for size,(n,count) in SIZES.items():
         label={'Small':'768 B of mixed data','Medium':'4 KB of mixed data','Large':'256 KB of mixed data'}[size]
@@ -138,9 +140,9 @@ def main():
     for info in fixtures: lines.append(f'| {info["size"]} | {info["yaml_bytes"]:,} B | {info["json_bytes"]:,} B | {info["records"]:,} |')
     lines+=['','Each record contains whole numbers, a large integer, a decimal, a fraction, an on/off value, text and a nullable text value. Every size uses the same structure; extra text is spread across the records. **KB = 1,024 bytes; MB = 1,048,576 bytes.**','',
             '**Speed: higher is better.** YamlDotNet .NET 10 = **1** for each task. A value of **7.7** means 7.7 times its throughput.','',
-            '![Read and write speed for small, medium and large mixed data](summary-speed.png)','',
+            '![Read and write speed for small, medium and large mixed data](@@SPEED_IMAGE@@)','',
             '**Allocated memory: lower is better.** Bars show a percentage of the same reference; actual allocated amounts are aligned on the right.','',
-            '![Allocated memory for small, medium and large mixed data](summary-allocation.png)','',
+            '![Allocated memory for small, medium and large mixed data](@@ALLOCATION_IMAGE@@)','',
             '**Quick comparison, not a precision ranking.** Five short measurements per task. Close or variable timings can change between runs; exact timings and uncertainty are kept in the evidence. Both runtimes use optimized JIT from startup (tiered compilation disabled).','',
             'Read = text to app data. Write = app data to text. File I/O is excluded. Both YAML readers receive identical text; JSON represents the same values. Allocation means managed bytes per operation, not peak RAM. CPU utilization was not measured.','',
             f'Run `{meta["run_id"]}` · [Exact measurements and provenance](quick-runs/{meta["run_id"]}/REPORT.md) · [Earlier broad tests](details.md)','',
@@ -165,9 +167,22 @@ def main():
     for name in ('summary-speed.svg','summary-speed.png','summary-allocation.svg','summary-allocation.png'):
         if not args.snapshot: shutil.copyfile(destination/name,base/name)
     write(base/'summary-values.json',values)
-    (base/'latest.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    write(latest,{'snapshot':str((destination/'results.json').relative_to(base)).replace('\\','/')})
-    print(f'{base/"latest.md"}\n36 validated measurements; all three payload sizes match; both charts written.')
+    write(base/'run-comparison.json',comparison)
+    snapshot_path=(destination/'results.json').relative_to(base).as_posix()
+    lines+=tables(meta,rows,comparison,snapshot_path)
+    images=image_assets(base)
+    markdown=('\n'.join(lines)+'\n').replace('@@SPEED_IMAGE@@',images['speed']['png']['path']).replace('@@ALLOCATION_IMAGE@@',images['allocation']['png']['path'])
+    (base/'latest.md').write_text(markdown,encoding='utf-8',newline='\n')
+    artifact=lambda path:{'path':path.relative_to(base).as_posix(),'sha256':digest(path)}
+    manifest={'schema_version':1,'run_id':meta['run_id'],'snapshot':artifact(destination/'results.json'),
+              'previous_snapshot':artifact(previous_path.resolve()) if previous_path else None,
+              'chart_values':artifact(base/'summary-values.json'),'comparison':artifact(base/'run-comparison.json'),
+              'markdown':artifact(base/'latest.md'),'images':images,
+              'generator_sha256':digest(Path(__file__)),'renderer_sha256':digest(Path(__file__).with_name('matplotlib_summary_charts.py'))}
+    write(base/'report-manifest.json',manifest)
+    write(latest,{'snapshot':snapshot_path})
+    verify_report(base)
+    print(f'{base/"latest.md"}\n36 validated measurements; three exact-value/comparison tables; both embedded charts verified against the selected run.')
 
 
 if __name__=='__main__':

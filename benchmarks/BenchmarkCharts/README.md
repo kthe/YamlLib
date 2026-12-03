@@ -59,7 +59,7 @@ a heading above its bars and a library/runtime label beside every bar.
 - Memory: bars show the percentage of that same reference's allocation. Actual
   allocated B/KB/MB are right-aligned in one column. Lower is better.
 - Allocation is not peak RAM; CPU utilization is not measured. The report keeps
-  uncertainty and absolute timings in its linked evidence rather than the chart.
+  uncertainty and absolute timings in the expandable tables below the charts.
 
 ## Regenerate and compare
 
@@ -76,6 +76,32 @@ Each completed quick run gets a unique directory under
 BenchmarkDotNet exports, chart values, source/binary/input hashes, environment and
 working-tree status. Run IDs cannot overwrite existing evidence. Regeneration
 keeps the archived measurements unchanged.
+
+The overview embeds PNGs using content-hashed filenames in `generated/` rather
+than a stable image name that a preview can cache. SVG versions are also saved.
+`report-manifest.json` binds those exact images, chart values, comparison data
+and Markdown to the selected run and snapshot hash. Report generation verifies
+that the two embedded paths match the manifest and that chart values agree with
+the snapshot. Use the independent check without Matplotlib or new benchmarks:
+
+```powershell
+python benchmarks/BenchmarkCharts/report_assets.py
+```
+
+Below the charts, expand **Exact values and comparison with the previous run**.
+The read and write tables contain all 36 measurements, using mean ns/op, 99.9%
+interval half-width ns/op, and allocated B/op. The third table contains 12 YamlLib
+comparisons with previous/current actual values, signed changes and interval
+evidence. `run-comparison.json` retains unrounded before/after values for all
+three libraries; `results.json` retains the source measurements and provenance.
+For AI comparison, join operation + size + library + runtime. Identical binaries
+mean run-to-run variation, not evidence of a code improvement.
+
+Focused generator checks run without starting BenchmarkDotNet:
+
+```powershell
+python -m unittest discover -s benchmarks/BenchmarkCharts -p test_quick_report.py -v
+```
 
 A fresh run automatically compares with the previous quick run. An explicit
 comparison can be selected:
@@ -105,5 +131,7 @@ and must not be mixed into quick-run ratios.
 
 Earlier broad measurements remain in [the technical appendix](../../docs/performance/details.md).
 To explicitly regenerate that historical matrix, use
-`./tools/Write-PerformanceReport.ps1 -RunId 2026-12-03-short`. No library correctness,
+`./tools/Write-PerformanceReport.ps1 -RunId 2026-12-03-short`. Once quick-run
+results exist, historical generation updates only its appendix and leaves the
+current quick-run overview, charts and manifest unchanged. No library correctness,
 conformance, security, or packaging tests have been removed.

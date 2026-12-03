@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "run_id": "quick-20261203-204133-821",
+  "snapshot": {
+    "path": "quick-runs/quick-20261203-204133-821/results.json",
+    "sha256": "48e65a2c26a96a45e44a96ced7afc6f485fdfddcc7a1faa3539ebca5f7240ea6"
+  },
+  "previous_snapshot": {
+    "path": "quick-runs/quick-20261203-203831-776/results.json",
+    "sha256": "0b1e24fa89e8036a9020f8aa9233991d00ecbfb3ac92e560a6c893da508f5e52"
+  },
+  "chart_values": {
+    "path": "summary-values.json",
+    "sha256": "657aa0be9d0160a040ed5d8e3dfdff492219e32e833c2ffbbd105182ff88ae5b"
+  },
+  "comparison": {
+    "path": "run-comparison.json",
+    "sha256": "f10164aea7f59176f7348143815e072476d2f169f97e371548e43f1c3e881197"
+  },
+  "markdown": {
+    "path": "latest.md",
+    "sha256": "4db9ad10b22caf416149926367e6694cc6b24972afe33ebaf73ebe542832c4e0"
+  },
+  "images": {
+    "speed": {
+      "png": {
+        "path": "generated/summary-speed-79d79a3c327127ec.png",
+        "sha256": "79d79a3c327127ec33d1eee745c36f5a73abe3dcb747a62b770196ee081981eb"
+      },
+      "svg": {
+        "path": "generated/summary-speed-41a7423db91e95c6.svg",
+        "sha256": "41a7423db91e95c6bfccda8ed8a698a985b32913799a708cf7feddade5571cad"
+      }
+    },
+    "allocation": {
+      "png": {
+        "path": "generated/summary-allocation-423873868939731b.png",
+        "sha256": "423873868939731b7e18d994eab9cdd5b067ae587e529a5b4c17958a0a1e3612"
+      },
+      "svg": {
+        "path": "generated/summary-allocation-d4d83580512c7197.svg",
+        "sha256": "d4d83580512c71979ece185b9e31b7e36ba62aa65d2ee05f817aa493ab1caac8"
+      }
+    }
+  },
+  "generator_sha256": "859ae2434278a079387bc2a2567588b2c08311a771e46282bd19c2ebbc7239d7",
+  "renderer_sha256": "c83d8c7bed05909f4c8a78deecc7aee6b30319616136ee11e124af1157ebf485"
+}

@@ -3,3 +3,12 @@ runs/**/sources/** -text -whitespace
 
 # Keep quick-run exports and UTF-8 fixtures byte-identical across checkouts.
 quick-runs/** -text -whitespace
+
+# Report manifests hash these artifacts byte-for-byte; keep them stable on Windows.
+latest.md -text
+quick-latest.json -text
+summary-values.json -text
+summary-*.svg -text -whitespace
+run-comparison.json -text
+report-manifest.json -text
+generated/** -text -whitespace

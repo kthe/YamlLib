@@ -70,6 +70,10 @@ longer measurements. Both runtimes disable tiered compilation for this screen.
 running benchmarks. [Benchmark instructions](benchmarks/BenchmarkCharts/README.md)
 cover preparation, longer runs and saved-run comparisons. Earlier large-file and
 Kubernetes results remain in [the appendix](docs/performance/details.md).
+Expand the exact-value tables below the charts for read/write ns/op, allocated
+bytes/op and previous/current YamlLib changes. The generated manifest verifies
+that the embedded images and values belong to the selected saved run; unrounded
+comparison data is available in `docs/performance/run-comparison.json`.
 Performance does not establish feature equivalence or a universal fastest-library
 ranking.
 
@@ -77,7 +81,9 @@ ranking.
 
 Install the .NET 11 SDK and run `./tools/Test-YamlLib.ps1`. This runs unit and public
 API tests, builds all package assets, and packs both packages. Add `-Conformance` for
-the pinned YAML Test Suite or `-Benchmarks` to regenerate timing reports. See
+the pinned YAML Test Suite. Use `./tools/Run-QuickPerformance.ps1` for the default
+30-second comparison; `Test-YamlLib.ps1 -Benchmarks` retains the much longer
+historical benchmark matrix. See
 [TESTING.md](TESTING.md) for prerequisites and the checks' scope.
 
 Licensed under MIT. See [LICENSE](LICENSE) and [security guidance](SECURITY.md).
