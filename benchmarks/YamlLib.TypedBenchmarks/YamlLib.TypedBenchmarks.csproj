@@ -2,9 +2,10 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <BaselinePackagePath Condition="'$(BaselinePackagePath)' == ''">../../artifacts/local-nuget-feed/YamlLib.0.1.0-preview.4.nupkg</BaselinePackagePath>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="../../artifacts/local-nuget-feed/YamlLib.0.1.0-preview.4.nupkg" Link="baseline.nupkg" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(BaselinePackagePath)" Link="baseline.nupkg" CopyToOutputDirectory="Always" />
     <ProjectReference Include="../../src/YamlLib/YamlLib.csproj" Condition="'$(UseBaselinePackage)' != 'true'" />
     <PackageReference Include="YamlLib" Version="0.1.0-preview.4" Condition="'$(UseBaselinePackage)' == 'true'" />
     <PackageReference Include="BenchmarkDotNet" Version="0.16.0-preview.2" />

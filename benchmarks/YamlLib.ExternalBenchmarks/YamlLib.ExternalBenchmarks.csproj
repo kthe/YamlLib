@@ -5,6 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <BaselinePackagePath Condition="'$(BaselinePackagePath)' == ''">../../artifacts/local-nuget-feed/YamlLib.0.1.0-preview.4.nupkg</BaselinePackagePath>
   </PropertyGroup>
 
   <ItemGroup>
@@ -12,6 +13,7 @@
     <PackageReference Include="YamlDotNet" Version="18.1.0" />
     <ProjectReference Include="..\..\src\YamlLib\YamlLib.csproj" />
     <None Include="Samples\**\*.yml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(BaselinePackagePath)" Link="baseline.nupkg" CopyToOutputDirectory="Always" />
   </ItemGroup>
 
 </Project>
