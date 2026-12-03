@@ -1,44 +1,40 @@
-# Performance reports
+# Performance report
 
-Start with [the reader overview](../../docs/performance/latest.md). It contains one combined horizontal-bar figure, embedded as PNG for reliable Markdown display, with a scalable SVG version.
+Open [the Markdown overview](../../docs/performance/latest.md). Its graph is embedded directly as a PNG, generated together with an SVG. It is one continuous horizontal bar chart: no title, no section headers, no separate panels. Scenario labels are left-aligned and the library/runtime legend is at the bottom.
 
-## Read the graph
+## Read it
 
-For each input, **YamlDotNet on .NET 10 is the fixed index 100** in both runtime comparisons.
+- Bar length is relative speed. For each task, YamlDotNet on .NET 10 is the fixed speed index 100 for both runtime versions.
+- Bar labels show times faster/slower and allocated bytes as a percentage of that same reference. `16× faster · 2% allocated` means 16 times the reference throughput while allocating 2% as many bytes.
+- `~` flags noisy or unresolved timings. A missing runtime is omitted, not estimated.
+- Actual times and byte counts are in an expandable table immediately beneath the graph. CPU utilization and peak RAM were not measured.
 
-- Speed: higher is better. Index 1600 means 16 times the reference throughput. Each label also shows the actual time.
-- Allocation: lower is better. Index 50 means half the reference allocation. Each label also shows actual B or MiB.
-- Both .NET versions are named on their bars. Large-file and sample-file .NET 11 results were not measured and are not invented.
-- `~` flags noisy or unresolved timings. JSON is a cross-format reference; memory allocation is not peak RAM.
-
-Inputs are described by their actual contents or size: configuration with 9 or 195 values, a 3,120-character text value, generated YAML documents of 16.1/64.3/128.7 MiB, and named Kubernetes/pipeline samples.
-
-The full technical appendix is [details.md](../../docs/performance/details.md); immutable run snapshots include all 306 measurements, archived exports and source hashes.
+Inputs are defined explicitly. The text test is a nine-value configuration containing one 3,120-character string; it is not a standalone-string benchmark. A single YAML scalar and OpenShift-specific Route/BuildConfig files were not measured. Kubernetes examples are labeled as Kubernetes, not OpenShift.
 
 ## Regenerate saved results
-
-From the repository root:
 
 ```powershell
 ./tools/Write-PerformanceReport.ps1
 ```
 
-This never runs benchmarks. It generates Markdown, `comparison.svg`, a cached `comparison.png`, and machine-readable chart values. The first changed chart needs Chrome, Edge or Chromium in headless mode to render the PNG; an unchanged cached chart needs no browser. Report regeneration uses only Python's standard library. Typical time is under one second for a changed chart and about 0.05 seconds when cached.
+This never reruns benchmarks. It reads the saved results, validates them, and generates the Markdown, SVG, PNG and machine-readable chart values. Matplotlib renders a changed chart in about two seconds. An unchanged chart is cached, so regeneration takes about 0.05 seconds without loading Matplotlib.
 
-The reader report uses one image; `large-files.md` and `yaml-samples.md` point to it rather than maintaining different graph sets.
+Python with Matplotlib is required only when the chart changes. If those libraries are installed in a separate directory, use:
+
+```powershell
+./tools/Write-PerformanceReport.ps1 -PythonLibraryPath C:\temp77\pydeps
+```
 
 ## Compare completed runs
 
-After another complete measurement run has populated the same `artifacts/current-*` paths:
+After a new complete measurement run has populated the same `artifacts/current-*` paths:
 
 ```powershell
 ./tools/Write-PerformanceReport.ps1 -RunId RUN_ID -Compare docs/performance/runs/2026-12-03-short/results.json
 ```
 
-An existing run ID cannot be overwritten with different measurement inputs. Identical inputs are labeled regeneration. Comparisons match suite/runtime/operation/input/library and preserve added/removed cases, timing uncertainty, environment and source information. The detailed delta table goes in the technical appendix.
+An existing run ID cannot be overwritten with different inputs. Matching cases are compared in [the technical appendix](../../docs/performance/details.md). The same saved inputs are labeled regeneration, not fresh measurements. Immutable snapshots include all values, source exports and hashes.
 
-The current matrix expects 15 exports / 306 measurements; new benchmark cases require a manifest update in `benchmark_results.py`. The figure shows the 88 measurements from typed, large-input and real-world comparisons; repeated corpus and prior-package checks remain in the appendix. No CPU utilization, CPU time or peak-process-memory measurements were recorded.
+The manifest in `benchmark_results.py` currently expects 15 exports / 306 measurements. The graph shows the 88 typed, large-input and real-world measurements; repeated corpus and prior-package checks remain in the appendix. Large-file and sample-file .NET 11 results were not measured.
 
-## Other tools
-
-`build_dashboard.py` and `Show-PerformanceResults.ps1` provide an optional interactive technical dashboard. They require Matplotlib and NumPy to regenerate its older chart templates. They do not replace the main Markdown report.
+`build_dashboard.py` / `Show-PerformanceResults.ps1` provide a separate interactive technical dashboard; the Markdown overview is the reader entry point.

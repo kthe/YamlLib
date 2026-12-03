@@ -52,7 +52,8 @@ See [runtime support](SUPPORT.md) for what these checks do and do not promise.
 [Open the performance overview and combined bar chart](docs/performance/latest.md).
 It shows speed and allocated bytes together, names each input, and includes .NET
 10 and 11 wherever measurements exist. YamlDotNet on .NET 10 is the fixed index
-100; bar labels also show actual times and byte counts.
+100; bar labels show times faster/slower and allocated-byte percentages. Exact
+times and byte counts are in an expandable table immediately below the graph.
 
 The saved measurements favor YamlLib over the YamlDotNet setup on the tested YAML
 workloads. JSON is faster on some configuration reads and allocates less on one
