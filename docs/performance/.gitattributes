@@ -1,0 +1,2 @@
+# Preserve exported source bytes and their original formatting for audit hashes.
+runs/**/sources/** -text -whitespace

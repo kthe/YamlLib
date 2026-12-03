@@ -7,76 +7,7 @@ from pathlib import Path
 from urllib.parse import quote
 import plot_benchmarks as charts
 
-SUITES = {
-    'typed': ('Typed objects', 'typed-serialization.json', 36),
-    'large': ('Large typed inputs · .NET 10', 'large-typed-yaml.json', 12),
-    'realworld': ('Real-world YAML · .NET 10', 'real-world-yaml.json', 40),
-    'corpus': ('Parser and emitter · both runtimes', 'public-yaml.json', 120),
-    'snapshot': ('Runtime snapshot · AppSettings', 'runtime-snapshot.json', 8),
-    'matched': ('Previous package vs current', 'matched-typed-baseline.json', 24),
-    'startup': ('First serialization · matched', None, 4),
-    'first': ('First serialization · standalone', None, 2),
-    'initial': ('Earlier corpus run · .NET 10', 'public-yaml.json', 60),
-}
-
-def git(root, *args):
-    return subprocess.check_output(['git', '-C', str(root), *args], text=True).strip()
-
-def report_specs():
-    yield 'current-public', 'YamlLib.Benchmarks.YamlDocumentBenchmarks', 'initial', 60, '.NET 10'
-    yield 'current-realworld-net10', 'RealWorldYamlBenchmarks', 'realworld', 40, '.NET 10'
-    yield 'current-large-net10', 'LargeTypedYamlBenchmarks', 'large', 12, '.NET 10'
-    for major in (10, 11):
-        runtime = f'.NET {major}'
-        for name, suite, count in [('TypedThroughputBenchmarks', 'typed', 18), ('MatchedThroughputBenchmarks', 'matched', 12), ('MatchedMetadataBenchmarks', 'startup', 2), ('SerializerMetadataBenchmarks', 'first', 1)]:
-            yield f'current-typed-net{major}', name, suite, count, runtime
-        for name, suite, count in [('RuntimeSnapshotBenchmarks', 'snapshot', 4), ('YamlDocumentBenchmarks', 'corpus', 60)]:
-            yield f'current-runtime-net{major}', f'YamlLib.Benchmarks.{name}', suite, count, runtime
-
-def load(root, output):
-    result, reports = [], []
-    seen = set()
-    for directory, name, suite, expected, fallback in report_specs():
-        path = root / 'artifacts' / directory / 'results' / f'{name}-report.csv'
-        raw = list(csv.DictReader(path.open(encoding='utf-8-sig', newline='')))
-        if len(raw) != expected:
-            raise ValueError(f'{path}: expected {expected} cases, found {len(raw)}')
-        report_md = path.with_name(f'{name}-report-github.md').read_text(encoding='utf-8-sig')
-        bdn = re.search(r'BenchmarkDotNet v([^,\s]+)', report_md)
-        source = quote(os.path.relpath(path.with_suffix('.html'), output).replace('\\', '/'), safe='/.-')
-        reports.append({'suite': suite, 'path': str(path.relative_to(root)).replace('\\', '/'), 'rows': len(raw), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'modified': datetime.fromtimestamp(path.stat().st_mtime).astimezone().isoformat(), 'bdn': bdn.group(1) if bdn else 'unknown', 'report': source})
-        for row in raw:
-            runtime_raw = row['Runtime'].strip()
-            runtime = fallback if runtime_raw == 'Default' else re.sub(r'(\.NET (?:10|11))\.0$', r'\1', runtime_raw)
-            if runtime != fallback:
-                raise ValueError(f'Unexpected runtime {runtime_raw} in {path}')
-            method = row['Method']
-            if suite in ('startup', 'first'):
-                op, workload = 'First serialize', 'Fresh serializer'
-                series = {'Before': 'Previous package', 'After': 'YamlLib'}.get(method, 'YamlLib')
-            elif suite == 'matched':
-                match = re.fullmatch(r'(Before|After)(Read|Write)', method)
-                series = 'Previous package' if match[1] == 'Before' else 'YamlLib'
-                op = {'Read': 'Deserialize', 'Write': 'Serialize'}[match[2]]
-                workload = row['Shape']
-            else:
-                match = re.fullmatch(r'(Parse|Write|Read|Deserialize|Serialize)(YamlDotNet|YamlLib1|YamlLib|Json)', method)
-                if not match:
-                    raise ValueError(f'Unrecognized method {method} in {path}')
-                series = {'YamlLib1': 'YamlLib', 'YamlLib': 'YamlLib', 'YamlDotNet': 'YamlDotNet', 'Json': 'System.Text.Json'}[match[2]]
-                op = {'Read': 'Deserialize', 'Write': 'Serialize' if suite == 'typed' else 'Emit YAML', 'Parse': 'Parse YAML'}.get(match[1], match[1])
-                workload = (row['Shape'] if suite == 'typed' else f"{row['TargetMiB']} MiB target" if suite == 'large' else row['Sample'] if suite == 'realworld' else 'AppSettings / Large' if suite == 'snapshot' else f"{row['Scenario']} / {row['Size']}")
-            key = suite, runtime, op, workload, series
-            if key in seen:
-                raise ValueError(f'Duplicate measurement: {key}')
-            seen.add(key)
-            mean, error, alloc = charts.to_ns(row['Mean']), charts.to_ns(row['Error']), charts.to_bytes(row['Allocated'])
-            if not all(math.isfinite(x) and x >= 0 for x in (mean, error, alloc)) or mean <= 0:
-                raise ValueError(f'Invalid measurement: {key}')
-            result.append(dict(suite=suite, runtime=runtime, operation=op, workload=workload, series=series, mean=mean, error=error, allocated=alloc, report=source, method=method))
-    if len(result) != 306:
-        raise ValueError(f'Expected 306 total measurements; found {len(result)}')
-    return result, reports
+from benchmark_results import SUITES, git, load
 
 def images(root, output, data):
     # Reuse the repository chart engine/templates. Normalize only Runtime=Default

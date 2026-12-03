@@ -23,3 +23,21 @@ The current manifest expects 15 reports / 306 measurements from the public, type
 Open `index.html?suite=large&metric=allocated&runtime=.NET%2010` to jump to the large-input allocation view. Runtime selection does not invent .NET 11 results for families measured only on .NET 10.
 
 The page includes three-iteration timing uncertainty, allocation units, source CSV hashes and report dates. Measurements are directional. Managed allocation per operation does not measure peak process memory. JSON is a cross-format reference. Historical method names containing YamlLib1 use the current project reference, not a second competition repository.
+
+## Repeatable Markdown report (no benchmark execution)
+
+```powershell
+./tools/Write-PerformanceReport.ps1
+```
+
+This standard-library Python command reads the existing `artifacts/current-*` exports, validates them, and generates `docs/performance/latest.md`, a complete `measurements.md` appendix, and an immutable `results.json` snapshot with copied source CSV and BenchmarkDotNet Markdown reports. It does not import Matplotlib or run .NET. Current generation takes about 0.12 seconds, not the time required to repeat the benchmark matrix.
+
+For a future complete measurement run, keep the same expected report layout and archive it under a new ID:
+
+```powershell
+./tools/Write-PerformanceReport.ps1 -RunId RUN_ID -Compare docs/performance/runs/2026-12-03-short/results.json
+```
+
+Different measurements cannot overwrite an existing run ID. Comparing the same saved data is explicitly labeled regeneration. Matching cases are compared by suite, runtime, operation, workload and implementation; added/removed cases are listed. Time changes use `(new / old - 1) * 100`; allocation changes use the same formula. Timing interval overlap is shown, so a change in means is not automatically called an improvement.
+
+The report provides exact exported values, mean/error, allocation units, version comparisons, source hashes and archived environment headers. The current snapshot is retrospective: a before-run binary manifest was not captured. CPU utilization and peak memory were not measured and cannot be inferred from elapsed time or allocated bytes. The entire recorded matrix cannot be reliably remeasured in 30 seconds; reporting existing measurements does fit that budget.
