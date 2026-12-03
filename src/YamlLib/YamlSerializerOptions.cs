@@ -24,6 +24,9 @@ public sealed class YamlSerializerOptions
 
     /// <summary>Maximum number of UTF-16 characters accepted by deserialization operations.</summary>
     public int MaxInputLength { get; init; } = YamlParser.DefaultMaxInputLength;
+
+    /// <summary>Maximum number of YAML alias events accepted in one document stream.</summary>
+    public int MaxAliasCount { get; init; } = YamlParser.DefaultMaxAliasCount;
 }
 
 /// <summary>Overrides the YAML key used for a property.</summary>

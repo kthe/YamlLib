@@ -12,13 +12,13 @@ public static class YamlFlattener
     public const int MaxDepth = 64;
     public const int DefaultMaxInputLength = 4 * 1024 * 1024;
 
-    /// <summary>Reads the whole reader (which is left open) and flattens it.</summary>
+    /// <summary>Reads up to the configured limit from the reader (which is left open) and flattens it.</summary>
     public static Dictionary<string, string?> Flatten(
         TextReader reader,
         int maxInputLength = DefaultMaxInputLength)
     {
         YamlGuard.ThrowIfNull(reader);
-        return Flatten(reader.ReadToEnd(), maxInputLength);
+        return Flatten(YamlTextReader.ReadAll(reader, maxInputLength), maxInputLength);
     }
 
     /// <exception cref="FormatException">The YAML is invalid or cannot be represented as configuration.</exception>

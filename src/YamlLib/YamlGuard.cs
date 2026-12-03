@@ -17,6 +17,12 @@ internal static class YamlGuard
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void ThrowIfGreaterThan(int value, int other, [CallerArgumentExpression("value")] string? paramName = null)
+    {
+        if (value > other) throw new ArgumentOutOfRangeException(paramName, value, null);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void ThrowIfNullOrWhiteSpace(string? value, [CallerArgumentExpression("value")] string? paramName = null)
     {
         if (value is null) throw new ArgumentNullException(paramName);

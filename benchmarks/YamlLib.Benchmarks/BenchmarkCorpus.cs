@@ -16,7 +16,8 @@ internal sealed record YamlFixture(
 
 internal static class BenchmarkCorpus
 {
-    public const string DefaultDataDirectory = @"C:\temp77\perf";
+    public static string DefaultDataDirectory { get; } =
+        Path.Combine(Path.GetTempPath(), "yamllib-perf");
     public static readonly string[] Scenarios = ["Minimal", "AppSettings", "Services", "TypedValues", "ISA95-B2MML"];
     public static readonly string[] Sizes = ["Small", "Medium", "Large"];
     private static readonly int[] ItemCounts = [1, 10, 50];

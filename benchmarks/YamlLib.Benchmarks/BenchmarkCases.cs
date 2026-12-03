@@ -49,29 +49,17 @@ public class YamlDocumentBenchmarks
     [BenchmarkCategory("Parse")]
     public YamlStream ParseYamlDotNet() => ParseYamlDotNet(fixture.Yaml);
 
-#if YAMLLIB1
     [Benchmark]
     [BenchmarkCategory("Parse")]
-    public YamlNode ParseYamlLib1() => NativeYamlAdapter.Parse(fixture.Yaml);
-#else
-    [Benchmark]
-    [BenchmarkCategory("Parse")]
-    public YamlNode ParseYamlLib2() => NativeYamlAdapter.Parse(fixture.Yaml);
-#endif
+    public YamlNode ParseYamlLib() => NativeYamlAdapter.Parse(fixture.Yaml);
 
     [Benchmark(Baseline = true)]
     [BenchmarkCategory("Write")]
     public string WriteYamlDotNet() => WriteYamlDotNet(yamlDotNetDocument);
 
-#if YAMLLIB1
     [Benchmark]
     [BenchmarkCategory("Write")]
-    public string WriteYamlLib1() => NativeYamlAdapter.Write(yamlLibDocument);
-#else
-    [Benchmark]
-    [BenchmarkCategory("Write")]
-    public string WriteYamlLib2() => NativeYamlAdapter.Write(yamlLibDocument);
-#endif
+    public string WriteYamlLib() => NativeYamlAdapter.Write(yamlLibDocument);
 
     private static YamlStream ParseYamlDotNet(string yaml)
     {

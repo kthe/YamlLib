@@ -34,14 +34,17 @@ internal struct YamlToken
 internal struct YamlTokenRecorder : IYamlEventHandler
 {
     private readonly string source;
+    private readonly int maxAliasCount;
     private YamlToken[] tokens;
     private int count;
     private char[] chars;
     private int charCount;
+    private int aliasCount;
 
-    public YamlTokenRecorder(string source)
+    public YamlTokenRecorder(string source, int maxAliasCount = YamlParser.DefaultMaxAliasCount)
     {
         this.source = source;
+        this.maxAliasCount = maxAliasCount;
         tokens = ArrayPool<YamlToken>.Shared.Rent(Math.Min(Math.Max(source.Length / 8, 16), 4096));
         chars = [];
     }
@@ -96,7 +99,15 @@ internal struct YamlTokenRecorder : IYamlEventHandler
     public void OnScalar(ReadOnlySpan<char> value, YamlScalarStyle style, ReadOnlySpan<char> anchor, ReadOnlySpan<char> tag) =>
         Add(YamlTokenKind.Scalar, style, value, anchor, tag);
 
-    public void OnAlias(ReadOnlySpan<char> name) => Add(YamlTokenKind.Alias, default, name, default, default);
+    public void OnAlias(ReadOnlySpan<char> name)
+    {
+        if (++aliasCount > maxAliasCount)
+        {
+            throw new YamlException($"The input exceeds the maximum alias count of {maxAliasCount}.");
+        }
+
+        Add(YamlTokenKind.Alias, default, name, default, default);
+    }
 
     private readonly ReadOnlySpan<char> Slice(int start, int length) =>
         start >= 0 ? source.AsSpan(start, length) : chars.AsSpan(~start, length);

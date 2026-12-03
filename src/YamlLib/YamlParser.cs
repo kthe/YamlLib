@@ -10,7 +10,9 @@ namespace YamlLib;
 public static class YamlParser
 {
     public const int DefaultMaxDepth = 256;
+    public const int MaximumMaxDepth = 1024;
     public const int DefaultMaxInputLength = 16 * 1024 * 1024;
+    public const int DefaultMaxAliasCount = 1024;
 
     /// <summary>
     /// Parses <paramref name="yaml"/>. Struct handlers are specialized by the JIT, so their calls are not virtual.
@@ -24,6 +26,7 @@ public static class YamlParser
     {
         YamlGuard.ThrowIfNull(yaml);
         YamlGuard.ThrowIfLessThan(maxDepth, 1);
+        YamlGuard.ThrowIfGreaterThan(maxDepth, MaximumMaxDepth);
         YamlGuard.ThrowIfLessThan(maxInputLength, 1);
         if (yaml.Length > maxInputLength)
         {
