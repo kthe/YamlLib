@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 from benchmark_results import SUITES, git, load
+from simple_report import summary as simple_summary
 
 
 def digest(value):
@@ -250,8 +251,9 @@ def main():
         measurements+=['',f'## {title}', '']
         table(measurements,['Runtime','Operation','Workload','Implementation','Mean ± Error (µs/op)','Allocation/op'],[[r['runtime'],r['operation'],r['workload'],r['series'],duration(r),allocation(r)] for r in rows if r['suite']==suite])
     (run/'measurements.md').write_text('\n'.join(measurements).rstrip()+'\n',encoding='utf-8')
-    for report_path in (base/'latest.md',run/'REPORT.md'):
+    for report_path in (base/'details.md',run/'REPORT.md'):
         report_path.write_text(describe(snapshot['meta'],snapshot['rows'],report_path,run,previous),encoding='utf-8')
+    (base/'latest.md').write_text(simple_summary(snapshot['meta'],snapshot['rows'],base/'latest.md',base/'details.md',run,previous),encoding='utf-8')
     print(f'{base / "latest.md"}\nRun: {args.run_id}; {len(rows)} recorded measurements; no benchmarks executed.\nReport generation: {time.perf_counter()-started:.2f} seconds.')
 
 if __name__=='__main__':
