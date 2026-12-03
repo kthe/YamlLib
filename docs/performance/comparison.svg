@@ -1,0 +1,1329 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="2290" viewBox="0 0 1360 2290" role="img" aria-labelledby="title desc">
+<title id="title">YamlLib: speed and allocated memory by scenario, library and .NET version</title>
+<desc id="desc">Horizontal speed and allocation bars. Reading is on the left and writing on the right. Fixed reference: YamlDotNet on .NET 10 is index 100 for each input. Bars show index and actual time or allocation.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#17243a">
+<text x="22" y="35" font-size="27" font-weight="700" fill="#17243a" text-anchor="start">YamlLib compared with YamlDotNet and JSON</text>
+<text x="22" y="63" font-size="16" font-weight="400" fill="#17243a" text-anchor="start">Fixed reference per scenario: YamlDotNet on .NET 10 = index 100.</text>
+<text x="22" y="88" font-size="15" font-weight="400" fill="#17243a" text-anchor="start">Speed 1600 = 16× throughput. Allocation 50 = half the bytes. Labels show index · actual value.</text>
+<text x="22" y="111" font-size="13" font-weight="400" fill="#536278" text-anchor="start">Both .NET versions are named on the bars. Large-file and sample-file .NET 11 results were not measured.</text>
+<text x="22" y="148" font-size="18" font-weight="700" fill="#17243a" text-anchor="start">READ — text to app data</text>
+<text x="187" y="176" font-size="14" font-weight="650" fill="#17243a" text-anchor="start">Speed index ↑ · actual time</text>
+<text x="477" y="176" font-size="12" font-weight="650" fill="#17243a" text-anchor="start">Allocation index ↓ · bytes</text>
+<text x="185.0" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">0</text>
+<text x="223.88888888888889" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">1000</text>
+<text x="262.77777777777777" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">2000</text>
+<text x="301.6666666666667" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">3000</text>
+<text x="340.55555555555554" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">4000</text>
+<text x="478.0" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">0</text>
+<text x="506.41404491729486" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">50</text>
+<text x="534.8280898345897" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">100</text>
+<text x="697" y="148" font-size="18" font-weight="700" fill="#17243a" text-anchor="start">WRITE — app data to text</text>
+<text x="862" y="176" font-size="14" font-weight="650" fill="#17243a" text-anchor="start">Speed index ↑ · actual time</text>
+<text x="1152" y="176" font-size="12" font-weight="650" fill="#17243a" text-anchor="start">Allocation index ↓ · bytes</text>
+<text x="860.0" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">0</text>
+<text x="898.8888888888889" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">1000</text>
+<text x="937.7777777777778" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">2000</text>
+<text x="976.6666666666666" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">3000</text>
+<text x="1015.5555555555555" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">4000</text>
+<text x="1153.0" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">0</text>
+<text x="1181.4140449172949" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">50</text>
+<text x="1209.8280898345897" y="196" font-size="11" font-weight="400" fill="#65748a" text-anchor="middle">100</text>
+<rect x="16" y="208" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="225" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Configuration · 9 values</text>
+<text x="24" y="241" font-size="12" font-weight="400" fill="#536278" text-anchor="start">5 numbers, 2 on/off values and 2 text values</text>
+<text x="25" y="267" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="251" y2="275" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="254" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="267" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 16.86 µs</text>
+<line x1="478.0" x2="478.0" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="251" y2="275" stroke="#eef1f6"/>
+<rect x="478" y="254" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="267" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 21,522 B</text>
+<text x="700" y="267" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="251" y2="275" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="254" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="267" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 16.25 µs</text>
+<line x1="1153.0" x2="1153.0" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="251" y2="275" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="251" y2="275" stroke="#eef1f6"/>
+<rect x="1153" y="254" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="267" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 21,155 B</text>
+<text x="25" y="291" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 11</text>
+<line x1="185.0" x2="185.0" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="275" y2="299" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="278" width="3.9617" height="15" rx="2" fill="#d59a50"/>
+<text x="194.96174445089065" y="291" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~102 · 16.55 µs</text>
+<line x1="478.0" x2="478.0" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="275" y2="299" stroke="#eef1f6"/>
+<rect x="478" y="278" width="56.0888" height="15" rx="2" fill="#d59a50"/>
+<text x="539.0887596072092" y="291" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">98.7 · 21,242 B</text>
+<text x="700" y="291" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 11</text>
+<line x1="860.0" x2="860.0" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="275" y2="299" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="278" width="3.7717" height="15" rx="2" fill="#d59a50"/>
+<text x="869.7716907693634" y="291" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~97 · 16.76 µs</text>
+<line x1="1153.0" x2="1153.0" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="275" y2="299" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="275" y2="299" stroke="#eef1f6"/>
+<rect x="1153" y="278" width="56.3983" height="15" rx="2" fill="#d59a50"/>
+<text x="1214.3982862716716" y="291" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">99.2 · 20,995 B</text>
+<text x="25" y="315" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="299" y2="323" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="302" width="64.2515" height="15" rx="2" fill="#2167bb"/>
+<text x="255.25147287834733" y="315" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~1,652 · 1.02 µs</text>
+<line x1="478.0" x2="478.0" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="299" y2="323" stroke="#eef1f6"/>
+<rect x="478" y="302" width="0.8027" height="15" rx="2" fill="#2167bb"/>
+<text x="483.8027013897275" y="315" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1.4 · 304 B</text>
+<text x="700" y="315" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="299" y2="323" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="302" width="153.4407" height="15" rx="2" fill="#2167bb"/>
+<text x="1019.4406948827925" y="315" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~3,946 · 0.41 µs</text>
+<line x1="1153.0" x2="1153.0" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="299" y2="323" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="299" y2="323" stroke="#eef1f6"/>
+<rect x="1153" y="302" width="0.9026" height="15" rx="2" fill="#2167bb"/>
+<text x="1158.9025874821282" y="315" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1.6 · 336 B</text>
+<text x="25" y="339" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 11</text>
+<line x1="185.0" x2="185.0" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="323" y2="347" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="326" width="67.5902" height="15" rx="2" fill="#6d9cd6"/>
+<text x="258.59024412596943" y="339" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~1,738 · 0.97 µs</text>
+<line x1="478.0" x2="478.0" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="323" y2="347" stroke="#eef1f6"/>
+<rect x="478" y="326" width="0.8027" height="15" rx="2" fill="#6d9cd6"/>
+<text x="483.8027013897275" y="339" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1.4 · 304 B</text>
+<text x="700" y="339" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 11</text>
+<line x1="860.0" x2="860.0" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="323" y2="347" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="326" width="162.5990" height="15" rx="2" fill="#6d9cd6"/>
+<text x="1028.5989766457994" y="339" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~4,181 · 0.39 µs</text>
+<line x1="1153.0" x2="1153.0" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="323" y2="347" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="323" y2="347" stroke="#eef1f6"/>
+<rect x="1153" y="326" width="0.9026" height="15" rx="2" fill="#6d9cd6"/>
+<text x="1158.9025874821282" y="339" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1.6 · 336 B</text>
+<text x="25" y="363" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="347" y2="371" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="350" width="93.5709" height="15" rx="2" fill="#267c65"/>
+<text x="284.57090747613154" y="363" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~2,406 · 0.70 µs</text>
+<line x1="478.0" x2="478.0" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="347" y2="371" stroke="#eef1f6"/>
+<rect x="478" y="350" width="2.0490" height="15" rx="2" fill="#267c65"/>
+<text x="485.04900091588337" y="363" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">3.6 · 776 B</text>
+<text x="700" y="363" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="347" y2="371" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="350" width="130.6101" height="15" rx="2" fill="#267c65"/>
+<text x="996.6100893205667" y="363" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~3,359 · 0.48 µs</text>
+<line x1="1153.0" x2="1153.0" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="347" y2="371" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="347" y2="371" stroke="#eef1f6"/>
+<rect x="1153" y="350" width="1.6333" height="15" rx="2" fill="#267c65"/>
+<text x="1159.633253539089" y="363" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">2.9 · 608 B</text>
+<text x="25" y="387" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 11</text>
+<line x1="185.0" x2="185.0" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="371" y2="395" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="374" width="98.7881" height="15" rx="2" fill="#70a893"/>
+<text x="289.7880918893577" y="387" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~2,540 · 0.66 µs</text>
+<line x1="478.0" x2="478.0" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="371" y2="395" stroke="#eef1f6"/>
+<rect x="478" y="374" width="2.0490" height="15" rx="2" fill="#70a893"/>
+<text x="485.04900091588337" y="387" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">3.6 · 776 B</text>
+<text x="700" y="387" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 11</text>
+<line x1="860.0" x2="860.0" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="371" y2="395" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="374" width="131.9737" height="15" rx="2" fill="#70a893"/>
+<text x="997.9737361082109" y="387" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~3,394 · 0.48 µs</text>
+<line x1="1153.0" x2="1153.0" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="371" y2="395" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="371" y2="395" stroke="#eef1f6"/>
+<rect x="1153" y="374" width="1.6333" height="15" rx="2" fill="#70a893"/>
+<text x="1159.633253539089" y="387" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">2.9 · 608 B</text>
+<rect x="16" y="410" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="427" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Configuration · 195 values</text>
+<text x="24" y="443" font-size="12" font-weight="400" fill="#536278" text-anchor="start">129 numbers, 33 on/off values and 33 text values</text>
+<text x="25" y="469" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="453" y2="477" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="456" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="469" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 320.42 µs</text>
+<line x1="478.0" x2="478.0" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="453" y2="477" stroke="#eef1f6"/>
+<rect x="478" y="456" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="469" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 267,524 B</text>
+<text x="700" y="469" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="453" y2="477" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="456" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="469" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 253.73 µs</text>
+<line x1="1153.0" x2="1153.0" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="453" y2="477" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="453" y2="477" stroke="#eef1f6"/>
+<rect x="1153" y="456" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="469" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 156,104 B</text>
+<text x="25" y="493" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 11</text>
+<line x1="185.0" x2="185.0" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="477" y2="501" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="480" width="3.9267" height="15" rx="2" fill="#d59a50"/>
+<text x="194.92673568273685" y="493" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">101 · 317.33 µs</text>
+<line x1="478.0" x2="478.0" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="477" y2="501" stroke="#eef1f6"/>
+<rect x="478" y="480" width="55.7150" height="15" rx="2" fill="#d59a50"/>
+<text x="538.7149964645248" y="493" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">98.0 · 262,284 B</text>
+<text x="700" y="493" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 11</text>
+<line x1="860.0" x2="860.0" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="477" y2="501" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="480" width="3.8089" height="15" rx="2" fill="#d59a50"/>
+<text x="869.8089473931169" y="493" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">98 · 259.06 µs</text>
+<line x1="1153.0" x2="1153.0" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="477" y2="501" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="477" y2="501" stroke="#eef1f6"/>
+<rect x="1153" y="480" width="56.7698" height="15" rx="2" fill="#d59a50"/>
+<text x="1214.769843445173" y="493" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">99.9 · 155,944 B</text>
+<text x="25" y="517" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="501" y2="525" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="504" width="58.5178" height="15" rx="2" fill="#2167bb"/>
+<text x="249.51784192700222" y="517" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~1,505 · 21.29 µs</text>
+<line x1="478.0" x2="478.0" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="501" y2="525" stroke="#eef1f6"/>
+<rect x="478" y="504" width="0.9126" height="15" rx="2" fill="#2167bb"/>
+<text x="483.91256662553417" y="517" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1.6 · 4,296 B</text>
+<text x="700" y="517" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="501" y2="525" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="504" width="128.1263" height="15" rx="2" fill="#2167bb"/>
+<text x="994.1262975803508" y="517" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~3,295 · 7.70 µs</text>
+<line x1="1153.0" x2="1153.0" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="501" y2="525" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="501" y2="525" stroke="#eef1f6"/>
+<rect x="1153" y="504" width="2.2803" height="15" rx="2" fill="#2167bb"/>
+<text x="1160.2803461456713" y="517" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">4.0 · 6,264 B</text>
+<text x="25" y="541" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 11</text>
+<line x1="185.0" x2="185.0" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="525" y2="549" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="528" width="65.1153" height="15" rx="2" fill="#6d9cd6"/>
+<text x="256.1152648734769" y="541" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1,674 · 19.14 µs</text>
+<line x1="478.0" x2="478.0" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="525" y2="549" stroke="#eef1f6"/>
+<rect x="478" y="528" width="0.9126" height="15" rx="2" fill="#6d9cd6"/>
+<text x="483.91256662553417" y="541" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1.6 · 4,296 B</text>
+<text x="700" y="541" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 11</text>
+<line x1="860.0" x2="860.0" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="525" y2="549" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="528" width="120.1085" height="15" rx="2" fill="#6d9cd6"/>
+<text x="986.1084616154485" y="541" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~3,089 · 8.22 µs</text>
+<line x1="1153.0" x2="1153.0" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="525" y2="549" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="525" y2="549" stroke="#eef1f6"/>
+<rect x="1153" y="528" width="2.2803" height="15" rx="2" fill="#6d9cd6"/>
+<text x="1160.2803461456713" y="541" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">4.0 · 6,264 B</text>
+<text x="25" y="565" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="549" y2="573" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="552" width="107.9553" height="15" rx="2" fill="#267c65"/>
+<text x="298.9552941085871" y="565" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~2,776 · 11.54 µs</text>
+<line x1="478.0" x2="478.0" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="549" y2="573" stroke="#eef1f6"/>
+<rect x="478" y="552" width="1.0128" height="15" rx="2" fill="#267c65"/>
+<text x="484.01282999779954" y="565" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1.8 · 4,768 B</text>
+<text x="700" y="565" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="549" y2="573" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="552" width="124.4421" height="15" rx="2" fill="#267c65"/>
+<text x="990.4421393509585" y="565" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~3,200 · 7.93 µs</text>
+<line x1="1153.0" x2="1153.0" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="549" y2="573" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="549" y2="573" stroke="#eef1f6"/>
+<rect x="1153" y="552" width="2.0619" height="15" rx="2" fill="#267c65"/>
+<text x="1160.0619221853578" y="565" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">3.6 · 5,664 B</text>
+<text x="25" y="589" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 11</text>
+<line x1="185.0" x2="185.0" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="573" y2="597" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="576" width="114.7207" height="15" rx="2" fill="#70a893"/>
+<text x="305.7207005936142" y="589" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">2,950 · 10.86 µs</text>
+<line x1="478.0" x2="478.0" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="573" y2="597" stroke="#eef1f6"/>
+<rect x="478" y="576" width="1.0128" height="15" rx="2" fill="#70a893"/>
+<text x="484.01282999779954" y="589" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1.8 · 4,768 B</text>
+<text x="700" y="589" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 11</text>
+<line x1="860.0" x2="860.0" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="573" y2="597" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="576" width="134.4368" height="15" rx="2" fill="#70a893"/>
+<text x="1000.4367769633444" y="589" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~3,457 · 7.34 µs</text>
+<line x1="1153.0" x2="1153.0" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="573" y2="597" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="573" y2="597" stroke="#eef1f6"/>
+<rect x="1153" y="576" width="2.0619" height="15" rx="2" fill="#70a893"/>
+<text x="1160.0619221853578" y="589" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">3.6 · 5,664 B</text>
+<rect x="16" y="612" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="629" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Configuration + 3,120 text characters</text>
+<text x="24" y="645" font-size="12" font-weight="400" fill="#536278" text-anchor="start">9 values; one text value contains quotes, Japanese text and line breaks</text>
+<text x="25" y="671" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="655" y2="679" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="658" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="671" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 45.34 µs</text>
+<line x1="478.0" x2="478.0" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="655" y2="679" stroke="#eef1f6"/>
+<rect x="478" y="658" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="671" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 36,108 B</text>
+<text x="700" y="671" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="655" y2="679" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="658" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="671" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 77.01 µs</text>
+<line x1="1153.0" x2="1153.0" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="655" y2="679" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="655" y2="679" stroke="#eef1f6"/>
+<rect x="1153" y="658" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="671" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 45,775 B</text>
+<text x="25" y="695" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 11</text>
+<line x1="185.0" x2="185.0" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="679" y2="703" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="682" width="4.0992" height="15" rx="2" fill="#d59a50"/>
+<text x="195.09921491955075" y="695" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">105 · 43.01 µs</text>
+<line x1="478.0" x2="478.0" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="679" y2="703" stroke="#eef1f6"/>
+<rect x="478" y="682" width="57.1429" height="15" rx="2" fill="#d59a50"/>
+<text x="540.1428571428571" y="695" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.6 · 36,308 B</text>
+<text x="700" y="695" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 11</text>
+<line x1="860.0" x2="860.0" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="679" y2="703" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="682" width="4.0534" height="15" rx="2" fill="#d59a50"/>
+<text x="870.053411191538" y="695" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">104 · 73.88 µs</text>
+<line x1="1153.0" x2="1153.0" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="679" y2="703" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="679" y2="703" stroke="#eef1f6"/>
+<rect x="1153" y="682" width="56.7288" height="15" rx="2" fill="#d59a50"/>
+<text x="1214.7287725831038" y="695" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">99.8 · 45,695 B</text>
+<text x="25" y="719" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="703" y2="727" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="706" width="43.2215" height="15" rx="2" fill="#2167bb"/>
+<text x="234.22151681537406" y="719" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1,111 · 4.08 µs</text>
+<line x1="478.0" x2="478.0" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="703" y2="727" stroke="#eef1f6"/>
+<rect x="478" y="706" width="10.2740" height="15" rx="2" fill="#2167bb"/>
+<text x="493.2740049418467" y="719" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">18.1 · 6,528 B</text>
+<text x="700" y="719" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="703" y2="727" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="706" width="58.6297" height="15" rx="2" fill="#2167bb"/>
+<text x="924.6297202645088" y="719" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1,508 · 5.11 µs</text>
+<line x1="1153.0" x2="1153.0" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="703" y2="727" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="703" y2="727" stroke="#eef1f6"/>
+<rect x="1153" y="706" width="10.5276" height="15" rx="2" fill="#2167bb"/>
+<text x="1168.5276286575056" y="719" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">18.5 · 8,480 B</text>
+<text x="25" y="743" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 11</text>
+<line x1="185.0" x2="185.0" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="727" y2="751" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="730" width="44.1213" height="15" rx="2" fill="#6d9cd6"/>
+<text x="235.1213342007807" y="743" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1,135 · 4.00 µs</text>
+<line x1="478.0" x2="478.0" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="727" y2="751" stroke="#eef1f6"/>
+<rect x="478" y="730" width="10.2740" height="15" rx="2" fill="#6d9cd6"/>
+<text x="493.2740049418467" y="743" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">18.1 · 6,528 B</text>
+<text x="700" y="743" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 11</text>
+<line x1="860.0" x2="860.0" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="727" y2="751" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="730" width="56.5805" height="15" rx="2" fill="#6d9cd6"/>
+<text x="922.580504649747" y="743" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~1,455 · 5.29 µs</text>
+<line x1="1153.0" x2="1153.0" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="727" y2="751" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="727" y2="751" stroke="#eef1f6"/>
+<rect x="1153" y="730" width="10.5276" height="15" rx="2" fill="#6d9cd6"/>
+<text x="1168.5276286575056" y="743" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">18.5 · 8,480 B</text>
+<text x="25" y="767" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="751" y2="775" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="754" width="13.6651" height="15" rx="2" fill="#267c65"/>
+<text x="204.66511927088985" y="767" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">351 · 12.90 µs</text>
+<line x1="478.0" x2="478.0" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="751" y2="775" stroke="#eef1f6"/>
+<rect x="478" y="754" width="11.0169" height="15" rx="2" fill="#267c65"/>
+<text x="494.0168557893577" y="767" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">19.4 · 7,000 B</text>
+<text x="700" y="767" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="751" y2="775" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="754" width="37.0718" height="15" rx="2" fill="#267c65"/>
+<text x="903.071773013358" y="767" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">953 · 8.08 µs</text>
+<line x1="1153.0" x2="1153.0" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="751" y2="775" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="751" y2="775" stroke="#eef1f6"/>
+<rect x="1153" y="754" width="15.2353" height="15" rx="2" fill="#267c65"/>
+<text x="1173.2352663779375" y="767" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">26.8 · 12,272 B</text>
+<text x="25" y="791" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 11</text>
+<line x1="185.0" x2="185.0" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="775" y2="799" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="778" width="13.9009" height="15" rx="2" fill="#70a893"/>
+<text x="204.90094209468248" y="791" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">357 · 12.68 µs</text>
+<line x1="478.0" x2="478.0" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="775" y2="799" stroke="#eef1f6"/>
+<rect x="478" y="778" width="11.0169" height="15" rx="2" fill="#70a893"/>
+<text x="494.0168557893577" y="791" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">19.4 · 7,000 B</text>
+<text x="700" y="791" font-size="13" font-weight="650" fill="#267c65" text-anchor="start">JSON · .NET 11</text>
+<line x1="860.0" x2="860.0" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="775" y2="799" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="778" width="54.9677" height="15" rx="2" fill="#70a893"/>
+<text x="920.9677167393703" y="791" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~1,413 · 5.45 µs</text>
+<line x1="1153.0" x2="1153.0" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="775" y2="799" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="775" y2="799" stroke="#eef1f6"/>
+<rect x="1153" y="778" width="15.2353" height="15" rx="2" fill="#70a893"/>
+<text x="1173.2352663779375" y="791" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">26.8 · 12,272 B</text>
+<rect x="16" y="814" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="831" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">16.1 MiB YAML</text>
+<text x="24" y="847" font-size="12" font-weight="400" fill="#536278" text-anchor="start">4,604 generated records</text>
+<text x="1324" y="838" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="873" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="857" y2="881" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="860" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="873" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 371.74 ms</text>
+<line x1="478.0" x2="478.0" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="857" y2="881" stroke="#eef1f6"/>
+<rect x="478" y="860" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="873" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 227.61 MiB</text>
+<text x="700" y="873" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="857" y2="881" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="860" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="873" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 409.33 ms</text>
+<line x1="1153.0" x2="1153.0" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="857" y2="881" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="857" y2="881" stroke="#eef1f6"/>
+<rect x="1153" y="860" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="873" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 141.33 MiB</text>
+<text x="25" y="897" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="881" y2="905" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="884" width="30.2438" height="15" rx="2" fill="#2167bb"/>
+<text x="221.24384007438402" y="897" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~778 · 47.80 ms</text>
+<line x1="478.0" x2="478.0" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="881" y2="905" stroke="#eef1f6"/>
+<rect x="478" y="884" width="9.1805" height="15" rx="2" fill="#2167bb"/>
+<text x="492.1804791670747" y="897" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">16.2 · 36.77 MiB</text>
+<text x="700" y="897" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="881" y2="905" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="884" width="127.7559" height="15" rx="2" fill="#2167bb"/>
+<text x="993.7559300873908" y="897" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">3,285 · 12.46 ms</text>
+<line x1="1153.0" x2="1153.0" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="881" y2="905" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="881" y2="905" stroke="#eef1f6"/>
+<rect x="1153" y="884" width="14.7690" height="15" rx="2" fill="#2167bb"/>
+<text x="1172.7689502556038" y="897" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">26.0 · 36.73 MiB</text>
+<rect x="16" y="920" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="937" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">64.3 MiB YAML</text>
+<text x="24" y="953" font-size="12" font-weight="400" fill="#536278" text-anchor="start">18,416 generated records</text>
+<text x="1324" y="944" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="979" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="963" y2="987" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="966" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="979" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 1,495.27 ms</text>
+<line x1="478.0" x2="478.0" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="963" y2="987" stroke="#eef1f6"/>
+<rect x="478" y="966" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="979" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 884.72 MiB</text>
+<text x="700" y="979" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="963" y2="987" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="966" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="979" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 1,758.68 ms</text>
+<line x1="1153.0" x2="1153.0" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="963" y2="987" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="963" y2="987" stroke="#eef1f6"/>
+<rect x="1153" y="966" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="979" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 566.44 MiB</text>
+<text x="25" y="1003" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="987" y2="1011" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="990" width="30.9767" height="15" rx="2" fill="#2167bb"/>
+<text x="221.9766614579634" y="1003" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">797 · 187.72 ms</text>
+<line x1="478.0" x2="478.0" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="987" y2="1011" stroke="#eef1f6"/>
+<rect x="478" y="990" width="9.4467" height="15" rx="2" fill="#2167bb"/>
+<text x="492.44672571205933" y="1003" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">16.6 · 147.07 MiB</text>
+<text x="700" y="1003" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="987" y2="1011" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="990" width="120.0300" height="15" rx="2" fill="#2167bb"/>
+<text x="986.03003003003" y="1003" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">3,086 · 56.98 ms</text>
+<line x1="1153.0" x2="1153.0" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="987" y2="1011" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="987" y2="1011" stroke="#eef1f6"/>
+<rect x="1153" y="990" width="14.7588" height="15" rx="2" fill="#2167bb"/>
+<text x="1172.7588099279121" y="1003" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">26.0 · 147.11 MiB</text>
+<rect x="16" y="1026" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="1043" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">128.7 MiB YAML</text>
+<text x="24" y="1059" font-size="12" font-weight="400" fill="#536278" text-anchor="start">36,832 generated records</text>
+<text x="1324" y="1050" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="1085" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1069" y2="1093" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1072" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="1085" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 2,935.59 ms</text>
+<line x1="478.0" x2="478.0" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1069" y2="1093" stroke="#eef1f6"/>
+<rect x="478" y="1072" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="1085" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 1,769.53 MiB</text>
+<text x="700" y="1085" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1069" y2="1093" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1072" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="1085" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 3,331.76 ms</text>
+<line x1="1153.0" x2="1153.0" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1069" y2="1093" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1069" y2="1093" stroke="#eef1f6"/>
+<rect x="1153" y="1072" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="1085" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 1,133.87 MiB</text>
+<text x="25" y="1109" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1093" y2="1117" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1096" width="29.7529" height="15" rx="2" fill="#2167bb"/>
+<text x="220.75288854139518" y="1109" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~765 · 383.70 ms</text>
+<line x1="478.0" x2="478.0" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1093" y2="1117" stroke="#eef1f6"/>
+<rect x="478" y="1096" width="9.4462" height="15" rx="2" fill="#2167bb"/>
+<text x="492.44624524249167" y="1109" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">16.6 · 294.14 MiB</text>
+<text x="700" y="1109" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1093" y2="1117" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1096" width="115.9242" height="15" rx="2" fill="#2167bb"/>
+<text x="981.9241696738342" y="1109" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">2,981 · 111.77 ms</text>
+<line x1="1153.0" x2="1153.0" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1093" y2="1117" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1093" y2="1117" stroke="#eef1f6"/>
+<rect x="1153" y="1096" width="14.7509" height="15" rx="2" fill="#2167bb"/>
+<text x="1172.7509356452824" y="1109" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">26.0 · 294.32 MiB</text>
+<rect x="16" y="1132" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="1149" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Kubernetes · ConfigMap</text>
+<text x="24" y="1165" font-size="12" font-weight="400" fill="#536278" text-anchor="start">184-byte YAML file</text>
+<text x="1324" y="1156" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="1191" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1175" y2="1199" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1178" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="1191" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 8.20 µs</text>
+<line x1="478.0" x2="478.0" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1175" y2="1199" stroke="#eef1f6"/>
+<rect x="478" y="1178" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="1191" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 15,976 B</text>
+<text x="700" y="1191" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1175" y2="1199" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1178" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="1191" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 3.41 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1175" y2="1199" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1175" y2="1199" stroke="#eef1f6"/>
+<rect x="1153" y="1178" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="1191" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 4,456 B</text>
+<text x="25" y="1215" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1199" y2="1223" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1202" width="36.1717" height="15" rx="2" fill="#2167bb"/>
+<text x="227.17174008949394" y="1215" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">930 · 0.88 µs</text>
+<line x1="478.0" x2="478.0" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1199" y2="1223" stroke="#eef1f6"/>
+<rect x="478" y="1202" width="4.2970" height="15" rx="2" fill="#2167bb"/>
+<text x="487.2969662318593" y="1215" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">7.6 · 1,208 B</text>
+<text x="700" y="1215" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1199" y2="1223" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1202" width="50.3961" height="15" rx="2" fill="#2167bb"/>
+<text x="916.3961022525943" y="1215" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1,296 · 0.26 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1199" y2="1223" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1199" y2="1223" stroke="#eef1f6"/>
+<rect x="1153" y="1202" width="3.7749" height="15" rx="2" fill="#2167bb"/>
+<text x="1161.7749359495149" y="1215" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">6.6 · 296 B</text>
+<rect x="16" y="1238" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="1255" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Kubernetes · Deployment</text>
+<text x="24" y="1271" font-size="12" font-weight="400" fill="#536278" text-anchor="start">398-byte YAML file</text>
+<text x="1324" y="1262" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="1297" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1281" y2="1305" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1284" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="1297" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 17.66 µs</text>
+<line x1="478.0" x2="478.0" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1281" y2="1305" stroke="#eef1f6"/>
+<rect x="478" y="1284" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="1297" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 29,800 B</text>
+<text x="700" y="1297" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1281" y2="1305" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1284" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="1297" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 7.08 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1281" y2="1305" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1281" y2="1305" stroke="#eef1f6"/>
+<rect x="1153" y="1284" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="1297" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 8,576 B</text>
+<text x="25" y="1321" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1305" y2="1329" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1308" width="33.0854" height="15" rx="2" fill="#2167bb"/>
+<text x="224.08544125913434" y="1321" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">851 · 2.08 µs</text>
+<line x1="478.0" x2="478.0" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1305" y2="1329" stroke="#eef1f6"/>
+<rect x="478" y="1308" width="5.1260" height="15" rx="2" fill="#2167bb"/>
+<text x="488.1259699823952" y="1321" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">9.0 · 2,688 B</text>
+<text x="700" y="1321" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1305" y2="1329" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1308" width="47.7593" height="15" rx="2" fill="#2167bb"/>
+<text x="913.7592785293098" y="1321" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~1,228 · 0.58 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1305" y2="1329" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1305" y2="1329" stroke="#eef1f6"/>
+<rect x="1153" y="1308" width="4.5060" height="15" rx="2" fill="#2167bb"/>
+<text x="1162.5059586156158" y="1321" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">7.9 · 680 B</text>
+<rect x="16" y="1344" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="1361" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Kubernetes · scaled Deployment</text>
+<text x="24" y="1377" font-size="12" font-weight="400" fill="#536278" text-anchor="start">381-byte YAML file</text>
+<text x="1324" y="1368" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="1403" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1387" y2="1411" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1390" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="1403" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 17.09 µs</text>
+<line x1="478.0" x2="478.0" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1387" y2="1411" stroke="#eef1f6"/>
+<rect x="478" y="1390" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="1403" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 29,800 B</text>
+<text x="700" y="1403" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1387" y2="1411" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1390" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="1403" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 7.51 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1387" y2="1411" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1387" y2="1411" stroke="#eef1f6"/>
+<rect x="1153" y="1390" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="1403" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 8,576 B</text>
+<text x="25" y="1427" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1411" y2="1435" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1414" width="32.0324" height="15" rx="2" fill="#2167bb"/>
+<text x="223.0323610040264" y="1427" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">824 · 2.08 µs</text>
+<line x1="478.0" x2="478.0" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1411" y2="1435" stroke="#eef1f6"/>
+<rect x="478" y="1414" width="5.1260" height="15" rx="2" fill="#2167bb"/>
+<text x="488.1259699823952" y="1427" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">9.0 · 2,688 B</text>
+<text x="700" y="1427" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1411" y2="1435" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1414" width="50.4964" height="15" rx="2" fill="#2167bb"/>
+<text x="916.496408956485" y="1427" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~1,298 · 0.58 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1411" y2="1435" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1411" y2="1435" stroke="#eef1f6"/>
+<rect x="1153" y="1414" width="4.5060" height="15" rx="2" fill="#2167bb"/>
+<text x="1162.5059586156158" y="1427" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">7.9 · 680 B</text>
+<rect x="16" y="1450" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="1467" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Kubernetes · Service</text>
+<text x="24" y="1483" font-size="12" font-weight="400" fill="#536278" text-anchor="start">238-byte YAML file</text>
+<text x="1324" y="1474" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="1509" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1493" y2="1517" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1496" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="1509" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 10.40 µs</text>
+<line x1="478.0" x2="478.0" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1493" y2="1517" stroke="#eef1f6"/>
+<rect x="478" y="1496" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="1509" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 19,896 B</text>
+<text x="700" y="1509" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1493" y2="1517" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1496" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="1509" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 4.42 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1493" y2="1517" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1493" y2="1517" stroke="#eef1f6"/>
+<rect x="1153" y="1496" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="1509" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 5,488 B</text>
+<text x="25" y="1533" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1517" y2="1541" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1520" width="32.9404" height="15" rx="2" fill="#2167bb"/>
+<text x="223.9404312692854" y="1533" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~847 · 1.23 µs</text>
+<line x1="478.0" x2="478.0" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1517" y2="1541" stroke="#eef1f6"/>
+<rect x="478" y="1520" width="4.8442" height="15" rx="2" fill="#2167bb"/>
+<text x="487.844211919957" y="1533" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">8.5 · 1,696 B</text>
+<text x="700" y="1533" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1517" y2="1541" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1520" width="53.0940" height="15" rx="2" fill="#2167bb"/>
+<text x="919.0940355940356" y="1533" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1,365 · 0.32 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1517" y2="1541" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1517" y2="1541" stroke="#eef1f6"/>
+<rect x="1153" y="1520" width="3.8935" height="15" rx="2" fill="#2167bb"/>
+<text x="1161.8934697116993" y="1533" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">6.9 · 376 B</text>
+<rect x="16" y="1556" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="1573" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">AppVeyor configuration</text>
+<text x="24" y="1589" font-size="12" font-weight="400" fill="#536278" text-anchor="start">1,187-byte YAML file</text>
+<text x="1324" y="1580" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="1615" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1599" y2="1623" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1602" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="1615" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 39.26 µs</text>
+<line x1="478.0" x2="478.0" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1599" y2="1623" stroke="#eef1f6"/>
+<rect x="478" y="1602" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="1615" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 45,168 B</text>
+<text x="700" y="1615" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1599" y2="1623" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1602" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="1615" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 19.91 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1599" y2="1623" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1599" y2="1623" stroke="#eef1f6"/>
+<rect x="1153" y="1602" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="1615" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 16,616 B</text>
+<text x="25" y="1639" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1623" y2="1647" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1626" width="36.5678" height="15" rx="2" fill="#2167bb"/>
+<text x="227.56781194452427" y="1639" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">940 · 4.18 µs</text>
+<line x1="478.0" x2="478.0" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1623" y2="1647" stroke="#eef1f6"/>
+<rect x="478" y="1626" width="6.4820" height="15" rx="2" fill="#2167bb"/>
+<text x="489.48198545049166" y="1639" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">11.4 · 5,152 B</text>
+<text x="700" y="1639" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1623" y2="1647" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1626" width="70.8201" height="15" rx="2" fill="#2167bb"/>
+<text x="936.820098562211" y="1639" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1,821 · 1.09 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1623" y2="1647" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1623" y2="1647" stroke="#eef1f6"/>
+<rect x="1153" y="1626" width="7.7157" height="15" rx="2" fill="#2167bb"/>
+<text x="1165.7157059862081" y="1639" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">13.6 · 2,256 B</text>
+<rect x="16" y="1662" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="1679" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Azure Pipelines · .NET build</text>
+<text x="24" y="1695" font-size="12" font-weight="400" fill="#536278" text-anchor="start">625-byte YAML file</text>
+<text x="1324" y="1686" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="1721" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1705" y2="1729" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1708" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="1721" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 21.44 µs</text>
+<line x1="478.0" x2="478.0" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1705" y2="1729" stroke="#eef1f6"/>
+<rect x="478" y="1708" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="1721" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 32,064 B</text>
+<text x="700" y="1721" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1705" y2="1729" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1708" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="1721" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 12.09 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1705" y2="1729" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1705" y2="1729" stroke="#eef1f6"/>
+<rect x="1153" y="1708" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="1721" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 10,464 B</text>
+<text x="25" y="1745" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1729" y2="1753" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1732" width="31.8032" height="15" rx="2" fill="#2167bb"/>
+<text x="222.80324047585748" y="1745" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~818 · 2.62 µs</text>
+<line x1="478.0" x2="478.0" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1729" y2="1753" stroke="#eef1f6"/>
+<rect x="478" y="1732" width="6.2103" height="15" rx="2" fill="#2167bb"/>
+<text x="489.2102553262351" y="1745" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">10.9 · 3,504 B</text>
+<text x="700" y="1745" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1729" y2="1753" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1732" width="51.9665" height="15" rx="2" fill="#2167bb"/>
+<text x="917.9664542429489" y="1745" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~1,336 · 0.90 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1729" y2="1753" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1729" y2="1753" stroke="#eef1f6"/>
+<rect x="1153" y="1732" width="6.2563" height="15" rx="2" fill="#2167bb"/>
+<text x="1164.2563034680281" y="1745" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">11.0 · 1,152 B</text>
+<rect x="16" y="1768" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="1785" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Azure Pipelines · minimal</text>
+<text x="24" y="1801" font-size="12" font-weight="400" fill="#536278" text-anchor="start">198-byte YAML file</text>
+<text x="1324" y="1792" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="1827" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1811" y2="1835" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1814" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="1827" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 7.66 µs</text>
+<line x1="478.0" x2="478.0" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1811" y2="1835" stroke="#eef1f6"/>
+<rect x="478" y="1814" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="1827" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 15,280 B</text>
+<text x="700" y="1827" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1811" y2="1835" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1814" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="1827" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 3.50 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1811" y2="1835" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1811" y2="1835" stroke="#eef1f6"/>
+<rect x="1153" y="1814" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="1827" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 4,368 B</text>
+<text x="25" y="1851" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1835" y2="1859" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1838" width="36.0562" height="15" rx="2" fill="#2167bb"/>
+<text x="227.0562414266118" y="1851" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">927 · 0.83 µs</text>
+<line x1="478.0" x2="478.0" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1835" y2="1859" stroke="#eef1f6"/>
+<rect x="478" y="1838" width="4.2249" height="15" rx="2" fill="#2167bb"/>
+<text x="487.2249155793255" y="1851" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">7.4 · 1,136 B</text>
+<text x="700" y="1851" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1835" y2="1859" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1838" width="68.2474" height="15" rx="2" fill="#2167bb"/>
+<text x="934.2473710565848" y="1851" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1,755 · 0.20 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1835" y2="1859" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1835" y2="1859" stroke="#eef1f6"/>
+<rect x="1153" y="1838" width="3.8510" height="15" rx="2" fill="#2167bb"/>
+<text x="1161.8509877726738" y="1851" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">6.8 · 296 B</text>
+<rect x="16" y="1874" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="1891" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Azure Pipelines · multiple stages</text>
+<text x="24" y="1907" font-size="12" font-weight="400" fill="#536278" text-anchor="start">999-byte YAML file</text>
+<text x="1324" y="1898" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="1933" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1917" y2="1941" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1920" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="1933" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 33.82 µs</text>
+<line x1="478.0" x2="478.0" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1917" y2="1941" stroke="#eef1f6"/>
+<rect x="478" y="1920" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="1933" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 48,176 B</text>
+<text x="700" y="1933" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1917" y2="1941" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1920" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="1933" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 15.44 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1917" y2="1941" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1917" y2="1941" stroke="#eef1f6"/>
+<rect x="1153" y="1920" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="1933" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 14,712 B</text>
+<text x="25" y="1957" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="1941" y2="1965" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="1944" width="32.6637" height="15" rx="2" fill="#2167bb"/>
+<text x="223.66365314722367" y="1957" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">840 · 4.03 µs</text>
+<line x1="478.0" x2="478.0" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="1941" y2="1965" stroke="#eef1f6"/>
+<rect x="478" y="1944" width="6.4453" height="15" rx="2" fill="#2167bb"/>
+<text x="489.4452981330164" y="1957" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">11.3 · 5,464 B</text>
+<text x="700" y="1957" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="1941" y2="1965" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="1944" width="55.3644" height="15" rx="2" fill="#2167bb"/>
+<text x="921.364392798221" y="1957" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1,424 · 1.08 µs</text>
+<line x1="1153.0" x2="1153.0" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="1941" y2="1965" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="1941" y2="1965" stroke="#eef1f6"/>
+<rect x="1153" y="1944" width="7.2310" height="15" rx="2" fill="#2167bb"/>
+<text x="1165.2309804357226" y="1957" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">12.7 · 1,872 B</text>
+<rect x="16" y="1980" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="1997" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Synthetic · nested lists</text>
+<text x="24" y="2013" font-size="12" font-weight="400" fill="#536278" text-anchor="start">903-byte YAML file</text>
+<text x="1324" y="2004" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="2039" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="2023" y2="2047" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="2026" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="2039" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 32.35 µs</text>
+<line x1="478.0" x2="478.0" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="2023" y2="2047" stroke="#eef1f6"/>
+<rect x="478" y="2026" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="2039" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 49,784 B</text>
+<text x="700" y="2039" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="2023" y2="2047" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="2026" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="2039" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 12.63 µs</text>
+<line x1="1153.0" x2="1153.0" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="2023" y2="2047" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="2023" y2="2047" stroke="#eef1f6"/>
+<rect x="1153" y="2026" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="2039" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 15,008 B</text>
+<text x="25" y="2063" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="2047" y2="2071" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="2050" width="28.1450" height="15" rx="2" fill="#2167bb"/>
+<text x="219.14496665647596" y="2063" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">724 · 4.47 µs</text>
+<line x1="478.0" x2="478.0" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="2047" y2="2071" stroke="#eef1f6"/>
+<rect x="478" y="2050" width="5.4244" height="15" rx="2" fill="#2167bb"/>
+<text x="488.42437495769667" y="2063" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">9.5 · 4,752 B</text>
+<text x="700" y="2063" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="2047" y2="2071" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="2050" width="44.8934" height="15" rx="2" fill="#2167bb"/>
+<text x="910.8934300488658" y="2063" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">1,154 · 1.09 µs</text>
+<line x1="1153.0" x2="1153.0" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="2047" y2="2071" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="2047" y2="2071" stroke="#eef1f6"/>
+<rect x="1153" y="2050" width="6.3008" height="15" rx="2" fill="#2167bb"/>
+<text x="1164.300769022172" y="2063" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">11.1 · 1,664 B</text>
+<rect x="16" y="2086" width="1327" height="39" rx="4" fill="#edf2f9"/>
+<text x="24" y="2103" font-size="16" font-weight="700" fill="#17243a" text-anchor="start">Synthetic · wide settings map</text>
+<text x="24" y="2119" font-size="12" font-weight="400" fill="#536278" text-anchor="start">866-byte YAML file</text>
+<text x="1324" y="2110" font-size="13" font-weight="400" fill="#536278" text-anchor="end">.NET 10 only</text>
+<text x="25" y="2145" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="2129" y2="2153" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="2132" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="194.88888888888889" y="2145" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 33.03 µs</text>
+<line x1="478.0" x2="478.0" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="2129" y2="2153" stroke="#eef1f6"/>
+<rect x="478" y="2132" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="539.8280898345897" y="2145" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 41,616 B</text>
+<text x="700" y="2145" font-size="13" font-weight="650" fill="#a76a24" text-anchor="start">YamlDotNet · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="2129" y2="2153" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="2132" width="3.8889" height="15" rx="2" fill="#a76a24"/>
+<text x="869.8888888888889" y="2145" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100 · 15.26 µs</text>
+<line x1="1153.0" x2="1153.0" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="2129" y2="2153" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="2129" y2="2153" stroke="#eef1f6"/>
+<rect x="1153" y="2132" width="56.8281" height="15" rx="2" fill="#a76a24"/>
+<text x="1214.8280898345897" y="2145" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">100.0 · 12,872 B</text>
+<text x="25" y="2169" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="185.0" x2="185.0" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="223.88888888888889" x2="223.88888888888889" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="262.77777777777777" x2="262.77777777777777" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="301.6666666666667" x2="301.6666666666667" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="340.55555555555554" x2="340.55555555555554" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="188.88888888888889" x2="188.88888888888889" y1="2153" y2="2177" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="185" y="2156" width="30.5909" height="15" rx="2" fill="#2167bb"/>
+<text x="221.59092533047516" y="2169" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~787 · 4.20 µs</text>
+<line x1="478.0" x2="478.0" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="506.41404491729486" x2="506.41404491729486" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="534.8280898345897" x2="534.8280898345897" y1="2153" y2="2177" stroke="#eef1f6"/>
+<rect x="478" y="2156" width="7.1336" height="15" rx="2" fill="#2167bb"/>
+<text x="490.13355299153926" y="2169" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">12.6 · 5,224 B</text>
+<text x="700" y="2169" font-size="13" font-weight="650" fill="#2167bb" text-anchor="start">YamlLib · .NET 10</text>
+<line x1="860.0" x2="860.0" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="898.8888888888889" x2="898.8888888888889" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="937.7777777777778" x2="937.7777777777778" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="1015.5555555555555" x2="1015.5555555555555" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="863.8888888888889" x2="863.8888888888889" y1="2153" y2="2177" stroke="#c08135" stroke-dasharray="2 2"/>
+<rect x="860" y="2156" width="72.7904" height="15" rx="2" fill="#2167bb"/>
+<text x="938.790383907764" y="2169" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">~1,872 · 0.82 µs</text>
+<line x1="1153.0" x2="1153.0" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="1181.4140449172949" x2="1181.4140449172949" y1="2153" y2="2177" stroke="#eef1f6"/>
+<line x1="1209.8280898345897" x2="1209.8280898345897" y1="2153" y2="2177" stroke="#eef1f6"/>
+<rect x="1153" y="2156" width="7.0638" height="15" rx="2" fill="#2167bb"/>
+<text x="1165.0637774809932" y="2169" font-size="13" font-weight="650" fill="#17243a" text-anchor="start">12.4 · 1,600 B</text>
+<text x="22" y="2212" font-size="14" font-weight="650" fill="#17243a" text-anchor="start">All labels show index · actual measurement. Speed: higher is better. Allocation: lower is better.</text>
+<text x="22" y="2235" font-size="13" font-weight="400" fill="#536278" text-anchor="start">Close YamlLib/JSON write-time results are unresolved. ~ also flags very noisy timings; ratios are estimates.</text>
+<text x="22" y="2257" font-size="13" font-weight="400" fill="#536278" text-anchor="start">Allocation is not peak RAM. CPU utilization and peak RAM were not measured. Disk I/O is excluded.</text>
+<text x="22" y="2278" font-size="12" font-weight="400" fill="#536278" text-anchor="start">Run 2026-12-03-short · one Ryzen 5 5600X / Windows 11 machine · JSON uses different syntax and escaping.</text>
+</g></svg>

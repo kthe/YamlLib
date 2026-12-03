@@ -1,47 +1,44 @@
-# Visual benchmark results
+# Performance reports
 
-Use the offline dashboard to inspect all completed `artifacts/current-*` reports. It includes workload, runtime and operation filters, time/allocation views, a readable values table, links to BenchmarkDotNet reports and shareable PNG charts. It embeds its data and loads without a server or external JavaScript dependencies.
+Start with [the reader overview](../../docs/performance/latest.md). It contains one combined horizontal-bar figure, embedded as PNG for reliable Markdown display, with a scalable SVG version.
+
+## Read the graph
+
+For each input, **YamlDotNet on .NET 10 is the fixed index 100** in both runtime comparisons.
+
+- Speed: higher is better. Index 1600 means 16 times the reference throughput. Each label also shows the actual time.
+- Allocation: lower is better. Index 50 means half the reference allocation. Each label also shows actual B or MiB.
+- Both .NET versions are named on their bars. Large-file and sample-file .NET 11 results were not measured and are not invented.
+- `~` flags noisy or unresolved timings. JSON is a cross-format reference; memory allocation is not peak RAM.
+
+Inputs are described by their actual contents or size: configuration with 9 or 195 values, a 3,120-character text value, generated YAML documents of 16.1/64.3/128.7 MiB, and named Kubernetes/pipeline samples.
+
+The full technical appendix is [details.md](../../docs/performance/details.md); immutable run snapshots include all 306 measurements, archived exports and source hashes.
+
+## Regenerate saved results
 
 From the repository root:
-
-```powershell
-./tools/Show-PerformanceResults.ps1 -Open
-```
-
-To regenerate after a complete benchmark run:
-
-```powershell
-./tools/Show-PerformanceResults.ps1 -Rebuild -Open
-```
-
-Regeneration requires Python with Matplotlib and NumPy. If those libraries are in a separate directory, pass `-PythonLibraryPath PATH`; on the current machine that directory is `C:\temp77\pydeps`. `-PythonExe` selects another interpreter. No packages are installed by the script.
-
-The default output is `artifacts/performance-dashboard/index.html`. Build directly with `python benchmarks/BenchmarkCharts/build_dashboard.py`; `--repo` and `--output` select alternative locations. This builder reuses `plot_benchmarks.py` and the existing JSON chart templates. Large-input memory charts display MiB; other memory charts display bytes.
-
-The current manifest expects 15 reports / 306 measurements from the public, typed, real-world, large-input and runtime suites. It rejects missing reports, missing/duplicate rows, unrecognized methods, and non-finite measurements. New benchmark parameters or suites require an explicit manifest update. Historical and rerun corpus measurements stay separate. Current reports are ignored by Git; copy the current-* result folders as well if regenerating on a different machine.
-
-Open `index.html?suite=large&metric=allocated&runtime=.NET%2010` to jump to the large-input allocation view. Runtime selection does not invent .NET 11 results for families measured only on .NET 10.
-
-The page includes three-iteration timing uncertainty, allocation units, source CSV hashes and report dates. Measurements are directional. Managed allocation per operation does not measure peak process memory. JSON is a cross-format reference. Historical method names containing YamlLib1 use the current project reference, not a second competition repository.
-
-## Repeatable Markdown report (no benchmark execution)
 
 ```powershell
 ./tools/Write-PerformanceReport.ps1
 ```
 
-This standard-library Python command reads the existing `artifacts/current-*` exports, validates them, and generates `docs/performance/latest.md`, a complete `measurements.md` appendix, and an immutable `results.json` snapshot with copied source CSV and BenchmarkDotNet Markdown reports. It does not import Matplotlib or run .NET. Current generation takes about 0.12 seconds, not the time required to repeat the benchmark matrix.
+This never runs benchmarks. It generates Markdown, `comparison.svg`, a cached `comparison.png`, and machine-readable chart values. The first changed chart needs Chrome, Edge or Chromium in headless mode to render the PNG; an unchanged cached chart needs no browser. Report regeneration uses only Python's standard library. Typical time is under one second for a changed chart and about 0.05 seconds when cached.
 
-For a future complete measurement run, keep the same expected report layout and archive it under a new ID:
+The reader report uses one image; `large-files.md` and `yaml-samples.md` point to it rather than maintaining different graph sets.
+
+## Compare completed runs
+
+After another complete measurement run has populated the same `artifacts/current-*` paths:
 
 ```powershell
 ./tools/Write-PerformanceReport.ps1 -RunId RUN_ID -Compare docs/performance/runs/2026-12-03-short/results.json
 ```
 
-Different measurements cannot overwrite an existing run ID. Comparing the same saved data is explicitly labeled regeneration. Matching cases are compared by suite, runtime, operation, workload and implementation; added/removed cases are listed. Time changes use `(new / old - 1) * 100`; allocation changes use the same formula. Timing interval overlap is shown, so a change in means is not automatically called an improvement.
+An existing run ID cannot be overwritten with different measurement inputs. Identical inputs are labeled regeneration. Comparisons match suite/runtime/operation/input/library and preserve added/removed cases, timing uncertainty, environment and source information. The detailed delta table goes in the technical appendix.
 
-The report provides exact exported values, mean/error, allocation units, version comparisons, source hashes and archived environment headers. The current snapshot is retrospective: a before-run binary manifest was not captured. CPU utilization and peak memory were not measured and cannot be inferred from elapsed time or allocated bytes. The entire recorded matrix cannot be reliably remeasured in 30 seconds; reporting existing measurements does fit that budget.
+The current matrix expects 15 exports / 306 measurements; new benchmark cases require a manifest update in `benchmark_results.py`. The figure shows the 88 measurements from typed, large-input and real-world comparisons; repeated corpus and prior-package checks remain in the appendix. No CPU utilization, CPU time or peak-process-memory measurements were recorded.
 
-The main Markdown report at `docs/performance/latest.md` now uses simple hardware-style scores and embeds `relative-speed.svg` and `relative-allocation.svg`. YamlDotNet is 1.00 per task in the library comparison: speed is reference time divided by measured time (higher is better), while memory is measured allocation divided by reference allocation (lower is better). Each SVG prints the actual reference time or bytes for its task. Runtime and package-version comparisons state their own reference explicitly. Full absolute values and uncertainty remain in `docs/performance/details.md` and the archived run reports.
+## Other tools
 
-The simple overview also links to large-files.md (16/64/128 MiB typed YAML) and yaml-samples.md (all ten real-world/synthetic files). Large-file and Kubernetes speed/allocation charts are generated as SVGs. These saved families were measured on .NET 10 only; no .NET 11 results are inferred. Timing ratios with wide error are marked with a dagger.
+`build_dashboard.py` and `Show-PerformanceResults.ps1` provide an optional interactive technical dashboard. They require Matplotlib and NumPy to regenerate its older chart templates. They do not replace the main Markdown report.

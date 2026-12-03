@@ -9,6 +9,8 @@
 - YamlLib allocates less than JSON on five of six typed operations on each runtime. Record serialization allocates 6,264 B versus JSON's 5,664 B, about 10.6% more.
 - These results describe the tested models and options on one machine. They do not prove universal YAML superiority, full feature equivalence, or a fresh comparison of the original Lib1 and Lib2 repositories.
 
+The overview chart uses a fixed YamlDotNet-on-.NET-10 reference of 100 for both runtimes. Its indices are ratios multiplied by 100; detailed speed ratios below retain the × notation. The tables here compare within each runtime, so their ratios can differ from the chart while using the same absolute measurements.
+
 ## What was measured
 
 Three warmups and three measured iterations per case (one launch). Times are elapsed wall time per operation, including GC effects. `± Error` is BenchmarkDotNet's reported half-width of its 99.9% confidence interval. Large Error values are shown rather than hidden.

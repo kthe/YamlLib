@@ -49,19 +49,20 @@ See [runtime support](SUPPORT.md) for what these checks do and do not promise.
 
 ## Performance evidence
 
-BenchmarkDotNet ShortRun compared YamlLib with YamlDotNet 18.1.0. On a generated
-128.745 MiB typed YAML document (.NET 10, 36,832 records), deserialization averaged
-392.98 ms and 294.13 MB allocated for YamlLib, versus 3,006.46 ms and 1,769.52 MB
-for YamlDotNet. Serialization averaged 123.69 ms / 294.32 MB versus 3,460.84 ms /
-1,128.25 MB. The C# model includes enums, nested objects, typed dictionaries, lists,
-dates, nullable fields, and numeric types. Both libraries read each other's output
-and matched the source object.
+[Open the performance overview and combined bar chart](docs/performance/latest.md).
+It shows speed and allocated bytes together, names each input, and includes .NET
+10 and 11 wherever measurements exist. YamlDotNet on .NET 10 is the fixed index
+100; bar labels also show actual times and byte counts.
 
-This is BenchmarkDotNet 0.16.0-preview.2 ShortRun on Windows 11 / Ryzen 5 5600X:
-three warmups and three measured iterations on one machine. It is directional
-evidence for this workload, not a ranking of YAML libraries or a performance
-guarantee. The benchmark code and command to regenerate results are in
-[TESTING.md](TESTING.md); generated reports stay out of the repository.
+The saved measurements favor YamlLib over the YamlDotNet setup on the tested YAML
+workloads. JSON is faster on some configuration reads and allocates less on one
+of the typed write cases. These are short measurements from one machine, with
+uncertainty stated in the report. They do not establish feature equivalence or a
+universal fastest-library ranking.
+
+[Exact measurements, source evidence and run comparisons](docs/performance/details.md)
+are separate from the reader overview. Regenerating the report with
+`./tools/Write-PerformanceReport.ps1` does not rerun benchmarks.
 
 ## Verify the package
 
