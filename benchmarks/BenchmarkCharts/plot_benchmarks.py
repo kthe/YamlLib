@@ -104,6 +104,8 @@ def plot(data, config: dict, output: Path, dpi: int):
     workload_labels = [f"{name} — {descriptions.get(name, name)}" for name in workloads]
     output.parent.mkdir(parents=True, exist_ok=True)
 
+    allocation_unit = config.get("allocation_unit", "B")
+    allocation_divisor = {"B": 1, "KiB": 1024, "MiB": 1024**2}[allocation_unit]
     for metric in ("time", "allocation"):
         fig, axes = plt.subplots(len(runtimes), len(operations),
                                  figsize=(16, max(7.5, 3.5 * len(runtimes))), squeeze=False)
@@ -123,7 +125,7 @@ def plot(data, config: dict, output: Path, dpi: int):
                 for i, name in enumerate(series):
                     samples = [data[(runtime, operation, workload, name)] for workload in workloads]
                     measure = 0 if metric == "time" else 2
-                    values = [item[measure] / time_divisor if metric == "time" else item[measure] for item in samples]
+                    values = [item[measure] / time_divisor if metric == "time" else item[measure] / allocation_divisor for item in samples]
                     errors = [item[1] / time_divisor for item in samples] if metric == "time" else None
                     positions = y + (i - (len(series) - 1) / 2) * height
                     bars = ax.barh(positions, values, height, xerr=errors, capsize=2,
@@ -131,7 +133,7 @@ def plot(data, config: dict, output: Path, dpi: int):
                                    color=config["colors"].get(name, "#64748b"),
                                    edgecolor="white", linewidth=0.5)
                     for bar, value in zip(bars, values):
-                        label = format_time_label(value, time_unit) if metric == "time" else f"{value:,.0f} B"
+                        label = format_time_label(value, time_unit) if metric == "time" else (f"{value:,.0f} B" if allocation_unit == "B" else f"{value:,.2f} {allocation_unit}")
                         ax.annotate(label, (bar.get_width(), bar.get_y() + bar.get_height() / 2),
                                     xytext=(5, 0), textcoords="offset points", va="center",
                                     fontsize=7.5, color="#263246", clip_on=False)
@@ -146,11 +148,11 @@ def plot(data, config: dict, output: Path, dpi: int):
                     else:
                         ax.set_xlim(left=0)
                 else:
-                    ax.set_xlabel("Managed bytes allocated per operation")
+                    ax.set_xlabel(f"Managed allocation per operation ({allocation_unit})")
                     measures = [data[(runtime, operation, w, s)][2] for w in workloads for s in series]
                     if max(measures) / min(measures) >= config.get("log_threshold", 100):
                         ax.set_xscale("log")
-                        ax.set_xlabel("Managed bytes allocated per operation (log scale)")
+                        ax.set_xlabel(f"Managed allocation per operation ({allocation_unit}, log scale)")
                 ax.set_facecolor("white")
                 ax.grid(axis="x", alpha=0.22)
                 ax.set_axisbelow(True)
