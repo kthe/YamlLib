@@ -1,0 +1,4108 @@
+{
+  "Title": "SizeBenchmarks",
+  "HostEnvironmentInfo": {
+    "BenchmarkDotNetCaption": "BenchmarkDotNet",
+    "BenchmarkDotNetVersion": "0.16.0-preview.2",
+    "OsVersion": "Windows 11 (10.0.26200.9974/25H2/2025Update/HudsonValley2)",
+    "ProcessorName": "AMD Ryzen 5 5600X",
+    "PhysicalProcessorCount": 1,
+    "PhysicalCoreCount": 6,
+    "LogicalCoreCount": 12,
+    "RuntimeVersion": ".NET 11.0.0 (11.0.0, 11.0.26.53018)",
+    "Architecture": "X64",
+    "HasAttachedDebugger": false,
+    "HasRyuJit": true,
+    "Configuration": "RELEASE",
+    "DotNetCliVersion": "11.0.100",
+    "ChronometerFrequency": {
+      "Hertz": 10000000
+    },
+    "HardwareTimerKind": "Unknown"
+  },
+  "Benchmarks": [
+    {
+      "DisplayInfo": "SizeBenchmarks.ReadYamlLib: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Large]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "ReadYamlLib",
+      "MethodTitle": "ReadYamlLib",
+      "Parameters": "Size=Large",
+      "FullName": "SizeBenchmarks.ReadYamlLib(Size: \"Large\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          1279637.5,
+          1317550,
+          1316562.5,
+          1158900,
+          1188900
+        ],
+        "N": 5,
+        "Min": 1158900,
+        "LowerFence": 997406.25,
+        "Q1": 1188900,
+        "Median": 1279637.5,
+        "Mean": 1252310,
+        "Q3": 1316562.5,
+        "UpperFence": 1508056.25,
+        "Max": 1317550,
+        "InterquartileRange": 127662.5,
+        "LowerOutliers": [],
+        "UpperOutliers": [],
+        "AllOutliers": [],
+        "StandardError": 33073.924632934024,
+        "Variance": 5469422453.125,
+        "StandardDeviation": 73955.54376194526,
+        "Skewness": -0.25051428222378086,
+        "Kurtosis": 0.8558844922761945,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 1252310,
+          "StandardError": 33073.924632934024,
+          "Level": 12,
+          "Margin": 284776.46494478197,
+          "Lower": 967533.535055218,
+          "Upper": 1537086.464944782
+        },
+        "Percentiles": {
+          "P0": 1158900,
+          "P25": 1188900,
+          "P50": 1279637.5,
+          "P67": 1304746.5,
+          "P80": 1316760,
+          "P85": 1316957.5,
+          "P90": 1317155,
+          "P95": 1317352.5,
+          "P100": 1317550
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 440456
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 11100300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 12285700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 10237100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 10540400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 10532500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 9271200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 9511200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 9399900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 10237100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 10540400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 10532500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 9271200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 9511200
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 440456,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.ReadYamlDotNet: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Large]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "ReadYamlDotNet",
+      "MethodTitle": "ReadYamlDotNet",
+      "Parameters": "Size=Large",
+      "FullName": "SizeBenchmarks.ReadYamlDotNet(Size: \"Large\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          20724287.5,
+          20712450,
+          20279300,
+          20531337.5,
+          23106912.5
+        ],
+        "N": 5,
+        "Min": 20279300,
+        "LowerFence": 20241912.5,
+        "Q1": 20531337.5,
+        "Median": 20712450,
+        "Mean": 21070857.5,
+        "Q3": 20724287.5,
+        "UpperFence": 21013712.5,
+        "Max": 23106912.5,
+        "InterquartileRange": 192950,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          23106912.5
+        ],
+        "AllOutliers": [
+          23106912.5
+        ],
+        "StandardError": 515350.9372353707,
+        "Variance": 1327932942546.875,
+        "StandardDeviation": 1152359.7279265164,
+        "Skewness": 1.006345699583293,
+        "Kurtosis": 2.006749944384459,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 21070857.5,
+          "StandardError": 515350.9372353707,
+          "Level": 12,
+          "Margin": 4437326.980110792,
+          "Lower": 16633530.519889208,
+          "Upper": 25508184.480110794
+        },
+        "Percentiles": {
+          "P0": 20279300,
+          "P25": 20531337.5,
+          "P50": 20712450,
+          "P67": 20720499.5,
+          "P80": 21200812.5,
+          "P85": 21677337.5,
+          "P90": 22153862.5,
+          "P95": 22630387.5,
+          "P100": 23106912.5
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 5,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 10295358
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 164232700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 162928800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 165794300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 165699600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 162234400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 164250700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 184855300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 169667200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 165794300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 165699600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 162234400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 164250700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 184855300
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 625,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 10295358,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.ReadJson: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Large]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "ReadJson",
+      "MethodTitle": "ReadJson",
+      "Parameters": "Size=Large",
+      "FullName": "SizeBenchmarks.ReadJson(Size: \"Large\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          1347500,
+          1421375,
+          1298000,
+          1294962.5,
+          1241550
+        ],
+        "N": 5,
+        "Min": 1241550,
+        "LowerFence": 1216156.25,
+        "Q1": 1294962.5,
+        "Median": 1298000,
+        "Mean": 1320677.5,
+        "Q3": 1347500,
+        "UpperFence": 1426306.25,
+        "Max": 1421375,
+        "InterquartileRange": 52537.5,
+        "LowerOutliers": [],
+        "UpperOutliers": [],
+        "AllOutliers": [],
+        "StandardError": 30245.763752962168,
+        "Variance": 4574031125,
+        "StandardDeviation": 67631.58378302256,
+        "Skewness": 0.33377964133751187,
+        "Kurtosis": 1.3692997520541756,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 1320677.5,
+          "StandardError": 30245.763752962168,
+          "Level": 12,
+          "Margin": 260425.1469009741,
+          "Lower": 1060252.3530990258,
+          "Upper": 1581102.6469009742
+        },
+        "Percentiles": {
+          "P0": 1241550,
+          "P25": 1294962.5,
+          "P50": 1298000,
+          "P67": 1331660,
+          "P80": 1362275,
+          "P85": 1377050,
+          "P90": 1391825,
+          "P95": 1406600,
+          "P100": 1421375
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 1,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 440928
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 10309600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 9968600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 10780000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 11371000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 10384000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 10359700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 9932400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 10694200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 10780000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 11371000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 10384000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 10359700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 9932400
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 125,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 440928,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.ReadYamlLib: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Medium]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "ReadYamlLib",
+      "MethodTitle": "ReadYamlLib",
+      "Parameters": "Size=Medium",
+      "FullName": "SizeBenchmarks.ReadYamlLib(Size: \"Medium\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          22162.5,
+          22350,
+          18600,
+          19387.5,
+          19437.5
+        ],
+        "N": 5,
+        "Min": 18600,
+        "LowerFence": 15225,
+        "Q1": 19387.5,
+        "Median": 19437.5,
+        "Mean": 20387.5,
+        "Q3": 22162.5,
+        "UpperFence": 26325,
+        "Max": 22350,
+        "InterquartileRange": 2775,
+        "LowerOutliers": [],
+        "UpperOutliers": [],
+        "AllOutliers": [],
+        "StandardError": 777.8074151099358,
+        "Variance": 3024921.875,
+        "StandardDeviation": 1739.2302535892136,
+        "Skewness": 0.21220260518979572,
+        "Kurtosis": 0.8039931205225668,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 20387.5,
+          "StandardError": 777.8074151099358,
+          "Level": 12,
+          "Margin": 6697.156401641002,
+          "Lower": 13690.343598358999,
+          "Upper": 27084.656401641
+        },
+        "Percentiles": {
+          "P0": 18600,
+          "P25": 19387.5,
+          "P50": 19437.5,
+          "P67": 21290.5,
+          "P80": 22200,
+          "P85": 22237.5,
+          "P90": 22275,
+          "P95": 22312.5,
+          "P100": 22350
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 7128
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 278900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 280700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 177300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 178800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 148800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 155100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 155500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 149600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 177300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 178800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 148800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 155100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 155500
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 7128,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.ReadYamlDotNet: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Medium]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "ReadYamlDotNet",
+      "MethodTitle": "ReadYamlDotNet",
+      "Parameters": "Size=Medium",
+      "FullName": "SizeBenchmarks.ReadYamlDotNet(Size: \"Medium\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          324612.5,
+          321200,
+          346137.5,
+          321925,
+          319375
+        ],
+        "N": 5,
+        "Min": 319375,
+        "LowerFence": 316081.25,
+        "Q1": 321200,
+        "Median": 321925,
+        "Mean": 326650,
+        "Q3": 324612.5,
+        "UpperFence": 329731.25,
+        "Max": 346137.5,
+        "InterquartileRange": 3412.5,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          346137.5
+        ],
+        "AllOutliers": [
+          346137.5
+        ],
+        "StandardError": 4944.025750843132,
+        "Variance": 122216953.125,
+        "StandardDeviation": 11055.177661394682,
+        "Skewness": 0.9976485608061694,
+        "Kurtosis": 1.987264721450709,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 326650,
+          "StandardError": 4944.025750843132,
+          "Level": 12,
+          "Margin": 42569.552647498385,
+          "Lower": 284080.4473525016,
+          "Upper": 369219.5526474984
+        },
+        "Percentiles": {
+          "P0": 319375,
+          "P25": 321200,
+          "P50": 321925,
+          "P67": 323752.5,
+          "P80": 328917.5,
+          "P85": 333222.5,
+          "P90": 337527.5,
+          "P95": 341832.5,
+          "P100": 346137.5
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 175328
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 2916300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 2671200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 2596900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 2569600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 2769100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 2575400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 2555000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 2678400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 2596900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 2569600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 2769100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 2575400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 2555000
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 175328,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.ReadJson: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Medium]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "ReadJson",
+      "MethodTitle": "ReadJson",
+      "Parameters": "Size=Medium",
+      "FullName": "SizeBenchmarks.ReadJson(Size: \"Medium\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          19375,
+          19075,
+          22825,
+          19112.5,
+          18925
+        ],
+        "N": 5,
+        "Min": 18925,
+        "LowerFence": 18625,
+        "Q1": 19075,
+        "Median": 19112.5,
+        "Mean": 19862.5,
+        "Q3": 19375,
+        "UpperFence": 19825,
+        "Max": 22825,
+        "InterquartileRange": 300,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          22825
+        ],
+        "AllOutliers": [
+          22825
+        ],
+        "StandardError": 744.1648002962784,
+        "Variance": 2768906.25,
+        "StandardDeviation": 1664.0030799250342,
+        "Skewness": 1.0482990080394055,
+        "Kurtosis": 2.0492209232953336,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 19862.5,
+          "StandardError": 744.1648002962784,
+          "Level": 12,
+          "Margin": 6407.483342744562,
+          "Lower": 13455.016657255437,
+          "Upper": 26269.983342744563
+        },
+        "Percentiles": {
+          "P0": 18925,
+          "P25": 19075,
+          "P50": 19112.5,
+          "P67": 19291,
+          "P80": 20065,
+          "P85": 20755,
+          "P90": 21445,
+          "P95": 22135,
+          "P100": 22825
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 7600
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 191500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 152800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 155000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 152600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 182600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 152900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 151400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 153500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 155000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 152600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 182600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 152900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 151400
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 7600,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.ReadYamlLib: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Small]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "ReadYamlLib",
+      "MethodTitle": "ReadYamlLib",
+      "Parameters": "Size=Small",
+      "FullName": "SizeBenchmarks.ReadYamlLib(Size: \"Small\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          4350,
+          3262.5,
+          3312.5,
+          3262.5,
+          3287.5
+        ],
+        "N": 5,
+        "Min": 3262.5,
+        "LowerFence": 3187.5,
+        "Q1": 3262.5,
+        "Median": 3287.5,
+        "Mean": 3495,
+        "Q3": 3312.5,
+        "UpperFence": 3387.5,
+        "Max": 4350,
+        "InterquartileRange": 50,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          4350
+        ],
+        "AllOutliers": [
+          4350
+        ],
+        "StandardError": 213.95092895334665,
+        "Variance": 228875,
+        "StandardDeviation": 478.4088209889111,
+        "Skewness": 1.0683104836425938,
+        "Kurtosis": 2.0739435106475317,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 3495,
+          "StandardError": 213.95092895334665,
+          "Level": 12,
+          "Margin": 1842.1820178641817,
+          "Lower": 1652.8179821358183,
+          "Upper": 5337.182017864182
+        },
+        "Percentiles": {
+          "P0": 3262.5,
+          "P25": 3262.5,
+          "P50": 3287.5,
+          "P67": 3304.5,
+          "P80": 3520.0000000000005,
+          "P85": 3727.5000000000005,
+          "P90": 3935,
+          "P95": 4142.5,
+          "P100": 4350
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 1440
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 45900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 33400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 34800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 26100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 26500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 26100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 26300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 26800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 34800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 26100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 26500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 26100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 26300
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 1440,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.ReadYamlDotNet: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Small]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "ReadYamlDotNet",
+      "MethodTitle": "ReadYamlDotNet",
+      "Parameters": "Size=Small",
+      "FullName": "SizeBenchmarks.ReadYamlDotNet(Size: \"Small\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          57837.5,
+          56050,
+          55975,
+          160075,
+          56062.5
+        ],
+        "N": 5,
+        "Min": 55975,
+        "LowerFence": 53368.75,
+        "Q1": 56050,
+        "Median": 56062.5,
+        "Mean": 77200,
+        "Q3": 57837.5,
+        "UpperFence": 60518.75,
+        "Max": 160075,
+        "InterquartileRange": 1787.5,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          160075
+        ],
+        "AllOutliers": [
+          160075
+        ],
+        "StandardError": 20721.714531500522,
+        "Variance": 2146947265.625,
+        "StandardDeviation": 46335.16230278038,
+        "Skewness": 1.0725494447885,
+        "Kurtosis": 2.079076748253568,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 77200,
+          "StandardError": 20721.714531500522,
+          "Level": 12,
+          "Margin": 178420.21100814696,
+          "Lower": -101220.21100814696,
+          "Upper": 255620.21100814696
+        },
+        "Percentiles": {
+          "P0": 55975,
+          "P25": 56050,
+          "P50": 56062.5,
+          "P67": 57269.5,
+          "P80": 78285.00000000003,
+          "P85": 98732.50000000003,
+          "P90": 119179.99999999997,
+          "P95": 139627.49999999997,
+          "P100": 160075
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 35496
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 538700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 456200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 462700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 448400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 447800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 1280600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 448500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 449200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 462700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 448400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 447800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 1280600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 448500
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 35496,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.ReadJson: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Small]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "ReadJson",
+      "MethodTitle": "ReadJson",
+      "Parameters": "Size=Small",
+      "FullName": "SizeBenchmarks.ReadJson(Size: \"Small\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          3575,
+          3425,
+          3412.5,
+          3375,
+          3387.5
+        ],
+        "N": 5,
+        "Min": 3375,
+        "LowerFence": 3331.25,
+        "Q1": 3387.5,
+        "Median": 3412.5,
+        "Mean": 3435,
+        "Q3": 3425,
+        "UpperFence": 3481.25,
+        "Max": 3575,
+        "InterquartileRange": 37.5,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          3575
+        ],
+        "AllOutliers": [
+          3575
+        ],
+        "StandardError": 36.09882269548413,
+        "Variance": 6515.625,
+        "StandardDeviation": 80.71942145481471,
+        "Skewness": 0.9158645617317817,
+        "Kurtosis": 1.8960895743836585,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 3435,
+          "StandardError": 36.09882269548413,
+          "Level": 12,
+          "Margin": 310.8217494591442,
+          "Lower": 3124.178250540856,
+          "Upper": 3745.821749459144
+        },
+        "Percentiles": {
+          "P0": 3375,
+          "P25": 3387.5,
+          "P50": 3412.5,
+          "P67": 3421,
+          "P80": 3455,
+          "P85": 3485,
+          "P90": 3515,
+          "P95": 3545,
+          "P100": 3575
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 1912
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 66300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 28100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 28600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 27400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 27300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 27000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 27100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 28400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 28600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 27400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 27300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 27000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 27100
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 1912,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.WriteYamlLib: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Large]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "WriteYamlLib",
+      "MethodTitle": "WriteYamlLib",
+      "Parameters": "Size=Large",
+      "FullName": "SizeBenchmarks.WriteYamlLib(Size: \"Large\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          860337.5,
+          1013075,
+          871550,
+          983787.5,
+          847375
+        ],
+        "N": 5,
+        "Min": 847375,
+        "LowerFence": 675162.5,
+        "Q1": 860337.5,
+        "Median": 871550,
+        "Mean": 915225,
+        "Q3": 983787.5,
+        "UpperFence": 1168962.5,
+        "Max": 1013075,
+        "InterquartileRange": 123450,
+        "LowerOutliers": [],
+        "UpperOutliers": [],
+        "AllOutliers": [],
+        "StandardError": 34495.80024256576,
+        "Variance": 5949801171.875,
+        "StandardDeviation": 77134.95428063077,
+        "Skewness": 0.30424799771836425,
+        "Kurtosis": 0.8343413301529621,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 915225,
+          "StandardError": 34495.80024256576,
+          "Level": 12,
+          "Margin": 297019.24272806715,
+          "Lower": 618205.7572719329,
+          "Upper": 1212244.242728067
+        },
+        "Percentiles": {
+          "P0": 847375,
+          "P25": 860337.5,
+          "P50": 871550,
+          "P67": 947871.5,
+          "P80": 989645,
+          "P85": 995502.5,
+          "P90": 1001360,
+          "P95": 1007217.5,
+          "P100": 1013075
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 1,
+        "Gen1Collections": 1,
+        "Gen2Collections": 1,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 561540
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 7499200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 7233400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 6882700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 8104600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 6972400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 7870300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 6779000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 7103100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 6882700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 8104600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 6972400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 7870300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 6779000
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 125,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 125,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 125,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 561540,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.WriteYamlDotNet: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Large]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "WriteYamlDotNet",
+      "MethodTitle": "WriteYamlDotNet",
+      "Parameters": "Size=Large",
+      "FullName": "SizeBenchmarks.WriteYamlDotNet(Size: \"Large\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          17505337.5,
+          17494375,
+          17320400,
+          17445162.5,
+          17435975
+        ],
+        "N": 5,
+        "Min": 17320400,
+        "LowerFence": 17348375,
+        "Q1": 17435975,
+        "Median": 17445162.5,
+        "Mean": 17440250,
+        "Q3": 17494375,
+        "UpperFence": 17581975,
+        "Max": 17505337.5,
+        "InterquartileRange": 58400,
+        "LowerOutliers": [
+          17320400
+        ],
+        "UpperOutliers": [],
+        "AllOutliers": [
+          17320400
+        ],
+        "StandardError": 32842.29670904579,
+        "Variance": 5393082265.625,
+        "StandardDeviation": 73437.60797864402,
+        "Skewness": -0.6500066328871975,
+        "Kurtosis": 1.6011852569216187,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 17440250,
+          "StandardError": 32842.29670904579,
+          "Level": 12,
+          "Margin": 282782.07866980974,
+          "Lower": 17157467.92133019,
+          "Upper": 17723032.07866981
+        },
+        "Percentiles": {
+          "P0": 17320400,
+          "P25": 17435975,
+          "P50": 17445162.5,
+          "P67": 17478627,
+          "P80": 17496567.5,
+          "P85": 17498760,
+          "P90": 17500952.5,
+          "P95": 17503145,
+          "P100": 17505337.5
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 3,
+        "Gen1Collections": 1,
+        "Gen2Collections": 1,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 4953170
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 139642100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 140587200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 140042700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 139955000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 138563200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 139561300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 139487800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 139190500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 140042700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 139955000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 138563200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 139561300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 139487800
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 375,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 125,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 125,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 4953170,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.WriteJson: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Large]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "WriteJson",
+      "MethodTitle": "WriteJson",
+      "Parameters": "Size=Large",
+      "FullName": "SizeBenchmarks.WriteJson(Size: \"Large\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          1414487.5,
+          1772775,
+          1434787.5,
+          1519625,
+          1405962.5
+        ],
+        "N": 5,
+        "Min": 1405962.5,
+        "LowerFence": 1256781.25,
+        "Q1": 1414487.5,
+        "Median": 1434787.5,
+        "Mean": 1509527.5,
+        "Q3": 1519625,
+        "UpperFence": 1677331.25,
+        "Max": 1772775,
+        "InterquartileRange": 105137.5,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          1772775
+        ],
+        "AllOutliers": [
+          1772775
+        ],
+        "StandardError": 68827.89557566757,
+        "Variance": 23686396046.875,
+        "StandardDeviation": 153903.8532554497,
+        "Skewness": 0.8699727597232988,
+        "Kurtosis": 1.7931629732814856,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 1509527.5,
+          "StandardError": 68827.89557566757,
+          "Level": 12,
+          "Margin": 592628.9368183889,
+          "Lower": 916898.5631816111,
+          "Upper": 2102156.4368183888
+        },
+        "Percentiles": {
+          "P0": 1405962.5,
+          "P25": 1414487.5,
+          "P50": 1434787.5,
+          "P67": 1492477,
+          "P80": 1570255,
+          "P85": 1620885,
+          "P90": 1671515,
+          "P95": 1722145,
+          "P100": 1772775
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 2,
+        "Gen1Collections": 1,
+        "Gen2Collections": 1,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 512594
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 15124700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 14617800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 11315900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 14182200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 11478300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 12157000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 11247700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 9918600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 11315900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 14182200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 11478300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 12157000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 11247700
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 250,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 125,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 125,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 512594,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.WriteYamlLib: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Medium]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "WriteYamlLib",
+      "MethodTitle": "WriteYamlLib",
+      "Parameters": "Size=Medium",
+      "FullName": "SizeBenchmarks.WriteYamlLib(Size: \"Medium\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          13275,
+          13037.5,
+          12762.5,
+          12875,
+          12887.5
+        ],
+        "N": 5,
+        "Min": 12762.5,
+        "LowerFence": 12631.25,
+        "Q1": 12875,
+        "Median": 12887.5,
+        "Mean": 12967.5,
+        "Q3": 13037.5,
+        "UpperFence": 13281.25,
+        "Max": 13275,
+        "InterquartileRange": 162.5,
+        "LowerOutliers": [],
+        "UpperOutliers": [],
+        "AllOutliers": [],
+        "StandardError": 88.44136475654363,
+        "Variance": 39109.375,
+        "StandardDeviation": 197.7609036184857,
+        "Skewness": 0.5042590870899193,
+        "Kurtosis": 1.4180919325095942,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 12967.5,
+          "StandardError": 88.44136475654363,
+          "Level": 12,
+          "Margin": 761.5068211524266,
+          "Lower": 12205.993178847573,
+          "Upper": 13729.006821152427
+        },
+        "Percentiles": {
+          "P0": 12762.5,
+          "P25": 12875,
+          "P50": 12887.5,
+          "P67": 12989.5,
+          "P80": 13085,
+          "P85": 13132.5,
+          "P90": 13180,
+          "P95": 13227.5,
+          "P100": 13275
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 8816
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 150000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 128300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 106200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 104300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 102100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 103000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 103100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 103900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 106200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 104300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 102100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 103000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 103100
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 8816,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.WriteYamlDotNet: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Medium]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "WriteYamlDotNet",
+      "MethodTitle": "WriteYamlDotNet",
+      "Parameters": "Size=Medium",
+      "FullName": "SizeBenchmarks.WriteYamlDotNet(Size: \"Medium\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          272937.5,
+          272075,
+          296812.5,
+          369700,
+          273612.5
+        ],
+        "N": 5,
+        "Min": 272075,
+        "LowerFence": 237125,
+        "Q1": 272937.5,
+        "Median": 273612.5,
+        "Mean": 297027.5,
+        "Q3": 296812.5,
+        "UpperFence": 332625,
+        "Max": 369700,
+        "InterquartileRange": 23875,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          369700
+        ],
+        "AllOutliers": [
+          369700
+        ],
+        "StandardError": 18751.741335806655,
+        "Variance": 1758139015.625,
+        "StandardDeviation": 41930.168323356396,
+        "Skewness": 0.9263571958183203,
+        "Kurtosis": 1.8710184947698847,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 297027.5,
+          "StandardError": 18751.741335806655,
+          "Level": 12,
+          "Margin": 161458.14772319148,
+          "Lower": 135569.35227680852,
+          "Upper": 458485.6477231915
+        },
+        "Percentiles": {
+          "P0": 272075,
+          "P25": 272937.5,
+          "P50": 273612.5,
+          "P67": 289388.5,
+          "P80": 311390,
+          "P85": 325967.5,
+          "P90": 340544.99999999994,
+          "P95": 355122.5,
+          "P100": 369700
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 98048
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 2524200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 2172100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 2183500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 2176600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 2374500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 2957600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 2188900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 2194200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 2183500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 2176600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 2374500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 2957600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 2188900
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 98048,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.WriteJson: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Medium]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "WriteJson",
+      "MethodTitle": "WriteJson",
+      "Parameters": "Size=Medium",
+      "FullName": "SizeBenchmarks.WriteJson(Size: \"Medium\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          16837.5,
+          16662.5,
+          20887.5,
+          17200,
+          16650
+        ],
+        "N": 5,
+        "Min": 16650,
+        "LowerFence": 15856.25,
+        "Q1": 16662.5,
+        "Median": 16837.5,
+        "Mean": 17647.5,
+        "Q3": 17200,
+        "UpperFence": 18006.25,
+        "Max": 20887.5,
+        "InterquartileRange": 537.5,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          20887.5
+        ],
+        "AllOutliers": [
+          20887.5
+        ],
+        "StandardError": 816.0633400661985,
+        "Variance": 3329796.875,
+        "StandardDeviation": 1824.7731023335477,
+        "Skewness": 1.0349683166320878,
+        "Kurtosis": 2.0311354206772303,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 17647.5,
+          "StandardError": 816.0633400661985,
+          "Level": 12,
+          "Margin": 7026.551452066589,
+          "Lower": 10620.94854793341,
+          "Upper": 24674.05145206659
+        },
+        "Percentiles": {
+          "P0": 16650,
+          "P25": 16662.5,
+          "P50": 16837.5,
+          "P67": 17084,
+          "P80": 17937.5,
+          "P85": 18675,
+          "P90": 19412.5,
+          "P95": 20150,
+          "P100": 20887.5
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 8360
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 212900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 138700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 134700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 133300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 167100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 137600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 133200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 134800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 134700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 133300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 167100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 137600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 133200
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 8360,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.WriteYamlLib: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Small]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "WriteYamlLib",
+      "MethodTitle": "WriteYamlLib",
+      "Parameters": "Size=Small",
+      "FullName": "SizeBenchmarks.WriteYamlLib(Size: \"Small\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          2612.5,
+          2350,
+          2337.5,
+          2375,
+          2362.5
+        ],
+        "N": 5,
+        "Min": 2337.5,
+        "LowerFence": 2312.5,
+        "Q1": 2350,
+        "Median": 2362.5,
+        "Mean": 2407.5,
+        "Q3": 2375,
+        "UpperFence": 2412.5,
+        "Max": 2612.5,
+        "InterquartileRange": 25,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          2612.5
+        ],
+        "AllOutliers": [
+          2612.5
+        ],
+        "StandardError": 51.62969107015845,
+        "Variance": 13328.125,
+        "StandardDeviation": 115.44749889018817,
+        "Skewness": 1.0341937014608515,
+        "Kurtosis": 2.033628940818489,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 2407.5,
+          "StandardError": 51.62969107015845,
+          "Level": 12,
+          "Margin": 444.5472096925012,
+          "Lower": 1962.9527903074988,
+          "Upper": 2852.0472096925014
+        },
+        "Percentiles": {
+          "P0": 2337.5,
+          "P25": 2350,
+          "P50": 2362.5,
+          "P67": 2371,
+          "P80": 2422.5,
+          "P85": 2470,
+          "P90": 2517.5,
+          "P95": 2565,
+          "P100": 2612.5
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 1672
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 38700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 19600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 20900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 18800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 18700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 19000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 18900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 19400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 20900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 18800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 18700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 19000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 18900
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 1672,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.WriteYamlDotNet: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Small]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "WriteYamlDotNet",
+      "MethodTitle": "WriteYamlDotNet",
+      "Parameters": "Size=Small",
+      "FullName": "SizeBenchmarks.WriteYamlDotNet(Size: \"Small\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          55362.5,
+          53887.5,
+          55075,
+          53550,
+          65962.5
+        ],
+        "N": 5,
+        "Min": 53550,
+        "LowerFence": 51675,
+        "Q1": 53887.5,
+        "Median": 55075,
+        "Mean": 56767.5,
+        "Q3": 55362.5,
+        "UpperFence": 57575,
+        "Max": 65962.5,
+        "InterquartileRange": 1475,
+        "LowerOutliers": [],
+        "UpperOutliers": [
+          65962.5
+        ],
+        "AllOutliers": [
+          65962.5
+        ],
+        "StandardError": 2324.14836553091,
+        "Variance": 27008328.125,
+        "StandardDeviation": 5196.953735122143,
+        "Skewness": 1.0153828269305638,
+        "Kurtosis": 2.0114991941245455,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 56767.5,
+          "StandardError": 2324.14836553091,
+          "Level": 12,
+          "Margin": 20011.61830320017,
+          "Lower": 36755.88169679983,
+          "Upper": 76779.11830320017
+        },
+        "Percentiles": {
+          "P0": 53550,
+          "P25": 53887.5,
+          "P50": 55075,
+          "P67": 55270.5,
+          "P80": 57482.5,
+          "P85": 59602.5,
+          "P90": 61722.5,
+          "P95": 63842.49999999999,
+          "P100": 65962.5
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 24464
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 519999.99999999994
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 437600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 442900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 431100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 440600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 428400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 527700
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 537900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 442900
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 431100
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 440600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 428400
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 527700
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 24464,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    },
+    {
+      "DisplayInfo": "SizeBenchmarks.WriteJson: Quick(EvaluateOverhead=False, Force=False, Runtime=.NET 11.0, Toolchain=InProcessNoEmitToolchain, InvocationCount=1, IterationCount=5, LaunchCount=1, RunStrategy=Monitoring, UnrollFactor=1, WarmupCount=2) [Size=Small]",
+      "Namespace": null,
+      "Type": "SizeBenchmarks",
+      "Method": "WriteJson",
+      "MethodTitle": "WriteJson",
+      "Parameters": "Size=Small",
+      "FullName": "SizeBenchmarks.WriteJson(Size: \"Small\")",
+      "HardwareIntrinsics": "AVX2+BMI1+BMI2+F16C+FMA+LZCNT+MOVBE,AVX,SSE3+SSSE3+SSE4.1+SSE4.2+POPCNT,X86Base+SSE+SSE2,AES+PCLMUL VectorSize=256",
+      "Statistics": {
+        "OriginalValues": [
+          4225,
+          4075,
+          4037.5,
+          4187.5,
+          3662.5
+        ],
+        "N": 5,
+        "Min": 3662.5,
+        "LowerFence": 3812.5,
+        "Q1": 4037.5,
+        "Median": 4075,
+        "Mean": 4037.5,
+        "Q3": 4187.5,
+        "UpperFence": 4412.5,
+        "Max": 4225,
+        "InterquartileRange": 150,
+        "LowerOutliers": [
+          3662.5
+        ],
+        "UpperOutliers": [],
+        "AllOutliers": [
+          3662.5
+        ],
+        "StandardError": 99.9218444585567,
+        "Variance": 49921.875,
+        "StandardDeviation": 223.43203664649346,
+        "Skewness": -0.765900732642612,
+        "Kurtosis": 1.7269589367189049,
+        "ConfidenceInterval": {
+          "N": 5,
+          "Mean": 4037.5,
+          "StandardError": 99.9218444585567,
+          "Level": 12,
+          "Margin": 860.3572134688578,
+          "Lower": 3177.142786531142,
+          "Upper": 4897.8572134688575
+        },
+        "Percentiles": {
+          "P0": 3662.5,
+          "P25": 4037.5,
+          "P50": 4075,
+          "P67": 4151.5,
+          "P80": 4195,
+          "P85": 4202.5,
+          "P90": 4210,
+          "P95": 4217.5,
+          "P100": 4225
+        }
+      },
+      "Memory": {
+        "Gen0Collections": 0,
+        "Gen1Collections": 0,
+        "Gen2Collections": 0,
+        "TotalOperations": 8,
+        "BytesAllocatedPerOperation": 1880
+      },
+      "Measurements": [
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 78000
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Warmup",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 32300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 33800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 32600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 32300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 33500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Actual",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 29300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Extra",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 27200
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 1,
+          "Operations": 8,
+          "Nanoseconds": 33800
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 2,
+          "Operations": 8,
+          "Nanoseconds": 32600
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 3,
+          "Operations": 8,
+          "Nanoseconds": 32300
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 4,
+          "Operations": 8,
+          "Nanoseconds": 33500
+        },
+        {
+          "IterationMode": "Workload",
+          "IterationStage": "Result",
+          "LaunchIndex": 0,
+          "IterationIndex": 5,
+          "Operations": 8,
+          "Nanoseconds": 29300
+        }
+      ],
+      "Metrics": [
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen0Collects",
+            "DisplayName": "Gen0",
+            "Legend": "GC Generation 0 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 0
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen1Collects",
+            "DisplayName": "Gen1",
+            "Legend": "GC Generation 1 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 1
+          }
+        },
+        {
+          "Value": 0,
+          "Descriptor": {
+            "Id": "Gen2Collects",
+            "DisplayName": "Gen2",
+            "Legend": "GC Generation 2 collects per 1000 operations",
+            "NumberFormat": "#0.0000",
+            "UnitType": 0,
+            "Unit": "Count",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 2
+          }
+        },
+        {
+          "Value": 1880,
+          "Descriptor": {
+            "Id": "Allocated Memory",
+            "DisplayName": "Allocated",
+            "Legend": "Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)",
+            "NumberFormat": "0.##",
+            "UnitType": 2,
+            "Unit": "B",
+            "TheGreaterTheBetter": false,
+            "PriorityInCategory": 3
+          }
+        }
+      ]
+    }
+  ]
+}

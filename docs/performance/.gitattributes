@@ -1,2 +1,5 @@
 # Preserve exported source bytes and their original formatting for audit hashes.
 runs/**/sources/** -text -whitespace
+
+# Keep quick-run exports and UTF-8 fixtures byte-identical across checkouts.
+quick-runs/** -text -whitespace

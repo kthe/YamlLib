@@ -1,5 +1,3 @@
-# Large YAML files
+# Large-file results
 
-These scenarios are included in [the single comparison report](latest.md), together with speed, allocation and runtime results.
-
-![Embedded performance comparison](comparison.png)
+The reader overview is now [two short charts](latest.md). The complete saved measurements remain in [the technical appendix](details.md) and [the measurement tables](runs/2026-12-03-short/measurements.md).

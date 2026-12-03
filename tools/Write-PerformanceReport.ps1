@@ -7,7 +7,13 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$reportArgs = @((Join-Path $root 'benchmarks\BenchmarkCharts\write_markdown_report.py'), '--repo', $root, '--run-id', $RunId)
+$quickIndex = Join-Path $root 'docs/performance/quick-latest.json'
+if (-not $PSBoundParameters.ContainsKey('RunId') -and (Test-Path -LiteralPath $quickIndex)) {
+    $snapshot = (Get-Content -LiteralPath $quickIndex -Raw | ConvertFrom-Json).snapshot
+    $reportArgs = @((Join-Path $root 'benchmarks/BenchmarkCharts/write_quick_report.py'), '--snapshot', (Join-Path $root "docs/performance/$snapshot"))
+} else {
+    $reportArgs = @((Join-Path $root 'benchmarks/BenchmarkCharts/write_markdown_report.py'), '--repo', $root, '--run-id', $RunId)
+}
 if ($Compare) { $reportArgs += @('--compare', (Resolve-Path -LiteralPath $Compare).Path) }
 $previousPythonPath = $env:PYTHONPATH
 try {

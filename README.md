@@ -49,21 +49,29 @@ See [runtime support](SUPPORT.md) for what these checks do and do not promise.
 
 ## Performance evidence
 
-[Open the performance overview and combined bar chart](docs/performance/latest.md).
-It shows speed and allocated bytes together, names each input, and includes .NET
-10 and 11 wherever measurements exist. YamlDotNet on .NET 10 is the fixed index
-100; bar labels show times faster/slower and allocated-byte percentages. Exact
-times and byte counts are in an expandable table immediately below the graph.
+[Open the performance report](docs/performance/latest.md): two embedded bar charts,
+one for speed and one for allocated memory. They compare reading and writing
+**768-byte, 4 KB and 256 KB mixed-type YAML**, with equivalent JSON data, across
+YamlLib, YamlDotNet and System.Text.Json on .NET 10 and 11. KB means 1,024 bytes.
 
-The saved measurements favor YamlLib over the YamlDotNet setup on the tested YAML
-workloads. JSON is faster on some configuration reads and allocates less on one
-of the typed write cases. These are short measurements from one machine, with
-uncertainty stated in the report. They do not establish feature equivalence or a
-universal fastest-library ranking.
+Run the quick comparison from this repository:
 
-[Exact measurements, source evidence and run comparisons](docs/performance/details.md)
-are separate from the reader overview. Regenerating the report with
-`./tools/Write-PerformanceReport.ps1` does not rerun benchmarks.
+```powershell
+./tools/Run-QuickPerformance.ps1
+```
+
+The runner enforces a **30-second total budget**, including build, both runtimes
+and the report. Install prerequisites first: PowerShell 7, .NET 11 SDK, both
+.NET 10/11 runtimes, and Python with Matplotlib. An initial dependency restore may
+need a separate build. Short runs are a regression screen; close results need
+longer measurements. Both runtimes disable tiered compilation for this screen.
+
+`./tools/Write-PerformanceReport.ps1` regenerates the latest saved report without
+running benchmarks. [Benchmark instructions](benchmarks/BenchmarkCharts/README.md)
+cover preparation, longer runs and saved-run comparisons. Earlier large-file and
+Kubernetes results remain in [the appendix](docs/performance/details.md).
+Performance does not establish feature equivalence or a universal fastest-library
+ranking.
 
 ## Verify the package
 
