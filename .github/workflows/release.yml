@@ -24,8 +24,17 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
+      - name: Validate Markdown
+        shell: pwsh
+        run: ./tools/Verify-Markdown.ps1
+      - name: Audit NuGet dependencies
+        shell: pwsh
+        run: ./tools/Verify-NuGetSecurity.ps1
       - run: dotnet test tests/YamlLib.Tests/YamlLib.Tests.csproj -c Release
       - run: dotnet test tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj -c Release
+      - name: Run YAML Test Suite
+        shell: pwsh
+        run: ./tools/Run-YamlTestSuite.ps1
       - run: dotnet pack src/YamlLib/YamlLib.csproj -c Release -o artifacts/packages /p:Version="$PACKAGE_VERSION"
       - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages /p:Version="$PACKAGE_VERSION"
       - uses: actions/attest-build-provenance@v2

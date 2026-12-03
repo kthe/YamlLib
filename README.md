@@ -1,23 +1,19 @@
 # YamlLib
 
-YamlLib is a YAML parser, editable document model, writer, object serializer, and
-`Microsoft.Extensions.Configuration` provider for .NET.
+YamlLib reads, edits, and writes YAML in .NET. It includes object serialization and
+an optional provider for `Microsoft.Extensions.Configuration`.
 
-> **Preview:** NuGet packages are not published yet. Treat this repository as an
-> evaluation preview; the public API and package version may change before release.
+```powershell
+dotnet add package YamlLib
+dotnet add package YamlLib.Configuration
+```
 
-## Why evaluate YamlLib?
+Available for .NET Standard 2.0/2.1, .NET 10, and .NET 11.
 
-- One library for YAML parsing, DOM editing, writing, typed objects, and .NET configuration.
-- Streaming event callbacks plus a tree API when the application needs one.
-- Input size and nesting limits for applications that accept untrusted YAML.
-- No production dependency on another YAML implementation.
-- .NET Standard compatibility assets and optimized .NET 10/11 assets.
+## Feedback
 
-YamlLib is a smaller, less extensible surface than YamlDotNet. Its serializer does
-not provide a custom converter or type-inspection pipeline. Its writer does not
-emit anchors, aliases, tags, or comments. Check [known limits](docs/compatibility.md)
-against your YAML before choosing it.
+Report bugs or request features on
+[GitHub Issues](https://github.com/kthe/1003-yaml/issues).
 
 ## Quick start
 
@@ -25,65 +21,114 @@ against your YAML before choosing it.
 using YamlLib;
 
 var serializer = new YamlSerializer();
-var yaml = serializer.Serialize(new Settings { Name = "Example", Port = 8080 });
-var settings = serializer.Deserialize<Settings>(yaml);
+var yaml = serializer.Serialize(new Settings
+{
+    Name = "Example",
+    Port = 8080,
+    Tags = ["api", "production"]
+});
+
+Settings? settings = serializer.Deserialize<Settings>(yaml);
 
 public sealed class Settings
 {
     public string Name { get; set; } = "";
     public int Port { get; set; }
+    public string[] Tags { get; set; } = [];
 }
 ```
 
-## Runtime support
+## Use with Microsoft.Extensions.Configuration
 
-| Package asset/runtime | What we verify |
-| --- | --- |
-| `netstandard2.0` | Builds; supports .NET Framework 4.8 and compatible runtimes |
-| `netstandard2.1` | Builds; compatibility asset for runtimes implementing Standard 2.1 |
-| .NET 10 | Unit tests and CI on Windows, Linux, and macOS |
-| .NET 11 | Unit tests, public API check, and CI on Windows, Linux, and macOS |
-| .NET 8 | Ended Microsoft support Nov 10, 2026; legacy fallback check only |
+```csharp
+using Microsoft.Extensions.Configuration;
+using YamlLib.Configuration;
 
-See [runtime support](SUPPORT.md) for what these checks do and do not promise.
-
-## Performance evidence
-
-[Open the performance report](docs/performance/latest.md): two embedded bar charts,
-one for speed and one for allocated memory. They compare reading and writing
-**768-byte, 4 KB and 256 KB mixed-type YAML**, with equivalent JSON data, across
-YamlLib, YamlDotNet and System.Text.Json on .NET 10 and 11. KB means 1,024 bytes.
-
-Run the quick comparison from this repository:
-
-```powershell
-./tools/Run-QuickPerformance.ps1
+var configuration = new ConfigurationBuilder()
+    .SetBasePath(AppContext.BaseDirectory)
+    .AddJsonFile("appsettings.json", optional: true)
+    .AddYamlFile("appsettings.yaml", optional: false, reloadOnChange: true)
+    .AddEnvironmentVariables()
+    .Build();
 ```
 
-The runner enforces a **30-second total budget**, including build, both runtimes
-and the report. Install prerequisites first: PowerShell 7, .NET 11 SDK, both
-.NET 10/11 runtimes, and Python with Matplotlib. An initial dependency restore may
-need a separate build. Short runs are a regression screen; close results need
-longer measurements. Both runtimes disable tiered compilation for this screen.
+`AddYamlAppSettings(environmentName)` adds conventional YAML appsettings files
+alongside matching JSON sources.
 
-`./tools/Write-PerformanceReport.ps1` regenerates the latest saved report without
-running benchmarks. [Benchmark instructions](benchmarks/BenchmarkCharts/README.md)
-cover preparation, longer runs and saved-run comparisons. Earlier large-file and
-Kubernetes results remain in [the appendix](docs/performance/details.md).
-Expand the exact-value tables below the charts for read/write ns/op, allocated
-bytes/op and previous/current YamlLib changes. The generated manifest verifies
-that the embedded images and values belong to the selected saved run; unrounded
-comparison data is available in `docs/performance/run-comparison.json`.
-Performance does not establish feature equivalence or a universal fastest-library
-ranking.
+## Choose the API you need
 
-## Verify the package
+| Layer | Main API |
+| --- | --- |
+| Events | `YamlParser.Parse` and `IYamlEventHandler` |
+| DOM | `YamlNode`, `YamlMapping`, `YamlSequence`, `YamlScalar` |
+| Writer | `YamlWriter` |
+| Objects | `YamlSerializer` |
+| Configuration | `YamlFlattener` and `YamlLib.Configuration` |
 
-Install the .NET 11 SDK and run `./tools/Test-YamlLib.ps1`. This runs unit and public
-API tests, builds all package assets, and packs both packages. Add `-Conformance` for
-the pinned YAML Test Suite. Use `./tools/Run-QuickPerformance.ps1` for the default
-30-second comparison; `Test-YamlLib.ps1 -Benchmarks` retains the much longer
-historical benchmark matrix. See
-[TESTING.md](TESTING.md) for prerequisites and the checks' scope.
+Use `YamlSerializer` for normal C# models. It supports classes, structs, records,
+public fields and properties, nullable values, collections, dictionaries, and
+common .NET scalar types. Reuse the serializer so repeated operations can use its
+cached type information.
 
-Licensed under MIT. See [LICENSE](LICENSE) and [security guidance](SECURITY.md).
+## Edit YAML documents
+
+```csharp
+var root = (YamlMapping)YamlNode.Parse(
+    File.ReadAllText("app.yaml"))!;
+
+root.Remove("obsolete");
+((YamlSequence)root["hosts"]!).Add(new YamlScalar("example.com"));
+File.WriteAllText("app.yaml", root.ToYaml());
+```
+
+## Handle untrusted input
+
+YamlLib enforces bounded parsing:
+
+- 256 levels by default for direct parsing
+- 64 levels by default for object serialization
+- 16 Mi UTF-16 characters by default for YAML text
+- 1,024 aliases by default
+- controlled rejection of cyclic object and node graphs
+- no YAML tag can select or instantiate a CLR type
+
+Use lower `YamlSerializerOptions` or `YamlNode.Parse` limits when an application
+accepts untrusted YAML. Also limit the encoded file or request size before decoding.
+
+## Performance
+
+On the current deterministic BenchmarkDotNet comparison, YamlLib allocated less in
+all 30 matched parse/write cases against YamlDotNet. Allocation was 81.7%–94.7%
+lower.
+
+| Workload | YamlLib | YamlDotNet | Reduction |
+| --- | ---: | ---: | ---: |
+| Parse `Minimal` / Small | 960 B | 14,256 B | 93.3% |
+| Write `Minimal` / Small | 200 B | 3,736 B | 94.6% |
+| Parse `AppSettings` / Medium | 8.0 KB | 76.0 KB | 89.5% |
+| Write `AppSettings` / Medium | 2.8 KB | 23.2 KB | 88.0% |
+| Parse `ISA95-B2MML` / Large | 0.73 MiB | 8.0 MiB | 90.9% |
+| Write `ISA95-B2MML` / Large | 0.47 MiB | 2.6 MiB | 81.7% |
+
+The [complete allocation data](artifacts/performance-20261203.csv) is checked in.
+Reproduce the local benchmark matrix with:
+
+```powershell
+./tools/Run-Public-Benchmarks.ps1 -Job Short
+```
+
+Timing and memory use are separate measurements. The included `ShortRun` command
+reproduces the benchmark data; `Dry` only checks that the benchmark matrix runs.
+
+## Know the limits
+
+- The writer emits block style.
+- Editing and writing a DOM does not preserve comments or original formatting.
+- Tags, anchors, aliases, and complex mapping keys are read but not written by the
+  DOM writer.
+- Runtime object serialization is not advertised as compatible with Native AOT or
+  aggressive trimming.
+
+If your application depends on custom YAML converters, tag-to-CLR type mappings,
+or preservation of the original YAML file, evaluate those requirements before
+replacing your current library.

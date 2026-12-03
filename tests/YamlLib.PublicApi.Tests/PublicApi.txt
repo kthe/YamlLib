@@ -60,6 +60,7 @@ type YamlLib.YamlMapping
   Property: YamlLib.YamlNode Item [System.String]
 type YamlLib.YamlNode
   Method: System.Collections.Generic.IReadOnlyList`1[YamlLib.YamlNode] ParseAll(System.String, Int32, Int32)
+  Method: System.Collections.Generic.IReadOnlyList`1[YamlLib.YamlNode] ParseAll(System.String, Int32, Int32, Int32)
   Method: System.String ToString()
   Method: System.String ToYaml()
   Method: System.String get_Anchor()
@@ -69,6 +70,7 @@ type YamlLib.YamlNode
   Method: Void set_Tag(System.String)
   Method: YamlLib.YamlNode DeepClone()
   Method: YamlLib.YamlNode Parse(System.String, Int32, Int32)
+  Method: YamlLib.YamlNode Parse(System.String, Int32, Int32, Int32)
   Method: YamlLib.YamlNode get_Item(Int32)
   Method: YamlLib.YamlNode get_Item(System.String)
   Property: System.String Anchor
@@ -76,8 +78,10 @@ type YamlLib.YamlNode
   Property: YamlLib.YamlNode Item [Int32]
   Property: YamlLib.YamlNode Item [System.String]
 type YamlLib.YamlParser
+  Field: Int32 DefaultMaxAliasCount
   Field: Int32 DefaultMaxDepth
   Field: Int32 DefaultMaxInputLength
+  Field: Int32 MaximumMaxDepth
   Method: Void Parse[THandler](System.String, THandler ByRef, Int32, Int32)
 type YamlLib.YamlPropertyNameAttribute
   Constructor: Void .ctor(System.String)
@@ -167,10 +171,12 @@ type YamlLib.YamlSerializerOptions
   Method: Boolean get_IgnoreUnknownProperties()
   Method: Boolean get_OmitNullValues()
   Method: Boolean get_PropertyNameCaseInsensitive()
+  Method: Int32 get_MaxAliasCount()
   Method: Int32 get_MaxDepth()
   Method: Int32 get_MaxInputLength()
   Method: System.Text.Json.JsonNamingPolicy get_PropertyNamingPolicy()
   Method: Void set_IgnoreUnknownProperties(Boolean)
+  Method: Void set_MaxAliasCount(Int32)
   Method: Void set_MaxDepth(Int32)
   Method: Void set_MaxInputLength(Int32)
   Method: Void set_OmitNullValues(Boolean)
@@ -180,6 +186,7 @@ type YamlLib.YamlSerializerOptions
   Property: Boolean IgnoreUnknownProperties
   Property: Boolean OmitNullValues
   Property: Boolean PropertyNameCaseInsensitive
+  Property: Int32 MaxAliasCount
   Property: Int32 MaxDepth
   Property: Int32 MaxInputLength
   Property: System.Text.Json.JsonNamingPolicy PropertyNamingPolicy

@@ -21,7 +21,9 @@ public sealed class YamlSerializer
     {
         YamlGuard.ThrowIfNull(options);
         YamlGuard.ThrowIfLessThan(options.MaxDepth, 1);
+        YamlGuard.ThrowIfGreaterThan(options.MaxDepth, YamlParser.MaximumMaxDepth);
         YamlGuard.ThrowIfLessThan(options.MaxInputLength, 1);
+        YamlGuard.ThrowIfLessThan(options.MaxAliasCount, 1);
         Options = options;
         cache = new YamlTypeCache(options);
     }
@@ -69,7 +71,7 @@ public sealed class YamlSerializer
     public T? Deserialize<T>(TextReader reader)
     {
         YamlGuard.ThrowIfNull(reader);
-        return Deserialize<T>(reader.ReadToEnd());
+        return Deserialize<T>(YamlTextReader.ReadAll(reader, Options.MaxInputLength));
     }
 
     /// <summary>Deserializes a single-document stream. Returns null for an empty stream.</summary>
@@ -120,27 +122,16 @@ public sealed class YamlSerializer
     public T? ReadFile<T>(string path)
     {
         YamlGuard.ThrowIfNullOrWhiteSpace(path);
-        return Deserialize<T>(File.ReadAllText(path, Encoding.UTF8));
+        using var reader = new StreamReader(path, Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+        return Deserialize<T>(reader);
     }
 
     public async Task<T?> ReadFileAsync<T>(string path, CancellationToken cancellationToken = default)
     {
         YamlGuard.ThrowIfNullOrWhiteSpace(path);
         cancellationToken.ThrowIfCancellationRequested();
-#if NETSTANDARD2_0 || NETSTANDARD2_1
         using var reader = new StreamReader(path, Encoding.UTF8);
-        var buffer = new char[4096];
-        var builder = new StringBuilder();
-        int read;
-        while ((read = await reader.ReadAsync(buffer, 0, buffer.Length).ConfigureAwait(false)) != 0)
-        {
-            cancellationToken.ThrowIfCancellationRequested();
-            builder.Append(buffer, 0, read);
-        }
-        var text = builder.ToString();
-#else
-        var text = await File.ReadAllTextAsync(path, Encoding.UTF8, cancellationToken).ConfigureAwait(false);
-#endif
+        var text = await YamlTextReader.ReadAllAsync(reader, Options.MaxInputLength, cancellationToken).ConfigureAwait(false);
         return Deserialize<T>(text);
     }
 
@@ -166,7 +157,7 @@ public sealed class YamlSerializer
 
     private YamlTokenRecorder Record(string yaml)
     {
-        var recorder = new YamlTokenRecorder(yaml);
+        var recorder = new YamlTokenRecorder(yaml, Options.MaxAliasCount);
         try
         {
             YamlParser.Parse(

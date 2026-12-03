@@ -1,6 +1,12 @@
 # YamlLib.Configuration
 
-A YAML file provider for `Microsoft.Extensions.Configuration`, backed by YamlLib.
+Load `.yaml` and `.yml` files through `Microsoft.Extensions.Configuration`.
+
+Install:
+
+```powershell
+dotnet add package YamlLib.Configuration --version 1.0.0
+```
 
 ```csharp
 using Microsoft.Extensions.Configuration;
@@ -16,18 +22,23 @@ var configuration = new ConfigurationBuilder()
 Console.WriteLine(configuration["App:Port"]);
 ```
 
-`AddYamlFile` accepts any path and either `.yaml` or `.yml`. It adds a configuration source, just like `AddJsonFile` or `AddIniFile`; later sources take precedence for duplicate keys. Existing JSON settings remain available.
+`AddYamlFile` works like `AddJsonFile` or `AddIniFile`. Later configuration sources
+keep their normal precedence, so YAML can be used alongside JSON and environment
+variables.
 
-In an ASP.NET Core app, add the conventional YAML appsettings files alongside the default JSON files:
+In an ASP.NET Core app, add conventional YAML appsettings files alongside JSON:
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddYamlAppSettings(builder.Environment.EnvironmentName);
 ```
 
-`AddYamlAppSettings` adds `appsettings.yaml` and `appsettings.{Environment}.yaml`. When matching JSON appsettings sources exist, each YAML source is inserted immediately after its JSON counterpart, so environment variables and command-line sources retain their precedence. For `.yml` names or other file names, call `AddYamlFile` directly.
+`AddYamlAppSettings` adds `appsettings.yaml` and
+`appsettings.{Environment}.yaml` next to matching JSON files. Use `AddYamlFile`
+for `.yml` or custom file names.
 
-The configuration provider requires one document with a mapping root. It rejects aliases, duplicate keys, merge keys, and non-scalar mapping keys.
+The configuration file must contain one mapping document. Aliases, duplicate keys,
+merge keys, and non-scalar keys are rejected.
 
 Configuration input is limited to 64 nested levels and 4 Mi UTF-16 characters by
 default. Set `YamlConfigurationSource.MaxInputLength` in the source callback when
@@ -40,3 +51,8 @@ builder.Configuration.AddYamlFile(source =>
     source.MaxInputLength = 256 * 1024;
 });
 ```
+
+## Feedback
+
+Report issues or request features at
+[github.com/kthe/1003-yaml/issues](https://github.com/kthe/1003-yaml/issues).

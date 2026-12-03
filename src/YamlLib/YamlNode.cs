@@ -8,6 +8,14 @@ namespace YamlLib;
 /// <summary>Base type of the mutable YAML document object model.</summary>
 public abstract class YamlNode
 {
+    private const int MaximumGraphDepth = YamlParser.MaximumMaxDepth;
+
+    [ThreadStatic]
+    private static NodeTraversal? activeWrite;
+
+    [ThreadStatic]
+    private static NodeTraversal? activeClone;
+
     private protected YamlNode()
     {
     }
@@ -95,10 +103,19 @@ public abstract class YamlNode
     public static YamlNode? Parse(
         string yaml,
         int maxDepth = YamlParser.DefaultMaxDepth,
-        int maxInputLength = YamlParser.DefaultMaxInputLength)
+        int maxInputLength = YamlParser.DefaultMaxInputLength) =>
+        Parse(yaml, maxDepth, maxInputLength, YamlParser.DefaultMaxAliasCount);
+
+    /// <summary>Parses a single-document YAML text with explicit alias limits.</summary>
+    public static YamlNode? Parse(
+        string yaml,
+        int maxDepth,
+        int maxInputLength,
+        int maxAliasCount = YamlParser.DefaultMaxAliasCount)
     {
         YamlGuard.ThrowIfNull(yaml);
-        var builder = new YamlDomBuilder(collectAll: false);
+        YamlGuard.ThrowIfLessThan(maxAliasCount, 1);
+        var builder = new YamlDomBuilder(collectAll: false, maxAliasCount);
         try
         {
             YamlParser.Parse(yaml, ref builder, maxDepth, maxInputLength);
@@ -120,10 +137,19 @@ public abstract class YamlNode
     public static IReadOnlyList<YamlNode> ParseAll(
         string yaml,
         int maxDepth = YamlParser.DefaultMaxDepth,
-        int maxInputLength = YamlParser.DefaultMaxInputLength)
+        int maxInputLength = YamlParser.DefaultMaxInputLength) =>
+        ParseAll(yaml, maxDepth, maxInputLength, YamlParser.DefaultMaxAliasCount);
+
+    /// <summary>Parses every YAML document with explicit alias limits.</summary>
+    public static IReadOnlyList<YamlNode> ParseAll(
+        string yaml,
+        int maxDepth,
+        int maxInputLength,
+        int maxAliasCount = YamlParser.DefaultMaxAliasCount)
     {
         YamlGuard.ThrowIfNull(yaml);
-        var builder = new YamlDomBuilder(collectAll: true);
+        YamlGuard.ThrowIfLessThan(maxAliasCount, 1);
+        var builder = new YamlDomBuilder(collectAll: true, maxAliasCount);
         try
         {
             YamlParser.Parse(yaml, ref builder, maxDepth, maxInputLength);
@@ -157,6 +183,76 @@ public abstract class YamlNode
 
     /// <summary>Returns a deep copy of this node.</summary>
     public abstract YamlNode DeepClone();
+
+    private protected static NodeVisit EnterWrite(YamlNode node) => Enter(node, clone: false);
+
+    private protected static NodeVisit EnterClone(YamlNode node) => Enter(node, clone: true);
+
+    private static NodeVisit Enter(YamlNode node, bool clone)
+    {
+        var traversal = clone
+            ? activeClone ??= new NodeTraversal()
+            : activeWrite ??= new NodeTraversal();
+        NodeTraversal? Reset()
+        {
+            if (clone) return activeClone = null;
+            return activeWrite = null;
+        }
+
+        if (traversal.Depth >= MaximumGraphDepth)
+        {
+            if (traversal.Depth == 0) Reset();
+            throw new YamlException($"The node graph exceeds the maximum depth of {MaximumGraphDepth}; it may contain a cycle.");
+        }
+
+        if (!traversal.Active.Add(node))
+        {
+            if (traversal.Depth == 0) Reset();
+            throw new YamlException("The node graph contains a cycle.");
+        }
+
+        traversal.Depth++;
+        return new NodeVisit(traversal, node, clone);
+    }
+
+    private protected readonly struct NodeVisit : IDisposable
+    {
+        private readonly NodeTraversal traversal;
+        private readonly YamlNode node;
+        private readonly bool clone;
+
+        internal NodeVisit(NodeTraversal traversal, YamlNode node, bool clone)
+        {
+            this.traversal = traversal;
+            this.node = node;
+            this.clone = clone;
+        }
+
+        public void Dispose()
+        {
+            traversal.Active.Remove(node);
+            if (--traversal.Depth == 0)
+            {
+                if (clone) activeClone = null;
+                else activeWrite = null;
+            }
+        }
+    }
+
+    private protected sealed class NodeTraversal
+    {
+        public readonly HashSet<YamlNode> Active = new(NodeReferenceComparer.Instance);
+        public int Depth;
+    }
+
+    private sealed class NodeReferenceComparer : IEqualityComparer<YamlNode>
+    {
+        public static NodeReferenceComparer Instance { get; } = new();
+
+        public bool Equals(YamlNode? x, YamlNode? y) => ReferenceEquals(x, y);
+
+        public int GetHashCode(YamlNode obj) => RuntimeHelpers.GetHashCode(obj);
+    }
 
     private protected sealed class NodeProperties
     {
@@ -486,6 +582,7 @@ public sealed class YamlMapping : YamlNode, IEnumerable<KeyValuePair<YamlNode, Y
     public override void WriteTo(YamlWriter writer)
     {
         YamlGuard.ThrowIfNull(writer);
+        using var visit = EnterWrite(this);
         writer.WriteStartMapping();
         var items = entries;
         for (var i = 0; i < count; i++)
@@ -521,6 +618,7 @@ public sealed class YamlMapping : YamlNode, IEnumerable<KeyValuePair<YamlNode, Y
 
     public override YamlNode DeepClone()
     {
+        using var visit = EnterClone(this);
         var clone = new YamlMapping { Tag = Tag, Anchor = Anchor, IsFlow = IsFlow };
         if (count > 0)
         {
@@ -778,6 +876,7 @@ public sealed class YamlSequence : YamlNode, IList<YamlNode>
     public override void WriteTo(YamlWriter writer)
     {
         YamlGuard.ThrowIfNull(writer);
+        using var visit = EnterWrite(this);
         writer.WriteStartSequence();
         var nodes = items;
         for (var i = 0; i < count; i++)
@@ -805,6 +904,7 @@ public sealed class YamlSequence : YamlNode, IList<YamlNode>
 
     public override YamlNode DeepClone()
     {
+        using var visit = EnterClone(this);
         var clone = new YamlSequence { Tag = Tag, Anchor = Anchor, IsFlow = IsFlow };
         if (count > 0)
         {
@@ -862,12 +962,15 @@ internal struct YamlDomBuilder : IYamlEventHandler
     private Dictionary<string, YamlNode>? anchors;
     private YamlNode? root;
     private YamlNode? firstDocument;
+    private readonly int maxAliasCount;
     private int documentCount;
+    private int aliasCount;
 
-    public YamlDomBuilder(bool collectAll)
+    public YamlDomBuilder(bool collectAll, int maxAliasCount = YamlParser.DefaultMaxAliasCount)
     {
         scratch = YamlDomScratch.Rent();
         documents = collectAll ? [] : null;
+        this.maxAliasCount = maxAliasCount;
     }
 
     public readonly List<YamlNode> Documents => documents ?? [];
@@ -941,6 +1044,11 @@ internal struct YamlDomBuilder : IYamlEventHandler
 
     public void OnAlias(ReadOnlySpan<char> name)
     {
+        if (++aliasCount > maxAliasCount)
+        {
+            throw new YamlException($"The input exceeds the maximum alias count of {maxAliasCount}.");
+        }
+
 #if NETSTANDARD2_0 || NETSTANDARD2_1
         if (anchors is null || !anchors.TryGetValue(name.ToString(), out var node))
 #else

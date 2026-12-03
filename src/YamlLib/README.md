@@ -1,37 +1,48 @@
 # YamlLib
 
-YAML parsing, a mutable document model, a forward-only writer, and object serialization for .NET.
+Use YamlLib to parse, edit, and write YAML, or convert YAML to and from C# models.
 
 ```csharp
 using YamlLib;
 
-var node = YamlNode.Parse("server:\n  port: 8080\n");
+var node = YamlNode.Parse("server:
+  port: 8080
+");
 var yaml = node?.ToYaml();
 
 var serializer = new YamlSerializer();
 var text = serializer.Serialize(new { Name = "example", Port = 8080 });
 ```
 
-The package contains `netstandard2.0`, `netstandard2.1`, `net10.0`, and `net11.0`
-assets. The 2.0 asset supports .NET Framework 4.8 and older runtimes; 2.1 supports
-compatible runtimes such as .NET Core 3.0+. Both use compatibility code. The .NET
-10/11 assets have optimized span and lookup paths. The compatibility assets do not
-directly recognize `Int128`, `UInt128`, `Half`, `DateOnly`, or `TimeOnly` as scalar
-types.
+Install:
 
-The writer emits block style. The document writer does not currently preserve comments or emit tags, anchors, aliases, and complex mapping keys. Check whether these limits fit your use case before relying on round trips for arbitrary YAML.
+```powershell
+dotnet add package YamlLib --version 1.0.0
+```
 
-Parsing defaults to a maximum depth of 256 and 16 Mi UTF-16 characters. `YamlSerializerOptions` exposes lower `MaxDepth` and `MaxInputLength` limits for untrusted input. The character limit applies after decoding, so limit bytes at the transport or file boundary too.
+The package works with .NET Standard 2.0/2.1, .NET 10, and .NET 11. The .NET
+Standard assets use compatibility code and do not directly bind `Int128`,
+`UInt128`, `Half`, `DateOnly`, or `TimeOnly`.
 
-See [runtime support](https://github.com/kthe/1003-yaml/blob/main/SUPPORT.md) and
-[the repository overview](https://github.com/kthe/1003-yaml/blob/main/README.md)
-before adopting a preview release.
+The writer produces block-style YAML. It does not preserve comments, original
+formatting, tags, anchors, aliases, or complex mapping keys.
 
-For verification and benchmark reproduction, see the repository's
-[testing guide](https://github.com/kthe/1003-yaml/blob/main/TESTING.md).
+Defaults limit parsing to 256 nested levels, 16 Mi UTF-16 characters, and 1,024
+aliases. Lower these limits in `YamlSerializerOptions` for untrusted input. Also
+limit encoded request or file bytes before decoding.
 
-## Performance and runtime limits
+## Reuse the serializer
 
-Reuse a `YamlSerializer` instance so it can cache type metadata and compiled accessors. First use includes setup costs; steady-state benchmarks do not measure them. Object accessors use runtime expression compilation. NativeAOT and trimming compatibility have not been validated.
+Reuse a `YamlSerializer` instance so it can cache type metadata and compiled
+accessors. First use can cost more than later operations. Runtime metadata
+compilation also means arbitrary object serialization is not advertised as
+Native-AOT or trimming safe.
 
-Typed deserialization rejects recursive aliases. Compatible aliases can share an already materialized object; aliases requested as a different CLR type may require another conversion. Input and depth limits bound some costs but do not establish a total-work budget for alias conversions.
+Typed deserialization rejects recursive aliases. Compatible aliases can share an
+already materialized object; aliases requested as a different CLR type can require
+another bounded conversion.
+
+## Feedback
+
+Report issues or request features at
+[github.com/kthe/1003-yaml/issues](https://github.com/kthe/1003-yaml/issues).
