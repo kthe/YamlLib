@@ -97,9 +97,23 @@ accepts untrusted YAML. Also limit the encoded file or request size before decod
 
 ## Performance
 
-On the current deterministic BenchmarkDotNet comparison, YamlLib allocated less in
-all 30 matched parse/write cases against YamlDotNet. Allocation was 81.7%–94.7%
-lower.
+Run YamlLib, YamlDotNet, and System.Text.Json on your own machine and get a
+self-contained HTML report with measured read/write time and allocated memory.
+
+```powershell
+pwsh -File tools/Run-QuickPerformance.ps1
+```
+
+Open `artifacts/quick-performance/report.html`. With PowerShell 7, the .NET 11
+SDK, and packages already restored, the quick comparison targets about 30
+seconds. Add the .NET 10 runtime to measure both .NET versions. See the
+[reference charts and benchmark details](docs/performance.md).
+
+### Broader YAML document benchmark
+
+On the deterministic YAML document comparison, YamlLib allocated less in all
+30 matched parse/write cases against YamlDotNet. Allocation was 81.7%–94.7%
+lower in the [recorded allocation data](artifacts/performance-20261203.csv).
 
 | Workload | YamlLib | YamlDotNet | Reduction |
 | --- | ---: | ---: | ---: |
@@ -110,20 +124,8 @@ lower.
 | Parse `ISA95-B2MML` / Large | 0.73 MiB | 8.0 MiB | 90.9% |
 | Write `ISA95-B2MML` / Large | 0.47 MiB | 2.6 MiB | 81.7% |
 
-The [complete allocation data](artifacts/performance-20261203.csv) is checked in.
-
-A separate [read/write timing and allocation report](docs/performance.md) shows relative
-speed bars with the measured time for each operation. It uses a saved Dec 3, 2026
-preview run from an earlier source commit; those figures are historical and do not
-describe the current package.
-Reproduce the local benchmark matrix with:
-
-```powershell
-./tools/Run-Public-Benchmarks.ps1 -Job Short
-```
-
-Timing and memory use are separate measurements. The included `ShortRun` command
-reproduces the benchmark data; `Dry` only checks that the benchmark matrix runs.
+Run the broader matrix with `./tools/Run-Public-Benchmarks.ps1 -Job Short` in
+PowerShell. The `Dry` job is a smoke check.
 
 ## Know the limits
 
