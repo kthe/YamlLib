@@ -36,7 +36,6 @@ try {
 
     Invoke-Check "dotnet" @("build", "YamlLib.slnx", "-c", "Release")
     Invoke-Check "dotnet" @("pack", "src/YamlLib/YamlLib.csproj", "-c", "Release", "-o", "$artifactRoot/packages")
-    Invoke-Check "dotnet" @("pack", "src/YamlLib.Configuration/YamlLib.Configuration.csproj", "-c", "Release", "-o", "$artifactRoot/packages")
 
     if ($Conformance) {
         Invoke-Check "pwsh" @("-File", "tools/Run-YamlTestSuite.ps1")

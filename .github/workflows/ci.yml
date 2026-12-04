@@ -47,7 +47,6 @@ jobs:
         shell: pwsh
         run: ./tools/Run-YamlTestSuite.ps1
       - run: dotnet pack src/YamlLib/YamlLib.csproj -c Release --no-build -o artifacts/packages
-      - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release --no-build -o artifacts/packages
       - uses: actions/upload-artifact@v4
         with:
           name: packages

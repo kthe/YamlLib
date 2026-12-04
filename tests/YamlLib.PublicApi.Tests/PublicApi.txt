@@ -1,17 +1,3 @@
-type YamlLib.Configuration.YamlConfigurationExtensions
-  Method: Microsoft.Extensions.Configuration.IConfigurationBuilder AddYamlAppSettings(Microsoft.Extensions.Configuration.IConfigurationBuilder, System.String, Boolean, Boolean)
-  Method: Microsoft.Extensions.Configuration.IConfigurationBuilder AddYamlFile(Microsoft.Extensions.Configuration.IConfigurationBuilder, Microsoft.Extensions.FileProviders.IFileProvider, System.String, Boolean, Boolean)
-  Method: Microsoft.Extensions.Configuration.IConfigurationBuilder AddYamlFile(Microsoft.Extensions.Configuration.IConfigurationBuilder, System.Action`1[YamlLib.Configuration.YamlConfigurationSource])
-  Method: Microsoft.Extensions.Configuration.IConfigurationBuilder AddYamlFile(Microsoft.Extensions.Configuration.IConfigurationBuilder, System.String, Boolean, Boolean)
-type YamlLib.Configuration.YamlConfigurationProvider
-  Constructor: Void .ctor(YamlLib.Configuration.YamlConfigurationSource)
-  Method: Void Load(System.IO.Stream)
-type YamlLib.Configuration.YamlConfigurationSource
-  Constructor: Void .ctor()
-  Method: Int32 get_MaxInputLength()
-  Method: Microsoft.Extensions.Configuration.IConfigurationProvider Build(Microsoft.Extensions.Configuration.IConfigurationBuilder)
-  Method: Void set_MaxInputLength(Int32)
-  Property: Int32 MaxInputLength
 type YamlLib.IYamlEventHandler
   Method: Void OnAlias(System.ReadOnlySpan`1[System.Char])
   Method: Void OnDocumentEnd()

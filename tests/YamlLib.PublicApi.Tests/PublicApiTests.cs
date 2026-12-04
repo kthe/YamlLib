@@ -1,6 +1,5 @@
 using System.Reflection;
 using YamlLib;
-using YamlLib.Configuration;
 using Xunit;
 
 namespace YamlLib.PublicApi.Tests;
@@ -10,7 +9,7 @@ public sealed class PublicApiTests
     [Fact]
     public void PublicApiMatchesApprovedSnapshot()
     {
-        var actual = GetPublicApi(typeof(YamlParser).Assembly, typeof(YamlConfigurationSource).Assembly);
+        var actual = GetPublicApi(typeof(YamlParser).Assembly);
         var baselinePath = Path.Combine(AppContext.BaseDirectory, "PublicApi.txt");
 
         if (Environment.GetEnvironmentVariable("UPDATE_PUBLIC_API") == "1")

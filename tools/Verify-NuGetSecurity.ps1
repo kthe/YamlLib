@@ -24,8 +24,7 @@ if (($output -join [Environment]::NewLine) -match '(?m)has the following vulnera
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $sourceRoot = Join-Path $repositoryRoot "src"
 $productionProjects = @(
-    (Join-Path (Join-Path $sourceRoot "YamlLib") "YamlLib.csproj"),
-    (Join-Path (Join-Path $sourceRoot "YamlLib.Configuration") "YamlLib.Configuration.csproj")
+    (Join-Path (Join-Path $sourceRoot "YamlLib") "YamlLib.csproj")
 )
 foreach ($project in $productionProjects) {
     $projectPath = (Resolve-Path $project).Path

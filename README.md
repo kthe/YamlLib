@@ -81,6 +81,7 @@ as a local NuGet source and keep your regular NuGet source for dependencies. The
 - The parser and serializer enforce input and nesting limits. The document model and object deserializer also bound alias use. Use lower limits for untrusted input and cap the encoded byte size before decoding.
 - Evaluate runtime object serialization before using it with aggressive trimming or Native AOT.
 
-For YAML app settings, see the companion [YamlLib.Configuration](src/YamlLib.Configuration/README.md) project.
+For YAML app settings, use the companion
+[`YamlLib.Configuration`](https://github.com/kthe/YamlLib.Configuration) package.
 
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Report an issue](https://github.com/kthe/1003-yaml/issues)

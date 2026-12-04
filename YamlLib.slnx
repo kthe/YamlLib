@@ -4,11 +4,9 @@
     <Project Path="benchmarks/YamlLib.SizeBenchmarks/YamlLib.SizeBenchmarks.csproj" />
   </Folder>
   <Folder Name="/samples/">
-    <Project Path="samples/YamlLib.Demo/YamlLib.Demo.csproj" />
     <Project Path="samples/YamlLib.QuickStart/YamlLib.QuickStart.csproj" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/YamlLib.Configuration/YamlLib.Configuration.csproj" />
     <Project Path="src/YamlLib/YamlLib.csproj" />
   </Folder>
   <Folder Name="/tests/">

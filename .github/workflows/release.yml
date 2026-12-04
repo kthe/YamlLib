@@ -36,7 +36,6 @@ jobs:
         shell: pwsh
         run: ./tools/Run-YamlTestSuite.ps1
       - run: dotnet pack src/YamlLib/YamlLib.csproj -c Release -o artifacts/packages /p:Version="$PACKAGE_VERSION"
-      - run: dotnet pack src/YamlLib.Configuration/YamlLib.Configuration.csproj -c Release -o artifacts/packages /p:Version="$PACKAGE_VERSION"
       - uses: actions/attest-build-provenance@v2
         with:
           subject-path: artifacts/packages/*
