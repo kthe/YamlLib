@@ -111,6 +111,11 @@ lower.
 | Write `ISA95-B2MML` / Large | 0.47 MiB | 2.6 MiB | 81.7% |
 
 The [complete allocation data](artifacts/performance-20261203.csv) is checked in.
+
+A separate [read/write timing and allocation report](docs/performance.md) shows relative
+speed bars with the measured time for each operation. It uses a saved Dec 3, 2026
+preview run from an earlier source commit; those figures are historical and do not
+describe the current package.
 Reproduce the local benchmark matrix with:
 
 ```powershell
