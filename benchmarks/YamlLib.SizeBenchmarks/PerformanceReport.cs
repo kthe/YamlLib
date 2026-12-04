@@ -147,10 +147,14 @@ internal static class PerformanceReport
         foreach (var row in rows)
             values.Append(CultureInfo.InvariantCulture,
                 $"<tr><td>{row.Operation} {row.Size.ToLowerInvariant()}</td><td>{row.Library}</td><td>.NET {row.Runtime}</td><td>{row.Mean:R}</td><td>{row.Error:R}</td><td>{row.Allocation}</td></tr>");
+        var inputRows = new StringBuilder();
         var fixtures = new StringBuilder();
         foreach (var input in inputs)
-            fixtures.Append(CultureInfo.InvariantCulture,
-                $"<li><strong>{input.Name}</strong> · {input.Records:N0} records · YAML {input.YamlBytes:N0} B · JSON {input.JsonBytes:N0} B<br>YAML SHA-256 <code>{input.YamlSha256}</code><br>JSON SHA-256 <code>{input.JsonSha256}</code></li>");
+        {
+            inputRows.Append(CultureInfo.InvariantCulture,
+                $"<tr><th scope=\"row\">{input.Name}</th><td>{input.YamlBytes:N0} B</td><td>{input.JsonBytes:N0} B</td><td>{input.Records:N0}</td></tr>");
+            fixtures.Append($"<li><strong>{input.Name}</strong><br>YAML SHA-256 <code>{input.YamlSha256}</code><br>JSON SHA-256 <code>{input.JsonSha256}</code></li>");
+        }
 
         var title = run.IsReference ? "YamlLib performance — repository reference" : "YamlLib performance — local run";
         var csvData = Convert.ToBase64String(Encoding.UTF8.GetBytes(csv));
@@ -169,23 +173,30 @@ internal static class PerformanceReport
             .chart,.data{overflow:auto} .chart svg{display:block;width:100%;height:auto;min-width:680px}
             details{margin:1rem 0} summary{cursor:pointer;font-weight:650} table{width:100%;border-collapse:collapse}
             th,td{padding:7px 10px;border-bottom:1px solid #dfe5ec;text-align:left;white-space:nowrap}
-            td:nth-child(n+4),th:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}
+            td:nth-child(n+4),th:nth-child(n+4),.inputs td,.inputs thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
             code{overflow-wrap:anywhere} a{color:#1c548d}
             </style>
             </head>
             <body><main>
             <h1>{{title}}</h1>
             <p>{{Encode(run.StartedUtc)}} · {{duration}} · Source <code>{{Encode(run.Commit)}}</code> ({{Encode(run.SourceState)}})</p>
-            <p>Read converts text to objects. Write converts the same objects to text. File I/O is outside the measurement.</p>
+            <h2>What this measures</h2>
+            <p>YamlLib and YamlDotNet read identical YAML. System.Text.Json reads equivalent JSON. All three read text into the same C# model and write that model back to a string. The mixed records contain whole numbers, decimals, fractional values, booleans, text, and optional values.</p>
+            <div class="data"><table class="inputs">
+            <thead><tr><th scope="col">Input</th><th scope="col">YAML</th><th scope="col">JSON</th><th scope="col">Records</th></tr></thead>
+            <tbody>{{inputRows}}</tbody></table></div>
+            <h2>How it runs</h2>
+            <p>Before timing, the benchmark checks that each reader preserves every value and that both YAML readers accept both YAML writers’ output. Timing uses two warmups and five measured iterations per case with a 10 ms iteration target, tiered compilation disabled, and warmed serializer settings. File I/O is outside the measurement.</p>
+            <p>Each case uses <strong>YamlDotNet on .NET {{run.RuntimeMajors[0]}}</strong> as its reference. Longer speed bars mean higher throughput, with mean time at the right. Shorter memory bars mean fewer managed bytes allocated, with the allocated amount at the right. See the 99.9% confidence intervals under <strong>Exact values</strong> when comparing close timings.</p>
             <div class="chart">{{speed}}</div>
             <div class="chart">{{allocation}}</div>
             <details open>
-            <summary>Machine and measurement setup</summary>
+            <summary>Machine and BenchmarkDotNet settings</summary>
             <ul>{{details}}</ul>
-            <p>YamlDotNet {{yamlDotNet}}. Five measurement iterations per case, targeting 10 ms each, after two warmup iterations. BenchmarkDotNet runs in process with tiered compilation disabled. Every sample is retained. Close timings may vary on repeat runs. Allocation is managed bytes per operation. CPU utilization and peak memory are outside the measurement.</p>
-            <p>The mixed records contain integers, decimals, fractional values, booleans, text and optional values. Before timing, the benchmark checks all three readers and cross-checks both YAML writers against both YAML readers. Both YAML readers receive the same UTF-8 payload after decoding to a string. JSON represents the equivalent values.</p>
+            <p>YamlDotNet {{yamlDotNet}}. BenchmarkDotNet runs in process and retains every sample. The methods batch eight calls and BenchmarkDotNet reports one operation at a time. CPU utilization and peak memory are outside the measurement.</p>
+
             </details>
-            <details><summary>Input sizes and fingerprints</summary><ul>{{fixtures}}</ul></details>
+            <details><summary>Input fingerprints</summary><ul>{{fixtures}}</ul></details>
             <details><summary>Exact values</summary>
             <p><a download="measurements.csv" href="data:text/csv;base64,{{csvData}}">Download measurements CSV</a></p>
             <div class="data"><table>

@@ -1,0 +1,49 @@
+name: Benchmark report
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/benchmark-report.yml'
+      - 'benchmarks/YamlLib.SizeBenchmarks/**'
+      - 'src/YamlLib/**'
+      - 'tools/Run-QuickPerformance.ps1'
+      - 'Directory.Build.props'
+      - 'global.json'
+  pull_request:
+    paths:
+      - '.github/workflows/benchmark-report.yml'
+      - 'benchmarks/YamlLib.SizeBenchmarks/**'
+      - 'src/YamlLib/**'
+      - 'tools/Run-QuickPerformance.ps1'
+      - 'Directory.Build.props'
+      - 'global.json'
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: Report / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - name: Run the local report command
+        shell: pwsh
+        run: ./tools/Run-QuickPerformance.ps1 -Runtime 10,11
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quick-performance-${{ matrix.os }}
+          path: artifacts/quick-performance/report.html
+          if-no-files-found: error
