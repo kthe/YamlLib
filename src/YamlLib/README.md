@@ -5,16 +5,14 @@ Use YamlLib to parse, edit, and write YAML, or convert YAML to and from C# model
 ```csharp
 using YamlLib;
 
-var node = YamlNode.Parse("server:
-  port: 8080
-");
+var node = YamlNode.Parse("server:\n  port: 8080\n");
 var yaml = node?.ToYaml();
 
 var serializer = new YamlSerializer();
 var text = serializer.Serialize(new { Name = "example", Port = 8080 });
 ```
 
-Install:
+Install from a NuGet source that contains the package:
 
 ```powershell
 dotnet add package YamlLib --version 1.0.0
