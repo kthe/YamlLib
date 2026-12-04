@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/YamlLib.Benchmarks/YamlLib.Benchmarks.csproj" />
+    <Project Path="benchmarks/YamlLib.SizeBenchmarks/YamlLib.SizeBenchmarks.csproj" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/YamlLib.Demo/YamlLib.Demo.csproj" />

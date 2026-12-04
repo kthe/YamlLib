@@ -25,3 +25,4 @@ artifacts/yaml-test-suite/
 artifacts/yaml-test-suite-results.local.json
 *.nupkg
 *.snupkg
+artifacts/quick-performance/

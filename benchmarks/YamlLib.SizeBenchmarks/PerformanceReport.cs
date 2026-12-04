@@ -1,0 +1,213 @@
+using System.Globalization;
+using System.Net;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+
+internal sealed record RunMetadata(
+    string StartedUtc, string Commit, string SourceState, int[] RuntimeMajors,
+    double BuildSeconds, double ElapsedSeconds, bool IsReference);
+
+internal sealed record InputSize(
+    string Name, int Records, int YamlBytes, int JsonBytes, string YamlSha256, string JsonSha256);
+
+internal sealed record Measurement(
+    string Operation, string Size, string Library, int Runtime, double Mean, double Error, long Allocation);
+
+internal sealed record BenchmarkHost(string Runtime, string Os, string Cpu, string Architecture, string BenchmarkDotNet);
+
+internal static class PerformanceReport
+{
+    internal static readonly string[] Operations = ["Read", "Write"];
+    internal static readonly string[] Sizes = ["Small", "Medium", "Large"];
+    internal static readonly string[] Libraries = ["YamlDotNet", "YamlLib", "System.Text.Json"];
+
+    public static void Generate(string runDirectory, string outputDirectory)
+    {
+        var metadata = JsonSerializer.Deserialize<RunMetadata>(File.ReadAllText(Path.Combine(runDirectory, "run.json")))
+            ?? throw new InvalidDataException("Missing run metadata.");
+        var runtimes = metadata.RuntimeMajors;
+        if (runtimes is not ([10] or [11] or [10, 11]) || (metadata.IsReference && runtimes.Length != 2))
+            throw new InvalidDataException("Unexpected runtime matrix.");
+
+        InputSize[]? inputs = null;
+        var hosts = new List<BenchmarkHost>();
+        var measurements = new List<Measurement>();
+        foreach (var runtime in runtimes)
+        {
+            var directory = Path.Combine(runDirectory, $"net{runtime}");
+            var runtimeInputs = ReadInputs(Path.Combine(directory, "fixtures"));
+            if (inputs is not null && !inputs.SequenceEqual(runtimeInputs))
+                throw new InvalidDataException("The generated inputs differ across runtimes.");
+            inputs = runtimeInputs;
+            ReadMeasurements(directory, runtime, hosts, measurements);
+        }
+
+        // Index only a complete matrix. Missing or duplicate measurements prevent publication.
+        var index = measurements.ToDictionary(row => (row.Operation, row.Size, row.Library, row.Runtime));
+        var ordered = (from operation in Operations
+                       from size in Sizes
+                       from library in Libraries
+                       from runtime in runtimes
+                       select index[(operation, size, library, runtime)]).ToArray();
+        if (ordered.Length != index.Count)
+            throw new InvalidDataException("Unexpected rows in the measurement matrix.");
+
+        var baselines = ordered.Where(row => row.Library == Libraries[0] && row.Runtime == runtimes[0])
+            .ToDictionary(row => (row.Operation, row.Size));
+        if (baselines.Values.Any(row => row.Allocation == 0))
+            throw new InvalidDataException("Missing YamlDotNet baseline allocation.");
+
+        var csv = BuildCsv(ordered);
+        var speed = PerformanceCharts.Draw(inputs!, ordered, baselines, runtimes[0], speed: true);
+        var allocation = PerformanceCharts.Draw(inputs!, ordered, baselines, runtimes[0], speed: false);
+        var html = BuildHtml(metadata, hosts, inputs!, ordered, csv, speed, allocation);
+
+        Directory.CreateDirectory(outputDirectory);
+        if (metadata.IsReference)
+        {
+            Publish(Path.Combine(outputDirectory, "speed.svg"), speed);
+            Publish(Path.Combine(outputDirectory, "allocation.svg"), allocation);
+            Publish(Path.Combine(outputDirectory, "measurements.csv"), csv);
+        }
+        Publish(Path.Combine(outputDirectory, "report.html"), html);
+    }
+
+    private static InputSize[] ReadInputs(string directory)
+    {
+        (int Bytes, int Records)[] expected = [(768, 2), (4096, 16), (262144, 1024)];
+        return Sizes.Select((size, index) =>
+        {
+            var yaml = File.ReadAllBytes(Path.Combine(directory, size + ".yaml"));
+            var json = File.ReadAllBytes(Path.Combine(directory, size + ".json"));
+            if (yaml.Length != expected[index].Bytes || json.Length == 0)
+                throw new InvalidDataException($"Invalid UTF-8 input size for {size}.");
+            return new InputSize(size, expected[index].Records, yaml.Length, json.Length,
+                Convert.ToHexString(SHA256.HashData(yaml)), Convert.ToHexString(SHA256.HashData(json)));
+        }).ToArray();
+    }
+
+    private static void ReadMeasurements(
+        string directory, int runtime, List<BenchmarkHost> hosts, List<Measurement> measurements)
+    {
+        var path = Path.Combine(directory, "results", "SizeBenchmarks-report-full.json");
+        using var export = JsonDocument.Parse(File.ReadAllText(path));
+        var host = export.RootElement.GetProperty("HostEnvironmentInfo");
+        var runtimeName = host.GetProperty("RuntimeVersion").GetString() ?? "";
+        if (!runtimeName.StartsWith($".NET {runtime}.0", StringComparison.Ordinal))
+            throw new InvalidDataException($"Unexpected benchmark runtime: {runtimeName}.");
+        hosts.Add(new BenchmarkHost(runtimeName, HostField("OsVersion"), HostField("ProcessorName"),
+            HostField("Architecture"), HostField("BenchmarkDotNetVersion")));
+
+        string HostField(string field) => host.GetProperty(field).GetString() ?? "Unavailable";
+
+        var results = export.RootElement.GetProperty("Benchmarks");
+        if (results.GetArrayLength() != 18)
+            throw new InvalidDataException($"Expected 18 completed benchmarks on .NET {runtime}.");
+
+        foreach (var result in results.EnumerateArray())
+        {
+            var method = result.GetProperty("Method").GetString() ?? "";
+            var operation = Operations.Single(op => method.StartsWith(op, StringComparison.Ordinal));
+            var library = method[operation.Length..] switch
+            {
+                "YamlLib" => "YamlLib",
+                "YamlDotNet" => "YamlDotNet",
+                "Json" => "System.Text.Json",
+                _ => throw new InvalidDataException($"Unknown benchmark method {method}.")
+            };
+            var size = Sizes.Single(size => result.GetProperty("Parameters").GetString() == $"Size={size}");
+            var stats = result.GetProperty("Statistics");
+            var mean = stats.GetProperty("Mean").GetDouble();
+            var error = stats.GetProperty("ConfidenceInterval").GetProperty("Margin").GetDouble();
+            var bytes = result.GetProperty("Memory").GetProperty("BytesAllocatedPerOperation").GetInt64();
+            if (stats.GetProperty("N").GetInt32() != 5 || !double.IsFinite(mean) || mean <= 0 ||
+                !double.IsFinite(error) || error < 0 || bytes < 0)
+                throw new InvalidDataException($"Incomplete timing or allocation for {method}, {size}, .NET {runtime}.");
+            measurements.Add(new Measurement(operation, size, library, runtime, mean, error, bytes));
+        }
+    }
+
+    private static string BuildCsv(IEnumerable<Measurement> rows)
+    {
+        var csv = new StringBuilder("Operation,Size,Library,Runtime,MeanNanosecondsPerOperation,ConfidenceIntervalHalfWidthNanoseconds,AllocatedBytesPerOperation\n");
+        foreach (var row in rows)
+            csv.Append(CultureInfo.InvariantCulture,
+                $"{row.Operation},{row.Size},{row.Library},.NET {row.Runtime},{row.Mean:R},{row.Error:R},{row.Allocation}\n");
+        return csv.ToString();
+    }
+
+    private static string BuildHtml(RunMetadata run, IEnumerable<BenchmarkHost> hosts, InputSize[] inputs,
+        Measurement[] rows, string csv, string speed, string allocation)
+    {
+        var details = new StringBuilder();
+        foreach (var host in hosts)
+            details.Append($"<li>{Encode(host.Runtime)} · {Encode(host.Cpu)} · {Encode(host.Os)} · {Encode(host.Architecture)} · BenchmarkDotNet {Encode(host.BenchmarkDotNet)}</li>");
+        var values = new StringBuilder();
+        foreach (var row in rows)
+            values.Append(CultureInfo.InvariantCulture,
+                $"<tr><td>{row.Operation} {row.Size.ToLowerInvariant()}</td><td>{row.Library}</td><td>.NET {row.Runtime}</td><td>{row.Mean:R}</td><td>{row.Error:R}</td><td>{row.Allocation}</td></tr>");
+        var fixtures = new StringBuilder();
+        foreach (var input in inputs)
+            fixtures.Append(CultureInfo.InvariantCulture,
+                $"<li><strong>{input.Name}</strong> · {input.Records:N0} records · YAML {input.YamlBytes:N0} B · JSON {input.JsonBytes:N0} B<br>YAML SHA-256 <code>{input.YamlSha256}</code><br>JSON SHA-256 <code>{input.JsonSha256}</code></li>");
+
+        var title = run.IsReference ? "YamlLib performance — repository reference" : "YamlLib performance — local run";
+        var csvData = Convert.ToBase64String(Encoding.UTF8.GetBytes(csv));
+        var yamlDotNet = Encode(typeof(YamlDotNet.Serialization.SerializerBuilder).Assembly.GetName().Version!.ToString());
+        var duration = FormattableString.Invariant($"{run.ElapsedSeconds:F1} s through measurements ({run.BuildSeconds:F1} s for setup/build)");
+        return $$"""
+            <!doctype html>
+            <html lang="en">
+            <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>{{title}}</title>
+            <style>
+            body{font:16px/1.5 system-ui,sans-serif;color:#20314a;background:#fff;margin:0}
+            main{max-width:1120px;padding:24px;margin:auto} h1,h2{line-height:1.2}
+            .chart,.data{overflow:auto} .chart svg{display:block;width:100%;height:auto;min-width:680px}
+            details{margin:1rem 0} summary{cursor:pointer;font-weight:650} table{width:100%;border-collapse:collapse}
+            th,td{padding:7px 10px;border-bottom:1px solid #dfe5ec;text-align:left;white-space:nowrap}
+            td:nth-child(n+4),th:nth-child(n+4){text-align:right;font-variant-numeric:tabular-nums}
+            code{overflow-wrap:anywhere} a{color:#1c548d}
+            </style>
+            </head>
+            <body><main>
+            <h1>{{title}}</h1>
+            <p>{{Encode(run.StartedUtc)}} · {{duration}} · Source <code>{{Encode(run.Commit)}}</code> ({{Encode(run.SourceState)}})</p>
+            <p>Read converts text to objects. Write converts the same objects to text. File I/O is outside the measurement.</p>
+            <div class="chart">{{speed}}</div>
+            <div class="chart">{{allocation}}</div>
+            <details open>
+            <summary>Machine and measurement setup</summary>
+            <ul>{{details}}</ul>
+            <p>YamlDotNet {{yamlDotNet}}. Five measurement iterations per case, targeting 10 ms each, after two warmup iterations. BenchmarkDotNet runs in process with tiered compilation disabled. Every sample is retained. Close timings may vary on repeat runs. Allocation is managed bytes per operation. CPU utilization and peak memory are outside the measurement.</p>
+            <p>The mixed records contain integers, decimals, fractional values, booleans, text and optional values. Before timing, the benchmark checks all three readers and cross-checks both YAML writers against both YAML readers. Both YAML readers receive the same UTF-8 payload after decoding to a string. JSON represents the equivalent values.</p>
+            </details>
+            <details><summary>Input sizes and fingerprints</summary><ul>{{fixtures}}</ul></details>
+            <details><summary>Exact values</summary>
+            <p><a download="measurements.csv" href="data:text/csv;base64,{{csvData}}">Download measurements CSV</a></p>
+            <div class="data"><table>
+            <thead><tr><th>Case</th><th>Library</th><th>Runtime</th><th>Mean (ns/op)</th><th>99.9% interval ± (ns/op)</th><th>Allocated (B/op)</th></tr></thead>
+            <tbody>{{values}}</tbody></table></div></details>
+            </main></body></html>
+            """;
+    }
+
+    private static string Encode(string text) => WebUtility.HtmlEncode(text);
+
+    private static void Publish(string path, string content)
+    {
+        var temporary = path + $".{Guid.NewGuid():N}.tmp";
+        try
+        {
+            File.WriteAllText(temporary, content);
+            File.Move(temporary, path, overwrite: true);
+        }
+        finally
+        {
+            File.Delete(temporary);
+        }
+    }
+}

@@ -1,86 +1,95 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [string]$PythonExe = 'python',
-    [string]$PythonLibraryPath = $env:YAMLLIB_PYTHON_LIBRARY_PATH,
-    [string]$Compare
+    [ValidateSet(10, 11)]
+    [int[]]$Runtime,
+    [string]$OutputDirectory,
+    [switch]$Reference
 )
+
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$runId = 'quick-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
-$run = Join-Path $root "artifacts\$runId"
-New-Item -ItemType Directory -Path $run | Out-Null
-$timer = [Diagnostics.Stopwatch]::StartNew()
-
-function Invoke-Bounded([string]$Executable, [string[]]$ProcessArguments, [string]$LogPath, [switch]$Benchmark) {
-    $remaining = 30000 - [int]$timer.ElapsedMilliseconds
-    if ($remaining -le 0) { throw 'The 30-second budget expired. No completed report was published.' }
-    $start = [Diagnostics.ProcessStartInfo]::new($Executable)
-    $start.WorkingDirectory = $root
-    $start.UseShellExecute = $false
-    $start.CreateNoWindow = $true
-    $start.RedirectStandardOutput = $true
-    $start.RedirectStandardError = $true
-    foreach ($argument in $ProcessArguments) { $start.ArgumentList.Add($argument) }
-    if ($Benchmark) {
-        # Avoid measuring tier-0 -> tier-1 transitions in this short screen.
-        # Both runtime processes receive exactly the same setting.
-        $start.Environment['DOTNET_TieredCompilation'] = '0'
-        $start.Environment['YAMLLIB_SIZE_FIXTURES'] = Join-Path (Split-Path $LogPath) 'fixtures'
-    }
-    $process = [Diagnostics.Process]::new()
-    $process.StartInfo = $start
-    try {
-        if (-not $process.Start()) { throw "Could not start $Executable" }
-        $stdout = $process.StandardOutput.ReadToEndAsync()
-        $stderr = $process.StandardError.ReadToEndAsync()
-        $finished = $process.WaitForExit($remaining)
-        if (-not $finished) {
-            $process.Kill($true)
-            $process.WaitForExit()
-        }
-        $text = $stdout.GetAwaiter().GetResult() + $stderr.GetAwaiter().GetResult()
-        [IO.File]::WriteAllText($LogPath, $text)
-        if (-not $finished) { throw 'The 30-second budget expired. No completed report was published. Logs are retained; first restore or a busy machine can exceed the budget.' }
-        if ($process.ExitCode -ne 0) {
-            Write-Host ($text -split "`n" | Select-Object -Last 15 | Out-String)
-            throw "Process failed ($($process.ExitCode)); see $LogPath"
-        }
-    } finally { $process.Dispose() }
+if ($OutputDirectory) {
+    $OutputDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
+} else {
+    $OutputDirectory = Join-Path $root 'artifacts/quick-performance'
 }
+$timer = [Diagnostics.Stopwatch]::StartNew()
+$startedUtc = [DateTimeOffset]::UtcNow
+$scratch = [IO.Directory]::CreateTempSubdirectory('yamllib-benchmark-').FullName
 
-$previousPythonPath = $env:PYTHONPATH
+Push-Location -LiteralPath $root
 try {
-    if ($PythonLibraryPath) {
-        $env:PYTHONPATH = $PythonLibraryPath
-        if ($previousPythonPath) { $env:PYTHONPATH += [IO.Path]::PathSeparator + $previousPythonPath }
+    $installed = & dotnet --list-runtimes
+    if ($LASTEXITCODE -ne 0) { throw 'Could not list installed .NET runtimes.' }
+    $available = @(10, 11 | Where-Object { $installed -match "^Microsoft\.NETCore\.App $_\.0\." })
+    if (-not $Runtime) { $Runtime = $available }
+    $Runtime = @($Runtime | Sort-Object -Unique)
+    if (-not $Runtime -or @($Runtime | Where-Object { $_ -notin $available }).Count -gt 0) {
+        throw 'Install each requested .NET runtime (10.0 or 11.0) for the architecture of the dotnet command.'
     }
-    Invoke-Bounded $PythonExe @('-c', 'import matplotlib') (Join-Path $run 'python.log')
-    Write-Host 'Building the three-size benchmark...'
-    Invoke-Bounded 'dotnet' @('build', 'benchmarks/YamlLib.SizeBenchmarks/YamlLib.SizeBenchmarks.csproj', '-c', 'Release', '--verbosity', 'quiet', '-p:NuGetAudit=false') (Join-Path $run 'build.log')
-    foreach ($major in @(10, 11)) {
-        $destination = Join-Path $run "net$major"
-        New-Item -ItemType Directory -Path $destination | Out-Null
-        Write-Host "Measuring small / 4 KB / 256 KB on .NET $major..."
-        $dll = Join-Path $root "benchmarks/YamlLib.SizeBenchmarks/bin/Release/net$major.0/YamlLib.SizeBenchmarks.dll"
-        Invoke-Bounded 'dotnet' @($dll, '--filter', '*SizeBenchmarks*', '--artifacts', $destination) (Join-Path $destination 'run.log') -Benchmark
+    if ($Reference -and $Runtime.Count -ne 2) { throw 'The repository reference uses both .NET 10 and .NET 11.' }
+
+    $commit = 'Unavailable'
+    $sourceState = 'Unavailable'
+    if (Get-Command git -ErrorAction SilentlyContinue) {
+        $revision = & git rev-parse --verify HEAD 2>$null
+        if ($LASTEXITCODE -eq 0) {
+            $commit = $revision
+            $changes = & git status --porcelain -- src/YamlLib benchmarks/YamlLib.SizeBenchmarks tools/Run-QuickPerformance.ps1 Directory.Build.props global.json
+            if ($LASTEXITCODE -eq 0) { $sourceState = if ($changes) { 'Modified' } else { 'Clean' } }
+        }
     }
-    $manifest = [ordered]@{
-        run_id = $runId
-        utc = [DateTime]::UtcNow.ToString('O')
-        benchmark_seconds = $timer.Elapsed.TotalSeconds
-        budget_seconds = 30
-        tiered_compilation = $false
-        cpu = [Environment]::GetEnvironmentVariable('PROCESSOR_IDENTIFIER')
-        os = [Runtime.InteropServices.RuntimeInformation]::OSDescription
+
+    $project = 'benchmarks/YamlLib.SizeBenchmarks/YamlLib.SizeBenchmarks.csproj'
+    Write-Host 'Building the benchmark in Release…'
+    & dotnet build $project -c Release --nologo -v quiet
+    if ($LASTEXITCODE -ne 0) { throw 'Benchmark build failed. See the build output above (the repository uses the .NET 11 SDK).' }
+    $buildSeconds = $timer.Elapsed.TotalSeconds
+
+    $previousTiering = $env:DOTNET_TieredCompilation
+    $previousFixtures = $env:YAMLLIB_SIZE_FIXTURES
+    try {
+        $env:DOTNET_TieredCompilation = '0'
+        foreach ($major in $Runtime) {
+            $run = Join-Path $scratch "net$major"
+            [void][IO.Directory]::CreateDirectory($run)
+            $env:YAMLLIB_SIZE_FIXTURES = Join-Path $run 'fixtures'
+            $dll = "benchmarks/YamlLib.SizeBenchmarks/bin/Release/net$major.0/YamlLib.SizeBenchmarks.dll"
+
+            Write-Host "Measuring 18 read/write cases on .NET $major…"
+            $log = Join-Path $run 'benchmark.log'
+            & dotnet exec --roll-forward LatestPatch $dll --filter '*SizeBenchmarks*' --artifacts $run *> $log
+            if ($LASTEXITCODE -ne 0) {
+                Get-Content -LiteralPath $log -Tail 70 | Write-Host
+                throw "BenchmarkDotNet failed on .NET $major. Full log: $log"
+            }
+        }
+    } finally {
+        $env:DOTNET_TieredCompilation = $previousTiering
+        $env:YAMLLIB_SIZE_FIXTURES = $previousFixtures
     }
-    $manifest | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $run 'manifest.json')
-    Write-Host 'Writing the two-chart report...'
-    $reportArgs = @((Join-Path $root 'benchmarks/BenchmarkCharts/write_quick_report.py'), '--run', $run)
-    if ($Compare) { $reportArgs += @('--compare', (Resolve-Path -LiteralPath $Compare).Path) }
-    Invoke-Bounded $PythonExe $reportArgs (Join-Path $run 'report.log')
-    $manifest['total_seconds'] = $timer.Elapsed.TotalSeconds
-    $manifest | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $run 'manifest.json')
-    Write-Host ('Completed 36 measurements and both charts in {0:N2} seconds.' -f $timer.Elapsed.TotalSeconds)
-    Write-Output (Join-Path $root 'docs/performance/latest.md')
-} finally { $env:PYTHONPATH = $previousPythonPath }
+    @{
+        StartedUtc = $startedUtc.ToString('u')
+        Commit = $commit
+        SourceState = $sourceState
+        RuntimeMajors = @($Runtime)
+        BuildSeconds = $buildSeconds
+        ElapsedSeconds = $timer.Elapsed.TotalSeconds
+        IsReference = [bool]$Reference
+    } | ConvertTo-Json | Set-Content -Encoding utf8 -LiteralPath (Join-Path $scratch 'run.json')
+
+    & dotnet exec --roll-forward LatestPatch $dll --render-report $scratch $OutputDirectory
+    if ($LASTEXITCODE -ne 0) { throw "Report generation failed. Benchmark output: $scratch" }
+    Write-Host ('Completed {0} measurements and generated the report in {1:F1} seconds.' -f (18 * $Runtime.Count), $timer.Elapsed.TotalSeconds)
+    # The scratch folder was created by this invocation and contains only its intermediate files.
+    $resolvedScratch = (Resolve-Path -LiteralPath $scratch).Path
+    $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
+    if ([IO.Path]::GetDirectoryName($resolvedScratch) -eq [IO.Path]::TrimEndingDirectorySeparator($tempRoot) -and
+        [IO.Path]::GetFileName($resolvedScratch).StartsWith('yamllib-benchmark-', [StringComparison]::Ordinal)) {
+        Remove-Item -LiteralPath $resolvedScratch -Recurse -Force
+    }
+    Write-Output (Join-Path $OutputDirectory 'report.html')
+} finally {
+    Pop-Location
+}
