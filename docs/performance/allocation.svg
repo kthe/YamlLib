@@ -1,169 +1,295 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1220" viewBox="0 0 1120 1220" role="img" aria-label="Allocated memory · YamlDotNet .NET 10 = 100% · lower is better">
-<rect width="100%" height="100%" fill="white"/>
-<g font-family="Arial, Helvetica, sans-serif" fill="#20314a" font-size="15">
-<text x="1104" y="22" text-anchor="end" font-weight="bold">Allocated / op</text>
-<text x="16" y="50" font-size="17" font-weight="bold">Read small — 2 records · YAML 768 B / JSON 770 B</text>
-<path d="M239.00 65 V200" stroke="#dfe5ec"/>
-<path d="M387.80 65 V200" stroke="#dfe5ec"/>
-<path d="M536.60 65 V200" stroke="#dfe5ec"/>
-<path d="M685.40 65 V200" stroke="#dfe5ec"/>
-<path d="M834.20 65 V200" stroke="#dfe5ec"/>
-<path d="M983.00 65 V200" stroke="#dfe5ec"/>
-<path d="M983.00 65 V200" stroke="#9d6928" stroke-dasharray="5 4"/>
-<text x="16" y="80">YamlDotNet .NET 10</text>
-<rect x="239" y="68" width="744.00" height="14" rx="1" fill="#9d6928"/>
-<text x="1104" y="80" text-anchor="end">35.4 KiB</text>
-<text x="16" y="103">YamlDotNet .NET 11</text>
-<rect x="239" y="91" width="729.11" height="14" rx="1" fill="#d5a35b"/>
-<text x="1104" y="103" text-anchor="end">34.7 KiB</text>
-<text x="16" y="126">YamlLib .NET 10</text>
-<rect x="239" y="114" width="29.57" height="14" rx="1" fill="#1c64b5"/>
-<text x="1104" y="126" text-anchor="end">1.4 KiB</text>
-<text x="16" y="149">YamlLib .NET 11</text>
-<rect x="239" y="137" width="29.57" height="14" rx="1" fill="#70a1d9"/>
-<text x="1104" y="149" text-anchor="end">1.4 KiB</text>
-<text x="16" y="172">System.Text.Json .NET 10</text>
-<rect x="239" y="160" width="39.26" height="14" rx="1" fill="#237b62"/>
-<text x="1104" y="172" text-anchor="end">1.9 KiB</text>
-<text x="16" y="195">System.Text.Json .NET 11</text>
-<rect x="239" y="183" width="39.26" height="14" rx="1" fill="#77ac98"/>
-<text x="1104" y="195" text-anchor="end">1.9 KiB</text>
-<text x="16" y="236" font-size="17" font-weight="bold">Read medium — 16 records · YAML 4,096 B / JSON 4,010 B</text>
-<path d="M239.00 251 V386" stroke="#dfe5ec"/>
-<path d="M387.80 251 V386" stroke="#dfe5ec"/>
-<path d="M536.60 251 V386" stroke="#dfe5ec"/>
-<path d="M685.40 251 V386" stroke="#dfe5ec"/>
-<path d="M834.20 251 V386" stroke="#dfe5ec"/>
-<path d="M983.00 251 V386" stroke="#dfe5ec"/>
-<path d="M983.00 251 V386" stroke="#9d6928" stroke-dasharray="5 4"/>
-<text x="16" y="266">YamlDotNet .NET 10</text>
-<rect x="239" y="254" width="744.00" height="14" rx="1" fill="#9d6928"/>
-<text x="1104" y="266" text-anchor="end">175.6 KiB</text>
-<text x="16" y="289">YamlDotNet .NET 11</text>
-<rect x="239" y="277" width="725.37" height="14" rx="1" fill="#d5a35b"/>
-<text x="1104" y="289" text-anchor="end">171.2 KiB</text>
-<text x="16" y="312">YamlLib .NET 10</text>
-<rect x="239" y="300" width="29.49" height="14" rx="1" fill="#1c64b5"/>
-<text x="1104" y="312" text-anchor="end">7.0 KiB</text>
-<text x="16" y="335">YamlLib .NET 11</text>
-<rect x="239" y="323" width="29.49" height="14" rx="1" fill="#70a1d9"/>
-<text x="1104" y="335" text-anchor="end">7.0 KiB</text>
-<text x="16" y="358">System.Text.Json .NET 10</text>
-<rect x="239" y="346" width="31.44" height="14" rx="1" fill="#237b62"/>
-<text x="1104" y="358" text-anchor="end">7.4 KiB</text>
-<text x="16" y="381">System.Text.Json .NET 11</text>
-<rect x="239" y="369" width="31.44" height="14" rx="1" fill="#77ac98"/>
-<text x="1104" y="381" text-anchor="end">7.4 KiB</text>
-<text x="16" y="422" font-size="17" font-weight="bold">Read large — 1,024 records · YAML 262,144 B / JSON 255,674 B</text>
-<path d="M239.00 437 V572" stroke="#dfe5ec"/>
-<path d="M387.80 437 V572" stroke="#dfe5ec"/>
-<path d="M536.60 437 V572" stroke="#dfe5ec"/>
-<path d="M685.40 437 V572" stroke="#dfe5ec"/>
-<path d="M834.20 437 V572" stroke="#dfe5ec"/>
-<path d="M983.00 437 V572" stroke="#dfe5ec"/>
-<path d="M983.00 437 V572" stroke="#9d6928" stroke-dasharray="5 4"/>
-<text x="16" y="452">YamlDotNet .NET 10</text>
-<rect x="239" y="440" width="744.00" height="14" rx="1" fill="#9d6928"/>
-<text x="1104" y="452" text-anchor="end">10.08 MiB</text>
-<text x="16" y="475">YamlDotNet .NET 11</text>
-<rect x="239" y="463" width="724.95" height="14" rx="1" fill="#d5a35b"/>
-<text x="1104" y="475" text-anchor="end">9.82 MiB</text>
-<text x="16" y="498">YamlLib .NET 10</text>
-<rect x="239" y="486" width="31.01" height="14" rx="1" fill="#1c64b5"/>
-<text x="1104" y="498" text-anchor="end">430.1 KiB</text>
-<text x="16" y="521">YamlLib .NET 11</text>
-<rect x="239" y="509" width="31.01" height="14" rx="1" fill="#70a1d9"/>
-<text x="1104" y="521" text-anchor="end">430.1 KiB</text>
-<text x="16" y="544">System.Text.Json .NET 10</text>
-<rect x="239" y="532" width="31.05" height="14" rx="1" fill="#237b62"/>
-<text x="1104" y="544" text-anchor="end">430.6 KiB</text>
-<text x="16" y="567">System.Text.Json .NET 11</text>
-<rect x="239" y="555" width="31.05" height="14" rx="1" fill="#77ac98"/>
-<text x="1104" y="567" text-anchor="end">430.6 KiB</text>
-<text x="16" y="608" font-size="17" font-weight="bold">Write small — 2 records · YAML 768 B / JSON 770 B</text>
-<path d="M239.00 623 V758" stroke="#dfe5ec"/>
-<path d="M387.80 623 V758" stroke="#dfe5ec"/>
-<path d="M536.60 623 V758" stroke="#dfe5ec"/>
-<path d="M685.40 623 V758" stroke="#dfe5ec"/>
-<path d="M834.20 623 V758" stroke="#dfe5ec"/>
-<path d="M983.00 623 V758" stroke="#dfe5ec"/>
-<path d="M983.00 623 V758" stroke="#9d6928" stroke-dasharray="5 4"/>
-<text x="16" y="638">YamlDotNet .NET 10</text>
-<rect x="239" y="626" width="744.00" height="14" rx="1" fill="#9d6928"/>
-<text x="1104" y="638" text-anchor="end">24.0 KiB</text>
-<text x="16" y="661">YamlDotNet .NET 11</text>
-<rect x="239" y="649" width="739.89" height="14" rx="1" fill="#d5a35b"/>
-<text x="1104" y="661" text-anchor="end">23.9 KiB</text>
-<text x="16" y="684">YamlLib .NET 10</text>
-<rect x="239" y="672" width="50.57" height="14" rx="1" fill="#1c64b5"/>
-<text x="1104" y="684" text-anchor="end">1.6 KiB</text>
-<text x="16" y="707">YamlLib .NET 11</text>
-<rect x="239" y="695" width="50.57" height="14" rx="1" fill="#70a1d9"/>
-<text x="1104" y="707" text-anchor="end">1.6 KiB</text>
-<text x="16" y="730">System.Text.Json .NET 10</text>
-<rect x="239" y="718" width="56.86" height="14" rx="1" fill="#237b62"/>
-<text x="1104" y="730" text-anchor="end">1.8 KiB</text>
-<text x="16" y="753">System.Text.Json .NET 11</text>
-<rect x="239" y="741" width="56.86" height="14" rx="1" fill="#77ac98"/>
-<text x="1104" y="753" text-anchor="end">1.8 KiB</text>
-<text x="16" y="794" font-size="17" font-weight="bold">Write medium — 16 records · YAML 4,096 B / JSON 4,010 B</text>
-<path d="M239.00 809 V944" stroke="#dfe5ec"/>
-<path d="M387.80 809 V944" stroke="#dfe5ec"/>
-<path d="M536.60 809 V944" stroke="#dfe5ec"/>
-<path d="M685.40 809 V944" stroke="#dfe5ec"/>
-<path d="M834.20 809 V944" stroke="#dfe5ec"/>
-<path d="M983.00 809 V944" stroke="#dfe5ec"/>
-<path d="M983.00 809 V944" stroke="#9d6928" stroke-dasharray="5 4"/>
-<text x="16" y="824">YamlDotNet .NET 10</text>
-<rect x="239" y="812" width="744.00" height="14" rx="1" fill="#9d6928"/>
-<text x="1104" y="824" text-anchor="end">96.2 KiB</text>
-<text x="16" y="847">YamlDotNet .NET 11</text>
-<rect x="239" y="835" width="741.28" height="14" rx="1" fill="#d5a35b"/>
-<text x="1104" y="847" text-anchor="end">95.8 KiB</text>
-<text x="16" y="870">YamlLib .NET 10</text>
-<rect x="239" y="858" width="66.60" height="14" rx="1" fill="#1c64b5"/>
-<text x="1104" y="870" text-anchor="end">8.6 KiB</text>
-<text x="16" y="893">YamlLib .NET 11</text>
-<rect x="239" y="881" width="66.60" height="14" rx="1" fill="#70a1d9"/>
-<text x="1104" y="893" text-anchor="end">8.6 KiB</text>
-<text x="16" y="916">System.Text.Json .NET 10</text>
-<rect x="239" y="904" width="63.15" height="14" rx="1" fill="#237b62"/>
-<text x="1104" y="916" text-anchor="end">8.2 KiB</text>
-<text x="16" y="939">System.Text.Json .NET 11</text>
-<rect x="239" y="927" width="63.15" height="14" rx="1" fill="#77ac98"/>
-<text x="1104" y="939" text-anchor="end">8.2 KiB</text>
-<text x="16" y="980" font-size="17" font-weight="bold">Write large — 1,024 records · YAML 262,144 B / JSON 255,674 B</text>
-<path d="M239.00 995 V1130" stroke="#dfe5ec"/>
-<path d="M387.80 995 V1130" stroke="#dfe5ec"/>
-<path d="M536.60 995 V1130" stroke="#dfe5ec"/>
-<path d="M685.40 995 V1130" stroke="#dfe5ec"/>
-<path d="M834.20 995 V1130" stroke="#dfe5ec"/>
-<path d="M983.00 995 V1130" stroke="#dfe5ec"/>
-<path d="M983.00 995 V1130" stroke="#9d6928" stroke-dasharray="5 4"/>
-<text x="16" y="1010">YamlDotNet .NET 10</text>
-<rect x="239" y="998" width="744.00" height="14" rx="1" fill="#9d6928"/>
-<text x="1104" y="1010" text-anchor="end">4.74 MiB</text>
-<text x="16" y="1033">YamlDotNet .NET 11</text>
-<rect x="239" y="1021" width="741.52" height="14" rx="1" fill="#d5a35b"/>
-<text x="1104" y="1033" text-anchor="end">4.73 MiB</text>
-<text x="16" y="1056">YamlLib .NET 10</text>
-<rect x="239" y="1044" width="84.03" height="14" rx="1" fill="#1c64b5"/>
-<text x="1104" y="1056" text-anchor="end">548.3 KiB</text>
-<text x="16" y="1079">YamlLib .NET 11</text>
-<rect x="239" y="1067" width="84.04" height="14" rx="1" fill="#70a1d9"/>
-<text x="1104" y="1079" text-anchor="end">548.4 KiB</text>
-<text x="16" y="1102">System.Text.Json .NET 10</text>
-<rect x="239" y="1090" width="76.67" height="14" rx="1" fill="#237b62"/>
-<text x="1104" y="1102" text-anchor="end">500.3 KiB</text>
-<text x="16" y="1125">System.Text.Json .NET 11</text>
-<rect x="239" y="1113" width="76.68" height="14" rx="1" fill="#77ac98"/>
-<text x="1104" y="1125" text-anchor="end">500.4 KiB</text>
-<path d="M239 1152 H983" stroke="#becad8"/>
-<text x="239.00" y="1174" text-anchor="middle" font-size="13">0%</text>
-<text x="387.80" y="1174" text-anchor="middle" font-size="13">20%</text>
-<text x="536.60" y="1174" text-anchor="middle" font-size="13">40%</text>
-<text x="685.40" y="1174" text-anchor="middle" font-size="13">60%</text>
-<text x="834.20" y="1174" text-anchor="middle" font-size="13">80%</text>
-<text x="983.00" y="1174" text-anchor="middle" font-size="13">100%</text>
-<text x="239" y="1201">Allocated memory · YamlDotNet .NET 10 = 100% · lower is better</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1216" height="1102" viewBox="0 0 1216 1102" role="img" aria-label="Allocated memory · YamlDotNet .NET 10 = 100% · lower is better">
+<title>Allocated memory · YamlDotNet .NET 10 = 100% · lower is better</title>
+<rect width="100%" height="100%" fill="#f3f6fa"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#20314a" font-size="13">
+<text x="16" y="27" font-size="21" font-weight="bold">Managed allocation comparison</text>
+<text x="16" y="52" font-size="14">Allocated memory · YamlDotNet .NET 10 = 100% · lower is better · values show allocated / op</text>
+<rect x="16" y="82" width="584" height="324" rx="12" fill="white" stroke="#dce4ef"/>
+<text x="30" y="107" font-size="16" font-weight="bold">READ · SMALL</text>
+<text x="30" y="127" fill="#52647b">2 records · YAML 768 B · JSON 770 B</text>
+<text x="584" y="127" text-anchor="end" font-weight="bold">Allocated / op</text>
+<path d="M271.00 142 V369" stroke="#dfe5ec"/>
+<path d="M314.00 142 V369" stroke="#dfe5ec"/>
+<path d="M357.00 142 V369" stroke="#dfe5ec"/>
+<path d="M400.00 142 V369" stroke="#dfe5ec"/>
+<path d="M443.00 142 V369" stroke="#dfe5ec"/>
+<path d="M486.00 142 V369" stroke="#dfe5ec"/>
+<path d="M486.00 142 V369" stroke="#9d6928" stroke-dasharray="5 4"/>
+<text class="row-label" x="30" y="157">YamlDotNet .NET 10</text>
+<rect class="bar" x="271" y="145" width="215.00" height="14" rx="3" fill="#9d6928"/>
+<text class="row-value" x="584" y="157" text-anchor="end">35.4 KiB</text>
+<text class="row-label" x="30" y="180">YamlDotNet .NET 11</text>
+<rect class="bar" x="271" y="168" width="210.69" height="14" rx="3" fill="#d5a35b"/>
+<text class="row-value" x="584" y="180" text-anchor="end">34.7 KiB</text>
+<text class="row-label" x="30" y="203">YamlLib .NET 10</text>
+<rect class="bar" x="271" y="191" width="8.54" height="14" rx="3" fill="#1c64b5"/>
+<text class="row-value" x="584" y="203" text-anchor="end">1.4 KiB</text>
+<text class="row-label" x="30" y="226">YamlLib .NET 11</text>
+<rect class="bar" x="271" y="214" width="8.54" height="14" rx="3" fill="#70a1d9"/>
+<text class="row-value" x="584" y="226" text-anchor="end">1.4 KiB</text>
+<text class="row-label" x="30" y="249">YamlLib (generated) .NET 10</text>
+<rect class="bar" x="271" y="237" width="8.54" height="14" rx="3" fill="#6541a5"/>
+<text class="row-value" x="584" y="249" text-anchor="end">1.4 KiB</text>
+<text class="row-label" x="30" y="272">YamlLib (generated) .NET 11</text>
+<rect class="bar" x="271" y="260" width="8.54" height="14" rx="3" fill="#a48ac9"/>
+<text class="row-value" x="584" y="272" text-anchor="end">1.4 KiB</text>
+<text class="row-label" x="30" y="295">System.Text.Json .NET 10</text>
+<rect class="bar" x="271" y="283" width="11.35" height="14" rx="3" fill="#237b62"/>
+<text class="row-value" x="584" y="295" text-anchor="end">1.9 KiB</text>
+<text class="row-label" x="30" y="318">System.Text.Json .NET 11</text>
+<rect class="bar" x="271" y="306" width="11.35" height="14" rx="3" fill="#77ac98"/>
+<text class="row-value" x="584" y="318" text-anchor="end">1.9 KiB</text>
+<text class="row-label" x="30" y="341">System.Text.Json (generated) .NET 10</text>
+<rect class="bar" x="271" y="329" width="11.35" height="14" rx="3" fill="#0b4b3b"/>
+<text class="row-value" x="584" y="341" text-anchor="end">1.9 KiB</text>
+<text class="row-label" x="30" y="364">System.Text.Json (generated) .NET 11</text>
+<rect class="bar" x="271" y="352" width="11.35" height="14" rx="3" fill="#4f8d79"/>
+<text class="row-value" x="584" y="364" text-anchor="end">1.9 KiB</text>
+<path d="M271 375 H486" stroke="#becad8"/>
+<text x="271.00" y="397" text-anchor="middle" font-size="13">0%</text>
+<text x="314.00" y="397" text-anchor="middle" font-size="13">20%</text>
+<text x="357.00" y="397" text-anchor="middle" font-size="13">40%</text>
+<text x="400.00" y="397" text-anchor="middle" font-size="13">60%</text>
+<text x="443.00" y="397" text-anchor="middle" font-size="13">80%</text>
+<text x="486.00" y="397" text-anchor="middle" font-size="13">100%</text>
+<rect x="616" y="82" width="584" height="324" rx="12" fill="white" stroke="#dce4ef"/>
+<text x="630" y="107" font-size="16" font-weight="bold">WRITE · SMALL</text>
+<text x="630" y="127" fill="#52647b">2 records · YAML 768 B · JSON 770 B</text>
+<text x="1184" y="127" text-anchor="end" font-weight="bold">Allocated / op</text>
+<path d="M871.00 142 V369" stroke="#dfe5ec"/>
+<path d="M914.00 142 V369" stroke="#dfe5ec"/>
+<path d="M957.00 142 V369" stroke="#dfe5ec"/>
+<path d="M1000.00 142 V369" stroke="#dfe5ec"/>
+<path d="M1043.00 142 V369" stroke="#dfe5ec"/>
+<path d="M1086.00 142 V369" stroke="#dfe5ec"/>
+<path d="M1086.00 142 V369" stroke="#9d6928" stroke-dasharray="5 4"/>
+<text class="row-label" x="630" y="157">YamlDotNet .NET 10</text>
+<rect class="bar" x="871" y="145" width="215.00" height="14" rx="3" fill="#9d6928"/>
+<text class="row-value" x="1184" y="157" text-anchor="end">24.0 KiB</text>
+<text class="row-label" x="630" y="180">YamlDotNet .NET 11</text>
+<rect class="bar" x="871" y="168" width="213.81" height="14" rx="3" fill="#d5a35b"/>
+<text class="row-value" x="1184" y="180" text-anchor="end">23.9 KiB</text>
+<text class="row-label" x="630" y="203">YamlLib .NET 10</text>
+<rect class="bar" x="871" y="191" width="14.61" height="14" rx="3" fill="#1c64b5"/>
+<text class="row-value" x="1184" y="203" text-anchor="end">1.6 KiB</text>
+<text class="row-label" x="630" y="226">YamlLib .NET 11</text>
+<rect class="bar" x="871" y="214" width="14.61" height="14" rx="3" fill="#70a1d9"/>
+<text class="row-value" x="1184" y="226" text-anchor="end">1.6 KiB</text>
+<text class="row-label" x="630" y="249">YamlLib (generated) .NET 10</text>
+<rect class="bar" x="871" y="237" width="14.61" height="14" rx="3" fill="#6541a5"/>
+<text class="row-value" x="1184" y="249" text-anchor="end">1.6 KiB</text>
+<text class="row-label" x="630" y="272">YamlLib (generated) .NET 11</text>
+<rect class="bar" x="871" y="260" width="14.61" height="14" rx="3" fill="#a48ac9"/>
+<text class="row-value" x="1184" y="272" text-anchor="end">1.6 KiB</text>
+<text class="row-label" x="630" y="295">System.Text.Json .NET 10</text>
+<rect class="bar" x="871" y="283" width="16.43" height="14" rx="3" fill="#237b62"/>
+<text class="row-value" x="1184" y="295" text-anchor="end">1.8 KiB</text>
+<text class="row-label" x="630" y="318">System.Text.Json .NET 11</text>
+<rect class="bar" x="871" y="306" width="16.43" height="14" rx="3" fill="#77ac98"/>
+<text class="row-value" x="1184" y="318" text-anchor="end">1.8 KiB</text>
+<text class="row-label" x="630" y="341">System.Text.Json (generated) .NET 10</text>
+<rect class="bar" x="871" y="329" width="13.70" height="14" rx="3" fill="#0b4b3b"/>
+<text class="row-value" x="1184" y="341" text-anchor="end">1.5 KiB</text>
+<text class="row-label" x="630" y="364">System.Text.Json (generated) .NET 11</text>
+<rect class="bar" x="871" y="352" width="13.70" height="14" rx="3" fill="#4f8d79"/>
+<text class="row-value" x="1184" y="364" text-anchor="end">1.5 KiB</text>
+<path d="M871 375 H1086" stroke="#becad8"/>
+<text x="871.00" y="397" text-anchor="middle" font-size="13">0%</text>
+<text x="914.00" y="397" text-anchor="middle" font-size="13">20%</text>
+<text x="957.00" y="397" text-anchor="middle" font-size="13">40%</text>
+<text x="1000.00" y="397" text-anchor="middle" font-size="13">60%</text>
+<text x="1043.00" y="397" text-anchor="middle" font-size="13">80%</text>
+<text x="1086.00" y="397" text-anchor="middle" font-size="13">100%</text>
+<rect x="16" y="422" width="584" height="324" rx="12" fill="white" stroke="#dce4ef"/>
+<text x="30" y="447" font-size="16" font-weight="bold">READ · MEDIUM</text>
+<text x="30" y="467" fill="#52647b">16 records · YAML 4,096 B · JSON 4,010 B</text>
+<text x="584" y="467" text-anchor="end" font-weight="bold">Allocated / op</text>
+<path d="M271.00 482 V709" stroke="#dfe5ec"/>
+<path d="M314.00 482 V709" stroke="#dfe5ec"/>
+<path d="M357.00 482 V709" stroke="#dfe5ec"/>
+<path d="M400.00 482 V709" stroke="#dfe5ec"/>
+<path d="M443.00 482 V709" stroke="#dfe5ec"/>
+<path d="M486.00 482 V709" stroke="#dfe5ec"/>
+<path d="M486.00 482 V709" stroke="#9d6928" stroke-dasharray="5 4"/>
+<text class="row-label" x="30" y="497">YamlDotNet .NET 10</text>
+<rect class="bar" x="271" y="485" width="215.00" height="14" rx="3" fill="#9d6928"/>
+<text class="row-value" x="584" y="497" text-anchor="end">175.6 KiB</text>
+<text class="row-label" x="30" y="520">YamlDotNet .NET 11</text>
+<rect class="bar" x="271" y="508" width="209.64" height="14" rx="3" fill="#d5a35b"/>
+<text class="row-value" x="584" y="520" text-anchor="end">171.2 KiB</text>
+<text class="row-label" x="30" y="543">YamlLib .NET 10</text>
+<rect class="bar" x="271" y="531" width="8.52" height="14" rx="3" fill="#1c64b5"/>
+<text class="row-value" x="584" y="543" text-anchor="end">7.0 KiB</text>
+<text class="row-label" x="30" y="566">YamlLib .NET 11</text>
+<rect class="bar" x="271" y="554" width="8.52" height="14" rx="3" fill="#70a1d9"/>
+<text class="row-value" x="584" y="566" text-anchor="end">7.0 KiB</text>
+<text class="row-label" x="30" y="589">YamlLib (generated) .NET 10</text>
+<rect class="bar" x="271" y="577" width="8.52" height="14" rx="3" fill="#6541a5"/>
+<text class="row-value" x="584" y="589" text-anchor="end">7.0 KiB</text>
+<text class="row-label" x="30" y="612">YamlLib (generated) .NET 11</text>
+<rect class="bar" x="271" y="600" width="8.52" height="14" rx="3" fill="#a48ac9"/>
+<text class="row-value" x="584" y="612" text-anchor="end">7.0 KiB</text>
+<text class="row-label" x="30" y="635">System.Text.Json .NET 10</text>
+<rect class="bar" x="271" y="623" width="9.09" height="14" rx="3" fill="#237b62"/>
+<text class="row-value" x="584" y="635" text-anchor="end">7.4 KiB</text>
+<text class="row-label" x="30" y="658">System.Text.Json .NET 11</text>
+<rect class="bar" x="271" y="646" width="9.09" height="14" rx="3" fill="#77ac98"/>
+<text class="row-value" x="584" y="658" text-anchor="end">7.4 KiB</text>
+<text class="row-label" x="30" y="681">System.Text.Json (generated) .NET 10</text>
+<rect class="bar" x="271" y="669" width="9.09" height="14" rx="3" fill="#0b4b3b"/>
+<text class="row-value" x="584" y="681" text-anchor="end">7.4 KiB</text>
+<text class="row-label" x="30" y="704">System.Text.Json (generated) .NET 11</text>
+<rect class="bar" x="271" y="692" width="9.09" height="14" rx="3" fill="#4f8d79"/>
+<text class="row-value" x="584" y="704" text-anchor="end">7.4 KiB</text>
+<path d="M271 715 H486" stroke="#becad8"/>
+<text x="271.00" y="737" text-anchor="middle" font-size="13">0%</text>
+<text x="314.00" y="737" text-anchor="middle" font-size="13">20%</text>
+<text x="357.00" y="737" text-anchor="middle" font-size="13">40%</text>
+<text x="400.00" y="737" text-anchor="middle" font-size="13">60%</text>
+<text x="443.00" y="737" text-anchor="middle" font-size="13">80%</text>
+<text x="486.00" y="737" text-anchor="middle" font-size="13">100%</text>
+<rect x="616" y="422" width="584" height="324" rx="12" fill="white" stroke="#dce4ef"/>
+<text x="630" y="447" font-size="16" font-weight="bold">WRITE · MEDIUM</text>
+<text x="630" y="467" fill="#52647b">16 records · YAML 4,096 B · JSON 4,010 B</text>
+<text x="1184" y="467" text-anchor="end" font-weight="bold">Allocated / op</text>
+<path d="M871.00 482 V709" stroke="#dfe5ec"/>
+<path d="M914.00 482 V709" stroke="#dfe5ec"/>
+<path d="M957.00 482 V709" stroke="#dfe5ec"/>
+<path d="M1000.00 482 V709" stroke="#dfe5ec"/>
+<path d="M1043.00 482 V709" stroke="#dfe5ec"/>
+<path d="M1086.00 482 V709" stroke="#dfe5ec"/>
+<path d="M1086.00 482 V709" stroke="#9d6928" stroke-dasharray="5 4"/>
+<text class="row-label" x="630" y="497">YamlDotNet .NET 10</text>
+<rect class="bar" x="871" y="485" width="215.00" height="14" rx="3" fill="#9d6928"/>
+<text class="row-value" x="1184" y="497" text-anchor="end">96.1 KiB</text>
+<text class="row-label" x="630" y="520">YamlDotNet .NET 11</text>
+<rect class="bar" x="871" y="508" width="214.38" height="14" rx="3" fill="#d5a35b"/>
+<text class="row-value" x="1184" y="520" text-anchor="end">95.8 KiB</text>
+<text class="row-label" x="630" y="543">YamlLib .NET 10</text>
+<rect class="bar" x="871" y="531" width="19.26" height="14" rx="3" fill="#1c64b5"/>
+<text class="row-value" x="1184" y="543" text-anchor="end">8.6 KiB</text>
+<text class="row-label" x="630" y="566">YamlLib .NET 11</text>
+<rect class="bar" x="871" y="554" width="19.26" height="14" rx="3" fill="#70a1d9"/>
+<text class="row-value" x="1184" y="566" text-anchor="end">8.6 KiB</text>
+<text class="row-label" x="630" y="589">YamlLib (generated) .NET 10</text>
+<rect class="bar" x="871" y="577" width="19.26" height="14" rx="3" fill="#6541a5"/>
+<text class="row-value" x="1184" y="589" text-anchor="end">8.6 KiB</text>
+<text class="row-label" x="630" y="612">YamlLib (generated) .NET 11</text>
+<rect class="bar" x="871" y="600" width="19.26" height="14" rx="3" fill="#a48ac9"/>
+<text class="row-value" x="1184" y="612" text-anchor="end">8.6 KiB</text>
+<text class="row-label" x="630" y="635">System.Text.Json .NET 10</text>
+<rect class="bar" x="871" y="623" width="18.26" height="14" rx="3" fill="#237b62"/>
+<text class="row-value" x="1184" y="635" text-anchor="end">8.2 KiB</text>
+<text class="row-label" x="630" y="658">System.Text.Json .NET 11</text>
+<rect class="bar" x="871" y="646" width="18.26" height="14" rx="3" fill="#77ac98"/>
+<text class="row-value" x="1184" y="658" text-anchor="end">8.2 KiB</text>
+<text class="row-label" x="630" y="681">System.Text.Json (generated) .NET 10</text>
+<rect class="bar" x="871" y="669" width="17.58" height="14" rx="3" fill="#0b4b3b"/>
+<text class="row-value" x="1184" y="681" text-anchor="end">7.9 KiB</text>
+<text class="row-label" x="630" y="704">System.Text.Json (generated) .NET 11</text>
+<rect class="bar" x="871" y="692" width="17.58" height="14" rx="3" fill="#4f8d79"/>
+<text class="row-value" x="1184" y="704" text-anchor="end">7.9 KiB</text>
+<path d="M871 715 H1086" stroke="#becad8"/>
+<text x="871.00" y="737" text-anchor="middle" font-size="13">0%</text>
+<text x="914.00" y="737" text-anchor="middle" font-size="13">20%</text>
+<text x="957.00" y="737" text-anchor="middle" font-size="13">40%</text>
+<text x="1000.00" y="737" text-anchor="middle" font-size="13">60%</text>
+<text x="1043.00" y="737" text-anchor="middle" font-size="13">80%</text>
+<text x="1086.00" y="737" text-anchor="middle" font-size="13">100%</text>
+<rect x="16" y="762" width="584" height="324" rx="12" fill="white" stroke="#dce4ef"/>
+<text x="30" y="787" font-size="16" font-weight="bold">READ · LARGE</text>
+<text x="30" y="807" fill="#52647b">1,024 records · YAML 262,144 B · JSON 255,674 B</text>
+<text x="584" y="807" text-anchor="end" font-weight="bold">Allocated / op</text>
+<path d="M271.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M314.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M357.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M400.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M443.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M486.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M486.00 822 V1049" stroke="#9d6928" stroke-dasharray="5 4"/>
+<text class="row-label" x="30" y="837">YamlDotNet .NET 10</text>
+<rect class="bar" x="271" y="825" width="215.00" height="14" rx="3" fill="#9d6928"/>
+<text class="row-value" x="584" y="837" text-anchor="end">10.08 MiB</text>
+<text class="row-label" x="30" y="860">YamlDotNet .NET 11</text>
+<rect class="bar" x="271" y="848" width="209.49" height="14" rx="3" fill="#d5a35b"/>
+<text class="row-value" x="584" y="860" text-anchor="end">9.82 MiB</text>
+<text class="row-label" x="30" y="883">YamlLib .NET 10</text>
+<rect class="bar" x="271" y="871" width="8.97" height="14" rx="3" fill="#1c64b5"/>
+<text class="row-value" x="584" y="883" text-anchor="end">430.3 KiB</text>
+<text class="row-label" x="30" y="906">YamlLib .NET 11</text>
+<rect class="bar" x="271" y="894" width="8.97" height="14" rx="3" fill="#70a1d9"/>
+<text class="row-value" x="584" y="906" text-anchor="end">430.3 KiB</text>
+<text class="row-label" x="30" y="929">YamlLib (generated) .NET 10</text>
+<rect class="bar" x="271" y="917" width="8.96" height="14" rx="3" fill="#6541a5"/>
+<text class="row-value" x="584" y="929" text-anchor="end">430.1 KiB</text>
+<text class="row-label" x="30" y="952">YamlLib (generated) .NET 11</text>
+<rect class="bar" x="271" y="940" width="8.96" height="14" rx="3" fill="#a48ac9"/>
+<text class="row-value" x="584" y="952" text-anchor="end">430.1 KiB</text>
+<text class="row-label" x="30" y="975">System.Text.Json .NET 10</text>
+<rect class="bar" x="271" y="963" width="8.97" height="14" rx="3" fill="#237b62"/>
+<text class="row-value" x="584" y="975" text-anchor="end">430.6 KiB</text>
+<text class="row-label" x="30" y="998">System.Text.Json .NET 11</text>
+<rect class="bar" x="271" y="986" width="8.97" height="14" rx="3" fill="#77ac98"/>
+<text class="row-value" x="584" y="998" text-anchor="end">430.6 KiB</text>
+<text class="row-label" x="30" y="1021">System.Text.Json (generated) .NET 10</text>
+<rect class="bar" x="271" y="1009" width="8.97" height="14" rx="3" fill="#0b4b3b"/>
+<text class="row-value" x="584" y="1021" text-anchor="end">430.6 KiB</text>
+<text class="row-label" x="30" y="1044">System.Text.Json (generated) .NET 11</text>
+<rect class="bar" x="271" y="1032" width="8.97" height="14" rx="3" fill="#4f8d79"/>
+<text class="row-value" x="584" y="1044" text-anchor="end">430.6 KiB</text>
+<path d="M271 1055 H486" stroke="#becad8"/>
+<text x="271.00" y="1077" text-anchor="middle" font-size="13">0%</text>
+<text x="314.00" y="1077" text-anchor="middle" font-size="13">20%</text>
+<text x="357.00" y="1077" text-anchor="middle" font-size="13">40%</text>
+<text x="400.00" y="1077" text-anchor="middle" font-size="13">60%</text>
+<text x="443.00" y="1077" text-anchor="middle" font-size="13">80%</text>
+<text x="486.00" y="1077" text-anchor="middle" font-size="13">100%</text>
+<rect x="616" y="762" width="584" height="324" rx="12" fill="white" stroke="#dce4ef"/>
+<text x="630" y="787" font-size="16" font-weight="bold">WRITE · LARGE</text>
+<text x="630" y="807" fill="#52647b">1,024 records · YAML 262,144 B · JSON 255,674 B</text>
+<text x="1184" y="807" text-anchor="end" font-weight="bold">Allocated / op</text>
+<path d="M871.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M914.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M957.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M1000.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M1043.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M1086.00 822 V1049" stroke="#dfe5ec"/>
+<path d="M1086.00 822 V1049" stroke="#9d6928" stroke-dasharray="5 4"/>
+<text class="row-label" x="630" y="837">YamlDotNet .NET 10</text>
+<rect class="bar" x="871" y="825" width="215.00" height="14" rx="3" fill="#9d6928"/>
+<text class="row-value" x="1184" y="837" text-anchor="end">4.74 MiB</text>
+<text class="row-label" x="630" y="860">YamlDotNet .NET 11</text>
+<rect class="bar" x="871" y="848" width="214.30" height="14" rx="3" fill="#d5a35b"/>
+<text class="row-value" x="1184" y="860" text-anchor="end">4.72 MiB</text>
+<text class="row-label" x="630" y="883">YamlLib .NET 10</text>
+<rect class="bar" x="871" y="871" width="24.36" height="14" rx="3" fill="#1c64b5"/>
+<text class="row-value" x="1184" y="883" text-anchor="end">549.8 KiB</text>
+<text class="row-label" x="630" y="906">YamlLib .NET 11</text>
+<rect class="bar" x="871" y="894" width="24.30" height="14" rx="3" fill="#70a1d9"/>
+<text class="row-value" x="1184" y="906" text-anchor="end">548.5 KiB</text>
+<text class="row-label" x="630" y="929">YamlLib (generated) .NET 10</text>
+<rect class="bar" x="871" y="917" width="24.30" height="14" rx="3" fill="#6541a5"/>
+<text class="row-value" x="1184" y="929" text-anchor="end">548.4 KiB</text>
+<text class="row-label" x="630" y="952">YamlLib (generated) .NET 11</text>
+<rect class="bar" x="871" y="940" width="24.30" height="14" rx="3" fill="#a48ac9"/>
+<text class="row-value" x="1184" y="952" text-anchor="end">548.4 KiB</text>
+<text class="row-label" x="630" y="975">System.Text.Json .NET 10</text>
+<rect class="bar" x="871" y="963" width="22.21" height="14" rx="3" fill="#237b62"/>
+<text class="row-value" x="1184" y="975" text-anchor="end">501.3 KiB</text>
+<text class="row-label" x="630" y="998">System.Text.Json .NET 11</text>
+<rect class="bar" x="871" y="986" width="22.21" height="14" rx="3" fill="#77ac98"/>
+<text class="row-value" x="1184" y="998" text-anchor="end">501.4 KiB</text>
+<text class="row-label" x="630" y="1021">System.Text.Json (generated) .NET 10</text>
+<rect class="bar" x="871" y="1009" width="22.16" height="14" rx="3" fill="#0b4b3b"/>
+<text class="row-value" x="1184" y="1021" text-anchor="end">500.1 KiB</text>
+<text class="row-label" x="630" y="1044">System.Text.Json (generated) .NET 11</text>
+<rect class="bar" x="871" y="1032" width="22.16" height="14" rx="3" fill="#4f8d79"/>
+<text class="row-value" x="1184" y="1044" text-anchor="end">500.1 KiB</text>
+<path d="M871 1055 H1086" stroke="#becad8"/>
+<text x="871.00" y="1077" text-anchor="middle" font-size="13">0%</text>
+<text x="914.00" y="1077" text-anchor="middle" font-size="13">20%</text>
+<text x="957.00" y="1077" text-anchor="middle" font-size="13">40%</text>
+<text x="1000.00" y="1077" text-anchor="middle" font-size="13">60%</text>
+<text x="1043.00" y="1077" text-anchor="middle" font-size="13">80%</text>
+<text x="1086.00" y="1077" text-anchor="middle" font-size="13">100%</text>
 </g></svg>

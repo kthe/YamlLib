@@ -34,7 +34,10 @@ public sealed class YamlFlattenerTests
     [InlineData("---\n")]
     [InlineData("{}")]
     [InlineData("null")]
-    public void AcceptsEmptyDocuments(string text) => Assert.Empty(Read(text));
+    public void AcceptsEmptyDocuments(string text)
+    {
+        Assert.Empty(Read(text));
+    }
 
     [Fact]
     public void PreservesNullVersusQuotedNullAndEmptyStrings()
@@ -79,8 +82,10 @@ public sealed class YamlFlattenerTests
     [InlineData("- not\n- a mapping")]
     [InlineData("a scalar")]
     [InlineData("a: [unterminated")]
-    public void RejectsInvalidOrUnsupportedConfiguration(string text) =>
+    public void RejectsInvalidOrUnsupportedConfiguration(string text)
+    {
         Assert.Throws<FormatException>(() => Read(text));
+    }
 
     [Theory]
     [InlineData(64, true)]
@@ -120,7 +125,7 @@ public sealed class YamlFlattenerTests
         Assert.Contains("maximum length of 8", exception.Message, StringComparison.Ordinal);
     }
 
-    private static IDictionary<string, string?> Read(string text)
+    private static Dictionary<string, string?> Read(string text)
     {
         using var reader = new StringReader(text);
         return YamlFlattener.Flatten(reader);

@@ -44,6 +44,9 @@ type YamlLib.YamlMapping
   Property: Int32 Count
   Property: System.Collections.Generic.IEnumerable`1[YamlLib.YamlNode] Keys
   Property: YamlLib.YamlNode Item [System.String]
+type YamlLib.YamlMemberContract
+  Constructor: Void .ctor(System.String, System.Type, System.Action`2[System.Object,System.Object], System.String)
+  Constructor: Void .ctor(System.String, System.Type, System.Action`2[System.Object,System.Object], System.String, YamlLib.YamlScalarMemberSetter)
 type YamlLib.YamlNode
   Method: System.Collections.Generic.IReadOnlyList`1[YamlLib.YamlNode] ParseAll(System.String, Int32, Int32)
   Method: System.Collections.Generic.IReadOnlyList`1[YamlLib.YamlNode] ParseAll(System.String, Int32, Int32, Int32)
@@ -93,6 +96,11 @@ type YamlLib.YamlScalar
   Property: Boolean IsNull
   Property: System.String Value
   Property: YamlLib.YamlScalarStyle Style
+type YamlLib.YamlScalarMemberSetter
+  Constructor: Void .ctor(System.Object, IntPtr)
+  Method: Boolean EndInvoke(System.IAsyncResult)
+  Method: Boolean Invoke(System.Object, System.ReadOnlySpan`1[System.Char], Boolean)
+  Method: System.IAsyncResult BeginInvoke(System.Object, System.ReadOnlySpan`1[System.Char], Boolean, System.AsyncCallback, System.Object)
 type YamlLib.YamlScalarResolver
   Field: System.String NullTag
   Field: System.String StringTag
@@ -135,6 +143,10 @@ type YamlLib.YamlSequence
   Property: Boolean IsReadOnly
   Property: Int32 Count
   Property: YamlLib.YamlNode Item [Int32]
+type YamlLib.YamlSerializableAttribute
+  Constructor: Void .ctor(System.Type)
+  Method: System.Type get_Type()
+  Property: System.Type Type
 type YamlLib.YamlSerializer
   Constructor: Void .ctor()
   Constructor: Void .ctor(YamlLib.YamlSerializerOptions)
@@ -152,11 +164,14 @@ type YamlLib.YamlSerializer
   Method: Void WriteFile[T](System.String, T)
   Method: YamlLib.YamlSerializerOptions get_Options()
   Property: YamlLib.YamlSerializerOptions Options
+type YamlLib.YamlSerializerContext
+  Method: YamlLib.YamlTypeContract GetTypeInfo(System.Type)
 type YamlLib.YamlSerializerOptions
   Constructor: Void .ctor()
   Method: Boolean get_IgnoreUnknownProperties()
   Method: Boolean get_OmitNullValues()
   Method: Boolean get_PropertyNameCaseInsensitive()
+  Method: Boolean get_RequireGeneratedTypes()
   Method: Int32 get_MaxAliasCount()
   Method: Int32 get_MaxDepth()
   Method: Int32 get_MaxInputLength()
@@ -168,15 +183,26 @@ type YamlLib.YamlSerializerOptions
   Method: Void set_OmitNullValues(Boolean)
   Method: Void set_PropertyNameCaseInsensitive(Boolean)
   Method: Void set_PropertyNamingPolicy(System.Text.Json.JsonNamingPolicy)
+  Method: Void set_RequireGeneratedTypes(Boolean)
+  Method: Void set_TypeInfoResolver(YamlLib.YamlSerializerContext)
+  Method: YamlLib.YamlSerializerContext get_TypeInfoResolver()
   Method: YamlLib.YamlSerializerOptions get_Default()
   Property: Boolean IgnoreUnknownProperties
   Property: Boolean OmitNullValues
   Property: Boolean PropertyNameCaseInsensitive
+  Property: Boolean RequireGeneratedTypes
   Property: Int32 MaxAliasCount
   Property: Int32 MaxDepth
   Property: Int32 MaxInputLength
   Property: System.Text.Json.JsonNamingPolicy PropertyNamingPolicy
+  Property: YamlLib.YamlSerializerContext TypeInfoResolver
   Property: YamlLib.YamlSerializerOptions Default
+type YamlLib.YamlTypeContract
+  Method: Boolean TryParseDecimal(System.ReadOnlySpan`1[System.Char], System.Decimal ByRef)
+  Method: Void WriteValue(YamlLib.YamlSerializer, YamlLib.YamlWriter, System.Object, System.Type, Int32)
+  Method: YamlLib.YamlTypeContract Collection(System.Type, System.Type, System.Func`1[System.Object], System.Action`2[System.Object,System.Object], System.Func`2[System.Object,System.Object])
+  Method: YamlLib.YamlTypeContract Dictionary(System.Type, System.Type, System.Type, System.Func`1[System.Object], System.Func`4[System.Object,System.Object,System.Object,System.Boolean], System.Func`2[System.Object,System.Object], System.Func`2[System.Object,System.Object])
+  Method: YamlLib.YamlTypeContract Object(System.Type, System.Func`1[System.Object], YamlLib.YamlMemberContract[], System.Action`5[YamlLib.YamlSerializer,YamlLib.YamlWriter,System.Object,System.Int32,System.Collections.Generic.IReadOnlyList`1[System.String]])
 type YamlLib.YamlWriter
   Constructor: Void .ctor()
   Constructor: Void .ctor(System.IO.TextWriter)
