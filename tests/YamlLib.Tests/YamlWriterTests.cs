@@ -17,6 +17,8 @@ public sealed class YamlWriterTests
     [InlineData(" padded", "' padded'")]
     [InlineData("it's", "it's")]
     [InlineData("trailing\t", "'trailing\t'")]
+    [InlineData(":", "':'")]
+    [InlineData("::", "'::'")]
     [InlineData("bell\a", "\"bell\\a\"")]
     public void QuotesScalarsOnlyWhenNeeded(string value, string expected)
     {

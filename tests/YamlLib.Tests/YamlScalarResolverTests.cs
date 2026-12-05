@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace YamlLib.Tests;
 
 public sealed class YamlScalarResolverTests
@@ -33,5 +35,31 @@ public sealed class YamlScalarResolverTests
         Assert.Equal("true", quoted.GetValue());
         Assert.Equal(YamlScalarStyle.Plain, plain.Style);
         Assert.Equal(YamlScalarStyle.DoubleQuoted, quoted.Style);
+    }
+
+    /// <summary>Numeric conversion and output remain invariant under a comma-decimal current culture.</summary>
+    [Fact]
+    public void NumericParsingAndWritingIgnoreCurrentCulture()
+    {
+        var previousCulture = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("fr-FR");
+            Assert.True(YamlScalarResolver.TryParseDouble("12.5", out var number));
+            Assert.Equal(12.5, number);
+            Assert.False(YamlScalarResolver.TryParseDouble("12,5", out _));
+
+            var serializer = new YamlSerializer();
+            Assert.Equal(12.5m, serializer.Deserialize<decimal>("12.5"));
+            Assert.Equal("12.5\n", serializer.Serialize(12.5m));
+
+            using var writer = new YamlWriter();
+            writer.WriteNumberValue(12.5);
+            Assert.Equal("12.5\n", writer.ToString());
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previousCulture;
+        }
     }
 }
