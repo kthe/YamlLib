@@ -1,8 +1,8 @@
 # YamlLib
 
-Read and write YAML as C# objects, edit documents, or process parser events.
-YamlLib offers runtime and source-generated serialization with configurable
-resource limits.
+YamlLib is a high-performance .NET YAML library for reading and writing C#
+objects, editing documents, and processing parser events. It offers runtime
+and source-generated serialization with configurable resource limits.
 
 [![Build and tests](https://github.com/kthe/YamlLib/actions/workflows/ci.yml/badge.svg)](https://github.com/kthe/YamlLib/actions/workflows/ci.yml)
 [![Benchmark report](https://github.com/kthe/YamlLib/actions/workflows/benchmark-report.yml/badge.svg)](https://github.com/kthe/YamlLib/actions/workflows/benchmark-report.yml)
@@ -19,13 +19,11 @@ resource limits.
 
 ## Get started
 
-Once YamlLib is published to your NuGet source:
+Install YamlLib from NuGet:
 
 ```sh
 dotnet add package YamlLib
 ```
-
-Before publication, [build a local package](#build-and-contribute).
 
 ```csharp
 using System;
@@ -75,8 +73,7 @@ Windows x64 Ryzen 5 5600X machine on 2026-12-05 using .NET 10.0.15 and
 11.0.0, with five measured iterations per case and a modified worktree. Some
 confidence intervals are wide.
 
-[Results and methodology](docs/performance.md) ·
-[Run the comparison on Windows, Linux, or macOS](docs/performance.md)
+[Results and methodology](docs/performance.md)
 
 ## Source-generated serialization
 
@@ -114,9 +111,6 @@ the `YAMLGEN001` diagnostic. Generation avoids runtime contract discovery, but
 does not guarantee faster steady-state operations. Native AOT and trimming
 compatibility are not guaranteed.
 
-When referencing the library project rather than the NuGet package, also
-reference the generator project as an analyzer, as in the
-[benchmark project](benchmarks/YamlLib.SizeBenchmarks/YamlLib.SizeBenchmarks.csproj).
 See [source-generation performance notes](docs/performance.md#interpreting-source-generation).
 
 ## Limits and compatibility
@@ -134,18 +128,5 @@ original formatting, tags, anchors, aliases, or complex mapping keys. The
 
 For YAML app settings with `Microsoft.Extensions.Configuration`, use
 [`YamlLib.Configuration`](https://github.com/kthe/YamlLib.Configuration).
-
-## Build and contribute
-
-Developing the repository requires the .NET 11 SDK. To build a local package
-before publication:
-
-```sh
-dotnet pack src/YamlLib/YamlLib.csproj -c Release -o artifacts/packages
-```
-
-Add `artifacts/packages` as a NuGet source, keeping your usual source for
-dependencies. The [performance guide](docs/performance.md) covers benchmark
-reproduction; [AGENTS.md](AGENTS.md) describes contribution checks.
 
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Report an issue](https://github.com/kthe/YamlLib/issues)

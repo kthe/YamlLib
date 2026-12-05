@@ -1,8 +1,8 @@
 # YamlLib
 
-Read and write YAML as C# objects, edit documents, or process parser events.
-YamlLib offers runtime and source-generated serialization with configurable
-resource limits.
+YamlLib is a high-performance .NET YAML library for reading and writing C#
+objects, editing documents, and processing parser events. It offers runtime
+and source-generated serialization with configurable resource limits.
 
 **Targets:** .NET Standard 2.0 and 2.1, .NET 10, and .NET 11.
 
@@ -16,13 +16,11 @@ resource limits.
 
 ## Get started
 
-Once YamlLib is published to your NuGet source:
+Install YamlLib from NuGet:
 
 ```sh
 dotnet add package YamlLib
 ```
-
-Before publication, see the [local package instructions](https://github.com/kthe/YamlLib#build-and-contribute).
 
 ```csharp
 using System;
