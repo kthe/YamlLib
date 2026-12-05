@@ -30,9 +30,13 @@ using System;
 using YamlLib;
 
 var serializer = new YamlSerializer();
-var service = serializer.Deserialize<Service>("name: Orders")
-    ?? throw new InvalidOperationException("Service is missing.");
-var yaml = serializer.Serialize(service);
+
+// Read YAML
+var service = serializer.Deserialize<Service>("name: Orders");
+Console.WriteLine(service?.Name);
+
+// Write YAML
+var yaml = serializer.Serialize(new Service { Name = "Orders" });
 Console.WriteLine(yaml);
 
 public sealed class Service
