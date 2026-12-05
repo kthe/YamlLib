@@ -1,20 +1,6 @@
 # YamlLib performance
 
-Use the same commands in a terminal on Windows, Linux, or macOS.
-
-```powershell
-git clone https://github.com/kthe/YamlLib.git
-cd YamlLib
-pwsh -File tools/Run-QuickPerformance.ps1
-```
-
-Open `artifacts/quick-performance/report.html` in a browser. The workload and measurement method are explained above the charts. The report is self-contained and can be shared as a single file. It includes the machine, .NET versions, Git commit, input hashes, both charts, and exact values with a CSV download.
-
-Use **PowerShell 7** and the **.NET 11 SDK** for the build. The command measures whichever of the .NET 10 and 11 runtimes are installed. Install the .NET 10 runtime alongside the SDK to include both. To select a single runtime, run `./tools/Run-QuickPerformance.ps1 -Runtime 11` from PowerShell. The runner targets about 30 seconds with packages already restored. The first restore and slower machines may take longer.
-
-GitHub Actions runs the report on all three platforms and attaches the resulting HTML for each machine. [Benchmark report workflow](https://github.com/kthe/YamlLib/actions/workflows/benchmark-report.yml)
-
-## Repository reference
+## Reference results
 
 The charts below include runtime and source-generated YamlLib and were generated on the machine listed in the [reference report](performance/report.html). Download that HTML file to open the full report in your browser. The [exact CSV](performance/measurements.csv) is also checked in. Your local measurements will reflect your hardware, runtime patches, and system load.
 
@@ -120,12 +106,22 @@ generated converters and property access paths inside its hot serialization
 pipeline. Its generated write improvement is not automatically transferable to a
 YAML implementation that shares parser and writer engines between both modes.
 
-If source generation must become a YamlLib performance feature, measure first-use
-metadata cost separately, then design a direct generated reader/writer path that
-bypasses the shared `YamlTypeInfo`/object-reader dispatch. Validate cold start,
-steady state, safety behavior, allocations, and all target frameworks before
-changing the public claim. A real Native AOT or trimming claim additionally
-requires publish-and-run validation.
+## Run the comparison yourself
+
+On Windows, Linux, or macOS, use **PowerShell 7** and the **.NET 11 SDK**:
+
+```powershell
+git clone https://github.com/kthe/YamlLib.git
+cd YamlLib
+pwsh -File tools/Run-QuickPerformance.ps1
+```
+
+Open `artifacts/quick-performance/report.html` in a browser. The self-contained
+report includes the machine, .NET versions, input hashes, charts, and exact
+values. It measures the installed .NET 10 and 11 runtimes; install the .NET 10
+runtime alongside the SDK to include both. To select one runtime, use
+`./tools/Run-QuickPerformance.ps1 -Runtime 11`. The runner targets about 30
+seconds once packages are restored; slower machines may take longer.
 
 For a fast correctness-only check without timing, run:
 
@@ -134,5 +130,3 @@ dotnet run --project benchmarks/YamlLib.SizeBenchmarks -c Release -f net11.0 -- 
 ```
 
 The quick job uses two warmups and five measured iterations per case with tiered compilation disabled. It checks that all values round trip before measuring. Serializer contracts are warmed; this measures steady-state operations, not compilation cost, first-use latency, or Native AOT. Use the confidence intervals in the report to interpret close timings. A run with one runtime uses YamlDotNet on that runtime as its reference.
-
-To regenerate the reference assets on a maintainer machine with both runtimes, run `./tools/Run-QuickPerformance.ps1 -Reference -OutputDirectory docs/performance` from PowerShell.

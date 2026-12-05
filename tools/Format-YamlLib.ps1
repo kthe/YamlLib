@@ -13,6 +13,13 @@ try {
             throw "Cannot apply formatting fixes to a solution that does not build."
         }
     }
+    # dotnet format loads Debug workspaces, including the generator analyzer.
+    $generator = Join-Path $root "src\YamlLib.SourceGeneration\YamlLib.SourceGeneration.csproj"
+    & dotnet build $generator -c Debug --no-restore
+    if ($LASTEXITCODE -ne 0) {
+        throw "Cannot format without the Debug source generator."
+    }
+
     foreach ($entry in $solution.SelectNodes("//Project")) {
         $project = $entry.GetAttribute("Path")
         $properties = & dotnet msbuild $project -nologo "-getProperty:TargetFramework,TargetFrameworks"
