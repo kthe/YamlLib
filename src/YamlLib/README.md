@@ -30,17 +30,14 @@ using System;
 using YamlLib;
 
 var serializer = new YamlSerializer();
-var settings = serializer.Deserialize<ServiceSettings>("name: Orders API\nport: 8080\n")
-    ?? throw new InvalidOperationException("The YAML document has no service settings.");
-
-settings.Port = 9090;
-var yaml = serializer.Serialize(settings);
+var service = serializer.Deserialize<Service>("name: Orders")
+    ?? throw new InvalidOperationException("Service is missing.");
+var yaml = serializer.Serialize(service);
 Console.WriteLine(yaml);
 
-public sealed class ServiceSettings
+public sealed class Service
 {
     public string Name { get; set; } = "";
-    public int Port { get; set; }
 }
 ```
 
