@@ -1,10 +1,14 @@
 # YamlLib
 
-YamlLib is a high-performance YAML library for .NET and an alternative to
-YamlDotNet. It combines C# object serialization, optional source generation,
+YamlLib is a YAML library for .NET. It combines C# object serialization,
+document and event parsing, optional source generation,
 and configurable safety limits.
 
-**Targets:** .NET Standard 2.0 and 2.1, .NET 10, and .NET 11.
+**Included library assets:** .NET 10, .NET 11, .NET Standard 2.0 and 2.1.
+**Tested runtimes:** .NET 10 and .NET 11.
+
+NuGet search badges also show [computed compatibility](https://learn.microsoft.com/nuget/consume-packages/finding-and-choosing-packages#determine-supported-frameworks)
+with older frameworks; those are not additional packaged or tested targets.
 
 ## Key features
 
@@ -60,6 +64,10 @@ source-generated**, **YamlDotNet**, and **System.Text.Json runtime and
 source-generated**. Each chart compares small, medium, and large inputs on
 .NET 10 and .NET 11.
 
+In this warmed workload, YamlLib's read/write times and managed allocations are
+closer to System.Text.Json than to YamlDotNet. This describes these measured
+models, not JSON compatibility or a universal performance guarantee.
+
 **Speed:** longer bars are better. **Managed allocations:** shorter bars are
 better. Each case uses YamlDotNet on .NET 10 as its reference.
 
@@ -75,8 +83,12 @@ not a universal ranking.
 The YAML and JSON inputs contain the same model values, but the formats do
 different work. Measurements are warmed, exclude file I/O, and come from one
 Windows x64 Ryzen 5 5600X machine on 2026-12-05 using .NET 10.0.15 and
-11.0.0, with five measured iterations per case and a modified worktree. Some
+11.0.0, with five measured iterations per case and a clean source checkout. Some
 confidence intervals are wide.
+
+Reference versions: **YamlLib 1.0.1 source checkout** (not a NuGet package run),
+**YamlDotNet 18.1.0**, **System.Text.Json 10.0.15 / 11.0.0** (runtime and
+generated), **BenchmarkDotNet 0.16.0-preview.2**, and **.NET SDK 11.0.100**.
 
 [Results, methodology, and reproduction](https://github.com/kthe/YamlLib/blob/main/docs/performance.md)
 
@@ -130,19 +142,42 @@ compatibility are not guaranteed.
 For untrusted data, configure input length, nesting, and alias limits, and cap
 encoded bytes before decoding. Typed deserialization rejects recursive aliases.
 
-- The document writer emits block-style YAML and does not preserve comments,
-  original formatting, tags, anchors, aliases, or complex mapping keys.
+- Writing creates fresh block-style YAML from the document's values; it is not
+  a source-format-preserving edit. Comments, original spacing and quoting, tags,
+  and anchor/alias notation are not re-emitted.
+- Nested mappings and sequences **as values** are supported. A *complex mapping
+  key* is a sequence or mapping used **as a key**, such as `? [x, y]`.
+  These key nodes can exist in the parsed tree, but the current document writer
+  accepts only scalar keys and throws `NotSupportedException` when writing a
+  complex key; it does not silently drop the key.
 - Source generation supports a subset of model shapes and reports unsupported
   shapes with `YAMLGEN001`. Native AOT and trimming compatibility are not
   guaranteed.
 - The .NET Standard assets do not directly bind `Int128`, `UInt128`, `Half`,
   `DateOnly`, or `TimeOnly`.
 
-## Related package
+YamlDotNet's [representation model](https://github.com/aaubry/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlMappingNode.cs)
+supports node-valued keys, including complex keys. The charts compare typed
+serialization on the stated workload, not document-writer feature equivalence
+or API interchangeability.
 
-For YAML app settings with `Microsoft.Extensions.Configuration`, use
-[`YamlLib.Configuration`](https://github.com/kthe/YamlLib.Configuration).
-The companion package is not yet published on NuGet.org.
+## YAML application configuration
+
+Use **YamlLib.Configuration** to load `appsettings.yaml`, environment-specific
+YAML files, or custom `.yaml`/`.yml` files into `IConfiguration` in ASP.NET Core
+and other .NET applications. It adds `AddYamlFile` and `AddYamlAppSettings`,
+supports reload-on-change, and preserves configuration-provider precedence.
+
+```shell
+dotnet add package YamlLib.Configuration --version 1.0.0
+```
+
+[Download from NuGet](https://www.nuget.org/packages/YamlLib.Configuration/1.0.0) ·
+[Configuration examples](https://github.com/kthe/YamlLib.Configuration#use-yaml-configuration) ·
+[Source repository](https://github.com/kthe/YamlLib.Configuration)
+
+Use YamlLib itself for typed model serialization, source generation, and YAML
+document editing; the Configuration package is the file-provider integration.
 
 ## Feedback
 

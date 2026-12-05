@@ -103,3 +103,7 @@ unrelated work already present in the worktree.
   automated publication unless explicitly requested.
 - Release automation stays manual and non-publishing unless a separately
   reviewed change enables NuGet publication.
+- Build release candidates only from `main`. Configure the `release`
+  environment outside workflow code to allow only the `main` branch, no tag
+  deployment rules, and no administrator bypass. Verify the expected source
+  commit and workflow identity before trusting an attested candidate.
