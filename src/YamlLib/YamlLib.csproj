@@ -8,7 +8,7 @@
     <Title>YamlLib</Title>
     <PackageTags>yaml;parser;serializer;configuration</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Initial 1.0.0 stable release. See the repository changelog.</PackageReleaseNotes>
+    <PackageReleaseNotes>Updated versioned benchmark reports, comparison scope, and Configuration package links. No runtime API or serialization behavior changes. See the repository changelog.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -21,7 +21,7 @@
   <Target Name="PreparePackageReadme" BeforeTargets="_GetPackageFiles">
     <PropertyGroup>
       <_PackageReadme>$([MSBuild]::Escape($([System.IO.File]::ReadAllText($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', 'README.md'))))))</_PackageReadme>
-      <_PackageReadme>$(_PackageReadme.Replace('../../docs/performance/', 'https://raw.githubusercontent.com/kthe/YamlLib/main/docs/performance/'))</_PackageReadme>
+      <_PackageReadme>$(_PackageReadme.Replace('../../docs/performance/', 'https://raw.githubusercontent.com/kthe/YamlLib/v$(PackageVersion)/docs/performance/'))</_PackageReadme>
     </PropertyGroup>
     <MakeDir Directories="$(BaseIntermediateOutputPath)package-readme" />
     <WriteLinesToFile File="$(BaseIntermediateOutputPath)package-readme\README.md" Lines="$(_PackageReadme)" Overwrite="true" WriteOnlyWhenDifferent="true" Encoding="UTF-8" />

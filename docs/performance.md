@@ -27,6 +27,21 @@ operation. The charts above show all 60 cases. The
 fingerprints, and unrounded values; the [CSV](performance/measurements.csv)
 contains the unrounded measurements.
 
+| Component | Reference version |
+| --- | --- |
+| YamlLib runtime and source-generated | 1.0.0 source checkout; revision `1a14eb9b1e31ec8cc072a1bbbca840230464e9a8`, modified |
+| YamlDotNet | 18.1.0 |
+| System.Text.Json runtime and source-generated | 10.0.15 on .NET 10; 11.0.0 on .NET 11, supplied by the shared framework |
+| BenchmarkDotNet | 0.16.0-preview.2 |
+| .NET SDK | 11.0.100 |
+
+The reference measures source-built YamlLib, not the published NuGet package.
+YamlDotNet's assembly compatibility version, `18.0.0.0`, is not its package
+version. New runs capture actual assembly informational versions alongside the
+fixtures and include concise versions in both charts and full versions in the
+HTML report. Rendering historical raw results without this metadata requires a
+new benchmark run; the renderer does not substitute its own installed versions.
+
 **What looks good:** for these inputs, YamlLib uses substantially less time and
 managed memory than YamlDotNet. For large writes, generated System.Text.Json
 also has a lower mean than its runtime path on both runtimes in this snapshot.
@@ -84,6 +99,28 @@ reader must preserve all values, every YAML reader must accept every YAML
 writer's output, and generated/runtime output must be identical for YamlLib and
 System.Text.Json. This prevents measuring a reflection fallback or a different
 workload as source generation.
+
+### Allocation and comparison scope
+
+Allocation is the cumulative managed bytes created during one read or write,
+including temporary parser objects and the returned model or string. It is not
+retained memory, peak memory, or input size. For the 4,096-byte YAML input with
+16 records, the reference reports 179,815 B/op (175.6 KiB) for YamlDotNet on
+.NET 10 and 7,128 B/op for runtime and generated YamlLib. The chart divides bytes
+by 1,024 for KiB; the eight-call batch is already normalized by BenchmarkDotNet.
+
+The YAML fixture is produced by YamlDotNet, then given unchanged to all three
+YAML readers. Serializer construction, contract warmup, fixture creation, and
+value verification are outside timing. YamlDotNet uses reused camel-case
+serializer/deserializer builders, with write aliases disabled; reads use its
+standard runtime deserializer. This does not compare a generated or statically
+configured YamlDotNet path.
+
+The workload deliberately includes escaped, non-ASCII, multiline strings and
+several numeric types. It is a fair comparison of these configured APIs on these
+inputs, not a complete comparison of either library's features or all YAML
+documents. Plain scalars, aliases, other model shapes, cold start, other
+platforms, and longer isolated runs would need separate measurements.
 
 ## Interpreting source generation
 

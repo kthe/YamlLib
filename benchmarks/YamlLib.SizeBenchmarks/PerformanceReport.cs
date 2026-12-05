@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Net;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -16,10 +17,62 @@ internal sealed record InputSize(
 internal sealed record Measurement(
     string Operation, string Size, string Library, int Runtime, double Mean, double Error, long Allocation);
 
-internal sealed record BenchmarkHost(string Runtime, string Os, string Cpu, string Architecture, string BenchmarkDotNet);
+/// <summary>Records the actual assembly informational versions loaded by a benchmark host.</summary>
+/// <param name="YamlLib">The source-built YAML library version, including source revision.</param>
+/// <param name="YamlDotNet">The YamlDotNet informational version.</param>
+/// <param name="SystemTextJson">The shared-framework JSON library informational version.</param>
+/// <param name="BenchmarkDotNet">The benchmark runner informational version.</param>
+internal sealed record BenchmarkVersions(
+    string YamlLib,
+    string YamlDotNet,
+    string SystemTextJson,
+    string BenchmarkDotNet);
+
+internal sealed record BenchmarkHost(
+    string Runtime, string Os, string Cpu, string Architecture, string BenchmarkDotNet,
+    string Sdk, BenchmarkVersions Versions);
 
 internal static class PerformanceReport
 {
+    /// <summary>Captures loaded library versions outside the measured operations.</summary>
+    /// <param name="fixtureDirectory">The directory containing this runtime's input fixtures.</param>
+    public static void WriteVersions(string fixtureDirectory)
+    {
+        var versions = new BenchmarkVersions(
+            InformationalVersion(typeof(YamlSerializer).Assembly),
+            InformationalVersion(typeof(YamlDotNet.Serialization.SerializerBuilder).Assembly),
+            InformationalVersion(typeof(JsonSerializer).Assembly),
+            InformationalVersion(typeof(BenchmarkDotNet.Configs.ManualConfig).Assembly));
+        var json = JsonSerializer.Serialize(versions);
+        var path = Path.Combine(fixtureDirectory, "versions.json");
+        File.WriteAllText(path, json);
+    }
+
+    /// <summary>Gets the package/build version rather than the assembly's compatibility version.</summary>
+    /// <param name="assembly">The assembly actually loaded for the measurement.</param>
+    /// <returns>The informational version, including any source revision.</returns>
+    /// <exception cref="InvalidOperationException">The assembly has no informational version.</exception>
+    private static string InformationalVersion(Assembly assembly)
+    {
+        var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+            ?? throw new InvalidOperationException($"Missing informational version for {assembly.FullName}.");
+        return version;
+    }
+
+    /// <summary>Builds a compact chart legend from captured host metadata.</summary>
+    /// <param name="host">The host and dependency versions belonging to the measured runtime.</param>
+    /// <returns>The runtime, library, benchmark runner, and SDK version labels.</returns>
+    internal static string VersionLegend(BenchmarkHost host)
+    {
+        var runtime = host.Runtime.Split('(')[0].Trim();
+        var versions = host.Versions;
+        var legend = $"{runtime}: YamlLib {versions.YamlLib.Split('+')[0]} (source); "
+            + $"YamlDotNet {versions.YamlDotNet.Split('+')[0]}; "
+            + $"System.Text.Json {versions.SystemTextJson.Split('+')[0]}; "
+            + $"BenchmarkDotNet {versions.BenchmarkDotNet.Split('+')[0]}; SDK {host.Sdk}";
+        return legend;
+    }
+
     internal static readonly string[] Operations = ["Read", "Write"];
     internal static readonly string[] Sizes = ["Small", "Medium", "Large"];
     internal static readonly string[] Libraries =
@@ -84,8 +137,8 @@ internal static class PerformanceReport
         }
 
         var csv = BuildCsv(ordered);
-        var speed = PerformanceCharts.Draw(inputs!, ordered, baselines, runtimes[0], speed: true);
-        var allocation = PerformanceCharts.Draw(inputs!, ordered, baselines, runtimes[0], speed: false);
+        var speed = PerformanceCharts.Draw(inputs!, ordered, baselines, runtimes[0], hosts, speed: true);
+        var allocation = PerformanceCharts.Draw(inputs!, ordered, baselines, runtimes[0], hosts, speed: false);
         var html = BuildHtml(metadata, hosts, inputs!, ordered, csv, speed, allocation);
 
         Directory.CreateDirectory(outputDirectory);
@@ -127,8 +180,24 @@ internal static class PerformanceReport
             throw new InvalidDataException($"Unexpected benchmark runtime: {runtimeName}.");
         }
 
-        hosts.Add(new BenchmarkHost(runtimeName, HostField("OsVersion"), HostField("ProcessorName"),
-            HostField("Architecture"), HostField("BenchmarkDotNetVersion")));
+        var versionsPath = Path.Combine(directory, "fixtures", "versions.json");
+        var versions = JsonSerializer.Deserialize<BenchmarkVersions>(File.ReadAllText(versionsPath))
+            ?? throw new InvalidDataException($"Missing captured library versions: {versionsPath}. Rerun the benchmark.");
+        // Missing fields must not produce an apparently complete provenance legend.
+        if (new[] { versions.YamlLib, versions.YamlDotNet, versions.SystemTextJson, versions.BenchmarkDotNet }
+            .Any(string.IsNullOrWhiteSpace))
+        {
+            throw new InvalidDataException($"Incomplete captured library versions: {versionsPath}. Rerun the benchmark.");
+        }
+
+        hosts.Add(new BenchmarkHost(
+            runtimeName,
+            HostField("OsVersion"),
+            HostField("ProcessorName"),
+            HostField("Architecture"),
+            HostField("BenchmarkDotNetVersion"),
+            HostField("DotNetCliVersion"),
+            versions));
 
         string HostField(string field) => host.GetProperty(field).GetString() ?? "Unavailable";
 
@@ -185,6 +254,9 @@ internal static class PerformanceReport
         foreach (var host in hosts)
         {
             details.Append($"<li>{Encode(host.Runtime)} · {Encode(host.Cpu)} · {Encode(host.Os)} · {Encode(host.Architecture)} · BenchmarkDotNet {Encode(host.BenchmarkDotNet)}</li>");
+            details.Append($"<li>{Encode(VersionLegend(host))}</li>");
+            var versions = JsonSerializer.Serialize(host.Versions);
+            details.Append($"<li>Full assembly informational versions: <code>{Encode(versions)}</code></li>");
         }
 
         var values = new StringBuilder();
@@ -205,7 +277,6 @@ internal static class PerformanceReport
 
         var title = run.IsReference ? "YamlLib performance — repository reference" : "YamlLib performance — local run";
         var csvData = Convert.ToBase64String(Encoding.UTF8.GetBytes(csv));
-        var yamlDotNet = Encode(typeof(YamlDotNet.Serialization.SerializerBuilder).Assembly.GetName().Version!.ToString());
         var duration = FormattableString.Invariant($"{run.ElapsedSeconds:F1} s through measurements ({run.BuildSeconds:F1} s for setup/build)");
         return $$"""
             <!doctype html>
@@ -243,7 +314,7 @@ internal static class PerformanceReport
             <details open>
             <summary>Machine and BenchmarkDotNet settings</summary>
             <ul>{{details}}</ul>
-            <p>YamlDotNet {{yamlDotNet}}. BenchmarkDotNet runs in process and retains every sample. The methods batch eight calls and BenchmarkDotNet reports one operation at a time. CPU utilization and peak memory are outside the measurement.</p>
+            <p>Library versions are captured from each measured host, not the machine rendering this report. YamlLib is built from the source checkout identified above, not restored from a published package. BenchmarkDotNet runs in process and retains every sample. The methods batch eight calls and BenchmarkDotNet reports one operation at a time. CPU utilization and peak memory are outside the measurement.</p>
 
             </details>
             <details><summary>Input fingerprints</summary><ul>{{fixtures}}</ul></details>

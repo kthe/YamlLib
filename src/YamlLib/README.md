@@ -60,6 +60,10 @@ source-generated**, **YamlDotNet**, and **System.Text.Json runtime and
 source-generated**. Each chart compares small, medium, and large inputs on
 .NET 10 and .NET 11.
 
+In this warmed workload, YamlLib's read/write times and managed allocations are
+closer to System.Text.Json than to YamlDotNet. This describes these measured
+models, not JSON compatibility or a universal performance guarantee.
+
 **Speed:** longer bars are better. **Managed allocations:** shorter bars are
 better. Each case uses YamlDotNet on .NET 10 as its reference.
 
@@ -77,6 +81,10 @@ different work. Measurements are warmed, exclude file I/O, and come from one
 Windows x64 Ryzen 5 5600X machine on 2026-12-05 using .NET 10.0.15 and
 11.0.0, with five measured iterations per case and a modified worktree. Some
 confidence intervals are wide.
+
+Reference versions: **YamlLib 1.0.0 source checkout** (not the published package),
+**YamlDotNet 18.1.0**, **System.Text.Json 10.0.15 / 11.0.0** (runtime and
+generated), **BenchmarkDotNet 0.16.0-preview.2**, and **.NET SDK 11.0.100**.
 
 [Results, methodology, and reproduction](https://github.com/kthe/YamlLib/blob/main/docs/performance.md)
 
@@ -138,11 +146,23 @@ encoded bytes before decoding. Typed deserialization rejects recursive aliases.
 - The .NET Standard assets do not directly bind `Int128`, `UInt128`, `Half`,
   `DateOnly`, or `TimeOnly`.
 
-## Related package
+## YAML application configuration
 
-For YAML app settings with `Microsoft.Extensions.Configuration`, use
-[`YamlLib.Configuration`](https://github.com/kthe/YamlLib.Configuration).
-The companion package is not yet published on NuGet.org.
+Use **YamlLib.Configuration** to load `appsettings.yaml`, environment-specific
+YAML files, or custom `.yaml`/`.yml` files into `IConfiguration` in ASP.NET Core
+and other .NET applications. It adds `AddYamlFile` and `AddYamlAppSettings`,
+supports reload-on-change, and preserves configuration-provider precedence.
+
+```shell
+dotnet add package YamlLib.Configuration --version 1.0.0
+```
+
+[Download from NuGet](https://www.nuget.org/packages/YamlLib.Configuration/1.0.0) ·
+[Configuration examples](https://github.com/kthe/YamlLib.Configuration#use-yaml-configuration) ·
+[Source repository](https://github.com/kthe/YamlLib.Configuration)
+
+Use YamlLib itself for typed model serialization, source generation, and YAML
+document editing; the Configuration package is the file-provider integration.
 
 ## Feedback
 
