@@ -1,11 +1,11 @@
 # YamlLib
 
-YamlLib is a high-performance .NET YAML library for reading and writing C#
-objects, editing documents, and processing parser events. It offers runtime
-and source-generated serialization with configurable resource limits.
+YamlLib is a high-performance YAML library for .NET and an alternative to
+YamlDotNet. It combines C# object serialization, optional source generation,
+and configurable safety limits.
 
-[![Build and tests](https://github.com/kthe/YamlLib/actions/workflows/ci.yml/badge.svg)](https://github.com/kthe/YamlLib/actions/workflows/ci.yml)
-[![Benchmark report](https://github.com/kthe/YamlLib/actions/workflows/benchmark-report.yml/badge.svg)](https://github.com/kthe/YamlLib/actions/workflows/benchmark-report.yml)
+In our benchmark snapshot, YamlLib takes less time and allocates less memory
+than YamlDotNet for the tested workloads. [See the charts](#performance-and-memory).
 
 **Targets:** .NET Standard 2.0 and 2.1, .NET 10, and .NET 11.
 
@@ -114,6 +114,8 @@ compatibility are not guaranteed.
 See [source-generation performance notes](docs/performance.md#interpreting-source-generation).
 
 ## Limits and compatibility
+
+YamlLib has its own API and is not a drop-in replacement for YamlDotNet.
 
 Input length, nesting, and alias limits help bound resource use; typed
 deserialization rejects recursive aliases. For untrusted data, set appropriate
