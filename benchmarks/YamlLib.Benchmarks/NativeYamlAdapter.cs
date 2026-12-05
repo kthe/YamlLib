@@ -4,10 +4,15 @@ namespace YamlLib.Benchmarks;
 
 internal static class NativeYamlAdapter
 {
-    public static YamlNode Parse(string yaml) =>
-        YamlNode.Parse(yaml) ?? throw new InvalidOperationException("The benchmark YAML document is empty.");
+    public static YamlNode Parse(string yaml)
+    {
+        return YamlNode.Parse(yaml) ?? throw new InvalidOperationException("The benchmark YAML document is empty.");
+    }
 
-    public static string Write(YamlNode node) => node.ToYaml();
+    public static string Write(YamlNode node)
+    {
+        return node.ToYaml();
+    }
 
     public static string Fingerprint(YamlNode node)
     {
@@ -31,10 +36,10 @@ internal static class NativeYamlAdapter
                 }
 
                 BenchmarkCorpus.AppendMappingStart(builder, entries.Length);
-                foreach (var entry in entries)
+                foreach (var (Key, Value) in entries)
                 {
-                    BenchmarkCorpus.AppendMappingKey(builder, entry.Key!.Value);
-                    AppendNode(entry.Value, builder);
+                    BenchmarkCorpus.AppendMappingKey(builder, Key!.Value);
+                    AppendNode(Value, builder);
                 }
 
                 BenchmarkCorpus.AppendMappingEnd(builder);

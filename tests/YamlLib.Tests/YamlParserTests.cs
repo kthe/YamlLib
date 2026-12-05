@@ -27,8 +27,10 @@ public sealed class YamlParserTests
     [InlineData("v: >\n  a\n  b\n\n  c\n", "a b\nc\n")]
     [InlineData("v: |2\n    indented\n", "  indented\n")]
     [InlineData("v: |\n  no final break", "no final break\n")]
-    public void ParsesBlockScalars(string yaml, string expected) =>
+    public void ParsesBlockScalars(string yaml, string expected)
+    {
         Assert.Equal(expected, ScalarValue(yaml));
+    }
 
     [Theory]
     [InlineData("v: \"tab\\tquote\\\" unicode \\u00e9 \\x41 \\U0001F600\"", "tab\tquote\" unicode é A 😀")]
@@ -37,8 +39,10 @@ public sealed class YamlParserTests
     [InlineData("v: plain\n  continued # comment", "plain continued")]
     [InlineData("v: a#b", "a#b")]
     [InlineData("v: http://x:80/y", "http://x:80/y")]
-    public void ParsesScalars(string yaml, string expected) =>
+    public void ParsesScalars(string yaml, string expected)
+    {
         Assert.Equal(expected, ScalarValue(yaml));
+    }
 
     [Fact]
     public void ReportsAnchorsAliasesAndTags()
@@ -115,8 +119,7 @@ public sealed class YamlParserTests
             manyKeys.Append("key-")
                 .Append(i)
                 .Append('-')
-                .Append(new string('x', 64))
-                .AppendLine(": value");
+.Append('x', 64).AppendLine(": value");
         }
 
         manyKeys.AppendLine("*shared: duplicate");
@@ -131,8 +134,10 @@ public sealed class YamlParserTests
     [InlineData("%YAML 1.2\n%YAML 1.2\n---\n")]
     [InlineData("key:\t- tab")]
     [InlineData("k: {\nk: v\n}")]
-    public void RejectsInvalidDocuments(string yaml) =>
+    public void RejectsInvalidDocuments(string yaml)
+    {
         Assert.Throws<YamlException>(() => YamlNode.ParseAll(yaml));
+    }
 
     [Fact]
     public void EnforcesMaximumDepth()
@@ -153,8 +158,10 @@ public sealed class YamlParserTests
         Assert.NotNull(YamlNode.Parse("key: value", maxInputLength: 10));
     }
 
-    private static string? ScalarValue(string yaml) =>
-        ((YamlScalar)YamlNode.Parse(yaml)!["v"]!).Value;
+    private static string? ScalarValue(string yaml)
+    {
+        return ((YamlScalar)YamlNode.Parse(yaml)!["v"]!).Value;
+    }
 
     private static string Events(string yaml)
     {
@@ -165,21 +172,43 @@ public sealed class YamlParserTests
 
     private struct EventRecorder(StringBuilder builder) : IYamlEventHandler
     {
-        public readonly StringBuilder Builder => builder;
+        public readonly StringBuilder Builder
+        {
+            get
+            {
+                return builder;
+            }
+        }
 
-        public readonly void OnDocumentStart() => builder.Append("+DOC ");
+        public readonly void OnDocumentStart()
+        {
+            builder.Append("+DOC ");
+        }
 
-        public readonly void OnDocumentEnd() => builder.Append("-DOC ");
+        public readonly void OnDocumentEnd()
+        {
+            builder.Append("-DOC ");
+        }
 
-        public readonly void OnMappingStart(ReadOnlySpan<char> anchor, ReadOnlySpan<char> tag, bool isFlow) =>
+        public readonly void OnMappingStart(ReadOnlySpan<char> anchor, ReadOnlySpan<char> tag, bool isFlow)
+        {
             Start("+MAP", isFlow ? " {}" : string.Empty, anchor, tag);
+        }
 
-        public readonly void OnMappingEnd() => builder.Append("-MAP ");
+        public readonly void OnMappingEnd()
+        {
+            builder.Append("-MAP ");
+        }
 
-        public readonly void OnSequenceStart(ReadOnlySpan<char> anchor, ReadOnlySpan<char> tag, bool isFlow) =>
+        public readonly void OnSequenceStart(ReadOnlySpan<char> anchor, ReadOnlySpan<char> tag, bool isFlow)
+        {
             Start("+SEQ", isFlow ? " []" : string.Empty, anchor, tag);
+        }
 
-        public readonly void OnSequenceEnd() => builder.Append("-SEQ ");
+        public readonly void OnSequenceEnd()
+        {
+            builder.Append("-SEQ ");
+        }
 
         public readonly void OnScalar(ReadOnlySpan<char> value, YamlScalarStyle style, ReadOnlySpan<char> anchor, ReadOnlySpan<char> tag)
         {
@@ -195,7 +224,10 @@ public sealed class YamlParserTests
             }).Append(value).Append(' ');
         }
 
-        public readonly void OnAlias(ReadOnlySpan<char> name) => builder.Append("=ALI *").Append(name).Append(' ');
+        public readonly void OnAlias(ReadOnlySpan<char> name)
+        {
+            builder.Append("=ALI *").Append(name).Append(' ');
+        }
 
         private readonly void Start(string name, string flow, ReadOnlySpan<char> anchor, ReadOnlySpan<char> tag)
         {
@@ -217,11 +249,14 @@ public sealed class YamlParserTests
             }
         }
 
-        private static string Expand(ReadOnlySpan<char> tag) => tag switch
+        private static string Expand(ReadOnlySpan<char> tag)
         {
-            ['!', '<', .., '>'] => tag[2..^1].ToString(),
-            ['!', '!', ..] => "tag:yaml.org,2002:" + tag[2..].ToString(),
-            _ => tag.ToString(),
-        };
+            return tag switch
+            {
+                ['!', '<', .., '>'] => tag[2..^1].ToString(),
+                ['!', '!', ..] => "tag:yaml.org,2002:" + tag[2..].ToString(),
+                _ => tag.ToString(),
+            };
+        }
     }
 }

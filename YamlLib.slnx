@@ -7,10 +7,16 @@
     <Project Path="samples/YamlLib.QuickStart/YamlLib.QuickStart.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/YamlLib.SourceGeneration/YamlLib.SourceGeneration.csproj" />
     <Project Path="src/YamlLib/YamlLib.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/YamlLib.SourceGeneration.Tests/YamlLib.SourceGeneration.Tests.csproj" />
+    <Project Path="tests/YamlLib.SourceGeneration.NetStandardConsumer/YamlLib.SourceGeneration.NetStandardConsumer.csproj" />
     <Project Path="tests/YamlLib.PublicApi.Tests/YamlLib.PublicApi.Tests.csproj" />
     <Project Path="tests/YamlLib.Tests/YamlLib.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/YamlLib.CodeQuality/YamlLib.CodeQuality.csproj" />
   </Folder>
 </Solution>

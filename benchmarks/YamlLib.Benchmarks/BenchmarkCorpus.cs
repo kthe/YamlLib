@@ -16,13 +16,19 @@ internal sealed record YamlFixture(
 
 internal static class BenchmarkCorpus
 {
-    public static string DefaultDataDirectory { get; } =
+    public static string DefaultDataDirectory
+    {
+        get;
+    } =
         Path.Combine(Path.GetTempPath(), "yamllib-perf");
     public static readonly string[] Scenarios = ["Minimal", "AppSettings", "Services", "TypedValues", "ISA95-B2MML"];
     public static readonly string[] Sizes = ["Small", "Medium", "Large"];
     private static readonly int[] ItemCounts = [1, 10, 50];
 
     private static readonly ISerializer YamlSerializer = new SerializerBuilder().Build();
+    private static readonly string[] ScalarStrings = ["plain text", "true", "null", "contains: punctuation"];
+    private static readonly bool[] BooleanValues = [true, false];
+    private static readonly string[] Tags = ["yaml", "benchmark", "services"];
 
     public static string GetDataDirectory()
     {
@@ -30,23 +36,29 @@ internal static class BenchmarkCorpus
         return string.IsNullOrWhiteSpace(directory) ? DefaultDataDirectory : directory;
     }
 
-    public static int GetItemCount(string size) => size switch
+    public static int GetItemCount(string size)
     {
-        "Small" => ItemCounts[0],
-        "Medium" => ItemCounts[1],
-        "Large" => ItemCounts[2],
-        _ => throw new ArgumentOutOfRangeException(nameof(size), size, "Unknown YAML corpus size.")
-    };
+        return size switch
+        {
+            "Small" => ItemCounts[0],
+            "Medium" => ItemCounts[1],
+            "Large" => ItemCounts[2],
+            _ => throw new ArgumentOutOfRangeException(nameof(size), size, "Unknown YAML corpus size.")
+        };
+    }
 
-    public static object CreateModel(string scenario, int items) => scenario switch
+    public static object CreateModel(string scenario, int items)
     {
-        "Minimal" => CreateMinimal(items),
-        "AppSettings" => CreateAppSettings(items),
-        "Services" => CreateServices(items),
-        "TypedValues" => CreateTypedValues(items),
-        "ISA95-B2MML" => CreateProductionSchedule(items),
-        _ => throw new ArgumentOutOfRangeException(nameof(scenario), scenario, "Unknown YAML corpus scenario.")
-    };
+        return scenario switch
+        {
+            "Minimal" => CreateMinimal(items),
+            "AppSettings" => CreateAppSettings(items),
+            "Services" => CreateServices(items),
+            "TypedValues" => CreateTypedValues(items),
+            "ISA95-B2MML" => CreateProductionSchedule(items),
+            _ => throw new ArgumentOutOfRangeException(nameof(scenario), scenario, "Unknown YAML corpus scenario.")
+        };
+    }
 
     public static string GetFileName(string scenario, string size)
     {
@@ -71,19 +83,21 @@ internal static class BenchmarkCorpus
         };
 
         foreach (var scenario in Scenarios)
-        foreach (var size in Sizes)
         {
-            var fileName = GetFileName(scenario, size);
-            var yaml = YamlSerializer.Serialize(CreateModel(scenario, GetItemCount(size)));
-            var bytes = utf8.GetBytes(yaml);
-            File.WriteAllBytes(Path.Combine(directory, fileName), bytes);
-            lines.Add(string.Join('\t',
-                scenario,
-                size,
-                GetItemCount(size),
-                fileName,
-                bytes.Length,
-                Hash(bytes)));
+            foreach (var size in Sizes)
+            {
+                var fileName = GetFileName(scenario, size);
+                var yaml = YamlSerializer.Serialize(CreateModel(scenario, GetItemCount(size)));
+                var bytes = utf8.GetBytes(yaml);
+                File.WriteAllBytes(Path.Combine(directory, fileName), bytes);
+                lines.Add(string.Join('\t',
+                    scenario,
+                    size,
+                    GetItemCount(size),
+                    fileName,
+                    bytes.Length,
+                    Hash(bytes)));
+            }
         }
 
         File.WriteAllLines(Path.Combine(directory, "manifest.tsv"), lines, utf8);
@@ -103,12 +117,7 @@ internal static class BenchmarkCorpus
         var entries = ReadManifestEntries(manifestPath);
         var entry = entries.SingleOrDefault(item =>
             item.Scenario.Equals(scenario, StringComparison.Ordinal) &&
-            item.Size.Equals(size, StringComparison.Ordinal));
-        if (entry is null)
-        {
-            throw new InvalidDataException($"No shared YAML fixture is recorded for {scenario}/{size} in '{manifestPath}'.");
-        }
-
+            item.Size.Equals(size, StringComparison.Ordinal)) ?? throw new InvalidDataException($"No shared YAML fixture is recorded for {scenario}/{size} in '{manifestPath}'.");
         var filePath = Path.Combine(directory, entry.FileName);
         if (!File.Exists(filePath))
         {
@@ -209,8 +218,10 @@ internal static class BenchmarkCorpus
         return entries;
     }
 
-    private static string Hash(byte[] bytes) =>
-        Convert.ToHexString(SHA256.HashData(bytes));
+    private static string Hash(byte[] bytes)
+    {
+        return Convert.ToHexString(SHA256.HashData(bytes));
+    }
 
     public static string FingerprintYamlDotNet(YamlDotNet.RepresentationModel.YamlNode node)
     {
@@ -219,24 +230,40 @@ internal static class BenchmarkCorpus
         return Digest(builder);
     }
 
-    public static void AppendMappingStart(StringBuilder builder, int count) =>
+    public static void AppendMappingStart(StringBuilder builder, int count)
+    {
         builder.Append('M').Append(count).Append('{');
+    }
 
-    public static void AppendMappingKey(StringBuilder builder, string key) =>
+    public static void AppendMappingKey(StringBuilder builder, string key)
+    {
         builder.Append('K').Append(key.Length).Append(':').Append(key);
+    }
 
-    public static void AppendMappingEnd(StringBuilder builder) => builder.Append('}');
+    public static void AppendMappingEnd(StringBuilder builder)
+    {
+        builder.Append('}');
+    }
 
-    public static void AppendSequenceStart(StringBuilder builder, int count) =>
+    public static void AppendSequenceStart(StringBuilder builder, int count)
+    {
         builder.Append('A').Append(count).Append('[');
+    }
 
-    public static void AppendSequenceEnd(StringBuilder builder) => builder.Append(']');
+    public static void AppendSequenceEnd(StringBuilder builder)
+    {
+        builder.Append(']');
+    }
 
-    public static void AppendScalar(StringBuilder builder, string? value) =>
+    public static void AppendScalar(StringBuilder builder, string? value)
+    {
         builder.Append('S').Append(value?.Length ?? -1).Append(':').Append(value);
+    }
 
-    public static string Digest(StringBuilder builder) =>
-        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(builder.ToString())));
+    public static string Digest(StringBuilder builder)
+    {
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(builder.ToString())));
+    }
 
     private static void AppendYamlDotNet(YamlDotNet.RepresentationModel.YamlNode node, StringBuilder builder)
     {
@@ -253,10 +280,10 @@ internal static class BenchmarkCorpus
                 }
 
                 AppendMappingStart(builder, children.Length);
-                foreach (var child in children)
+                foreach (var (Key, Value) in children)
                 {
-                    AppendMappingKey(builder, child.Key!.Value ?? "");
-                    AppendYamlDotNet(child.Value, builder);
+                    AppendMappingKey(builder, Key!.Value ?? "");
+                    AppendYamlDotNet(Value, builder);
                 }
 
                 AppendMappingEnd(builder);
@@ -302,7 +329,7 @@ internal static class BenchmarkCorpus
             ("Enabled", true),
             ("Port", 8080),
             ("TimeoutSeconds", 12.5),
-            ("Tags", new[] { "yaml", "benchmark", "services" }));
+            ("Tags", Tags));
         var services = Enumerable.Range(0, count)
             .Select(index => (object?)Map(
                 ("Name", $"service-{index:D4}"),
@@ -322,8 +349,9 @@ internal static class BenchmarkCorpus
             ("FeatureFlags", featureFlags));
     }
 
-    private static Dictionary<string, object?> CreateMinimal(int endpointCount) =>
-        Map(
+    private static Dictionary<string, object?> CreateMinimal(int endpointCount)
+    {
+        return Map(
             ("Name", "minimal-api"),
             ("Port", 8080),
             ("Enabled", true),
@@ -332,9 +360,11 @@ internal static class BenchmarkCorpus
                     ("Path", $"/api/v{index + 1}"),
                     ("Method", index % 2 == 0 ? "GET" : "POST")))
                 .ToArray()));
+    }
 
-    private static Dictionary<string, object?> CreateAppSettings(int workerCount) =>
-        Map(
+    private static Dictionary<string, object?> CreateAppSettings(int workerCount)
+    {
+        return Map(
             ("AllowedHosts", "*"),
             ("Application", Map(
                 ("Name", "Orders.Api"),
@@ -366,14 +396,16 @@ internal static class BenchmarkCorpus
                     ("Concurrency", 4 + index % 8),
                     ("Enabled", index % 5 != 0)))
                 .ToArray()));
+    }
 
-    private static Dictionary<string, object?> CreateTypedValues(int recordCount) =>
-        Map(
+    private static Dictionary<string, object?> CreateTypedValues(int recordCount)
+    {
+        return Map(
             ("NullValue", null),
-            ("BooleanValues", new[] { true, false }),
+            ("BooleanValues", BooleanValues),
             ("IntegerValues", new[] { int.MinValue, -1, 0, 1, int.MaxValue }),
             ("FloatingPointValues", new[] { 0.0, -12.5, 1.25e-3, 1.0e6 }),
-            ("StringValues", new[] { "plain text", "true", "null", "contains: punctuation" }),
+            ("StringValues", ScalarStrings),
             ("Unicode", "café 東京 😀"),
             ("Records", Enumerable.Range(0, recordCount)
                 .Select(index => (object?)Map(
@@ -383,6 +415,7 @@ internal static class BenchmarkCorpus
                     ("OptionalValue", index % 3 == 0 ? null : $"value-{index}"),
                     ("Measurements", new[] { index * 0.5, index * 1.25 })))
                 .ToArray()));
+    }
 
     private static Dictionary<string, object?> CreateProductionSchedule(int requestCount)
     {

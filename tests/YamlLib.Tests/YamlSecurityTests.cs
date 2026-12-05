@@ -101,18 +101,29 @@ public sealed class YamlSecurityTests
     [InlineData("key: {sub:")]
     [InlineData("key: \"\\uD800\"")]
     [InlineData("anchor: &a value\nalias: *missing")]
-    public void ConvertsMalformedDocumentsToYamlException(string yaml) =>
+    public void ConvertsMalformedDocumentsToYamlException(string yaml)
+    {
         Assert.Throws<YamlException>(() => YamlNode.Parse(yaml));
+    }
 
     private sealed class BoundedProbeReader(string value) : TextReader
     {
         private int position;
 
-        public int CharactersReturned { get; private set; }
+        public int CharactersReturned
+        {
+            get; private set;
+        }
 
-        public int LargestReadRequest { get; private set; }
+        public int LargestReadRequest
+        {
+            get; private set;
+        }
 
-        public bool ReadToEndCalled { get; private set; }
+        public bool ReadToEndCalled
+        {
+            get; private set;
+        }
 
         public override int Read(char[] buffer, int index, int count)
         {
