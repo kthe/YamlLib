@@ -94,13 +94,24 @@ is needed. It requires Roslyn 4.14 or newer (.NET SDK 9.0.300+).
 using System;
 using YamlLib;
 
-var serializer = new YamlSerializer(new YamlSerializerOptions
+var context = new ServiceContext();
+var options = new YamlSerializerOptions
 {
-    TypeInfoResolver = new ServiceContext(),
+    TypeInfoResolver = context,
     RequireGeneratedTypes = true
-});
+};
+var serializer = new YamlSerializer(options);
+var service = new ServiceSettings
+{
+    Name = "Orders API",
+    Port = 8080
+};
 
-var yaml = serializer.Serialize(new ServiceSettings { Name = "Orders API", Port = 8080 });
+// Write YAML
+var yaml = serializer.Serialize(service);
+Console.WriteLine(yaml);
+
+// Read YAML
 var settings = serializer.Deserialize<ServiceSettings>(yaml);
 Console.WriteLine(settings?.Name);
 
