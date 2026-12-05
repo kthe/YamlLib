@@ -15,8 +15,21 @@ public class YamlDocumentBenchmarks
     [ParamsSource(nameof(Sizes))]
     public string Size { get; set; } = "";
 
-    public IEnumerable<string> Scenarios => BenchmarkCorpus.Scenarios;
-    public IEnumerable<string> Sizes => BenchmarkCorpus.Sizes;
+    public static IEnumerable<string> Scenarios
+    {
+        get
+        {
+            return BenchmarkCorpus.Scenarios;
+        }
+    }
+
+    public static IEnumerable<string> Sizes
+    {
+        get
+        {
+            return BenchmarkCorpus.Sizes;
+        }
+    }
 
     private YamlFixture fixture = null!;
     private YamlNode yamlLibDocument = null!;
@@ -47,19 +60,31 @@ public class YamlDocumentBenchmarks
 
     [Benchmark(Baseline = true)]
     [BenchmarkCategory("Parse")]
-    public YamlStream ParseYamlDotNet() => ParseYamlDotNet(fixture.Yaml);
+    public YamlStream ParseYamlDotNet()
+    {
+        return ParseYamlDotNet(fixture.Yaml);
+    }
 
     [Benchmark]
     [BenchmarkCategory("Parse")]
-    public YamlNode ParseYamlLib() => NativeYamlAdapter.Parse(fixture.Yaml);
+    public YamlNode ParseYamlLib()
+    {
+        return NativeYamlAdapter.Parse(fixture.Yaml);
+    }
 
     [Benchmark(Baseline = true)]
     [BenchmarkCategory("Write")]
-    public string WriteYamlDotNet() => WriteYamlDotNet(yamlDotNetDocument);
+    public string WriteYamlDotNet()
+    {
+        return WriteYamlDotNet(yamlDotNetDocument);
+    }
 
     [Benchmark]
     [BenchmarkCategory("Write")]
-    public string WriteYamlLib() => NativeYamlAdapter.Write(yamlLibDocument);
+    public string WriteYamlLib()
+    {
+        return NativeYamlAdapter.Write(yamlLibDocument);
+    }
 
     private static YamlStream ParseYamlDotNet(string yaml)
     {

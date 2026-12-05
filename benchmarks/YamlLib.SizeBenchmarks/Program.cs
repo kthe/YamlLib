@@ -7,8 +7,20 @@ using BenchmarkDotNet.Running;
 using BenchmarkDotNet.Toolchains.InProcess.NoEmit;
 using Perfolizer.Horology;
 using Perfolizer.Mathematics.OutlierDetection;
+using YamlLib.SizeBenchmarks;
 
 CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+
+if (args is ["--verify-fixtures"])
+{
+    foreach (var size in PerformanceReport.Sizes)
+    {
+        _ = Fixture.Get(size);
+    }
+
+    Console.WriteLine("Verified all three payload sizes across runtime/generated YamlLib, YamlDotNet, and runtime/generated System.Text.Json.");
+    return 0;
+}
 
 if (args is ["--render-report", var runDirectory, var outputDirectory])
 {
@@ -38,5 +50,5 @@ var job = Job.Default.WithId("Quick")
 var config = DefaultConfig.Instance.AddJob(job).AddExporter(JsonExporter.Full);
 var summaries = BenchmarkSwitcher.FromAssembly(typeof(SizeBenchmarks).Assembly).Run(args, config).ToArray();
 return summaries.Length == 1 && !summaries[0].HasCriticalValidationErrors &&
-    summaries[0].Reports.Count() == 18 &&
+    summaries[0].Reports.Length == PerformanceReport.CasesPerRuntime &&
     summaries[0].Reports.All(report => report.Success && report.ResultStatistics is not null) ? 0 : 1;

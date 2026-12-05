@@ -4,20 +4,21 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AnalysisLevel>latest</AnalysisLevel>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <NoWarn>$(NoWarn);1591</NoWarn>
+    <GenerateDocumentationFile Condition="'$(MSBuildProjectName)' == 'YamlLib' Or '$(MSBuildProjectName)' == 'YamlLib.SourceGeneration'">true</GenerateDocumentationFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Authors>kthe</Authors>
     <Company>kthe</Company>
     <RepositoryType>git</RepositoryType>
-    <RepositoryUrl>https://github.com/kthe/1003-yaml</RepositoryUrl>
-    <PackageProjectUrl>https://github.com/kthe/1003-yaml</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/kthe/YamlLib</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/kthe/YamlLib</PackageProjectUrl>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
     <EnablePackageValidation>true</EnablePackageValidation>
     <NuGetAuditMode>all</NuGetAuditMode>

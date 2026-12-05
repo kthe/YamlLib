@@ -17,6 +17,8 @@
   <ItemGroup>
     <Using Include="Xunit" />
     <ProjectReference Include="..\..\src\YamlLib\YamlLib.csproj" />
+    <ProjectReference Include="..\..\src\YamlLib.SourceGeneration\YamlLib.SourceGeneration.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" />
+    <ProjectReference Include="..\YamlLib.SourceGeneration.NetStandardConsumer\YamlLib.SourceGeneration.NetStandardConsumer.csproj" SetTargetFramework="TargetFramework=netstandard2.0" />
   </ItemGroup>
 
 </Project>

@@ -1,5 +1,4 @@
 using System.Reflection;
-using YamlLib;
 using Xunit;
 
 namespace YamlLib.PublicApi.Tests;

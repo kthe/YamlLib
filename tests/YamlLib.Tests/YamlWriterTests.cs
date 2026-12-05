@@ -144,8 +144,10 @@ public sealed class YamlNodeTests
     }
 
     [Fact]
-    public void RejectsDuplicateKeys() =>
+    public void RejectsDuplicateKeys()
+    {
         Assert.Throws<YamlException>(() => YamlNode.Parse("a: 1\nb: 2\na: 3\n"));
+    }
 
     [Fact]
     public void DeepCloneCreatesIndependentCopies()
@@ -183,6 +185,8 @@ public sealed class YamlNodeTests
     [InlineData("1.5e2", 150.0)]
     [InlineData(".inf", double.PositiveInfinity)]
     [InlineData("yes", "yes")]
-    public void ResolvesUntypedScalarsWithCoreSchema(string text, object? expected) =>
+    public void ResolvesUntypedScalarsWithCoreSchema(string text, object? expected)
+    {
         Assert.Equal(expected, ((YamlScalar)YamlNode.Parse(text)!).GetValue());
+    }
 }

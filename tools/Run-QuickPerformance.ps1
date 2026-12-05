@@ -36,7 +36,7 @@ try {
         $revision = & git rev-parse --verify HEAD 2>$null
         if ($LASTEXITCODE -eq 0) {
             $commit = $revision
-            $changes = & git status --porcelain -- src/YamlLib benchmarks/YamlLib.SizeBenchmarks tools/Run-QuickPerformance.ps1 Directory.Build.props global.json
+            $changes = & git status --porcelain -- src/YamlLib src/YamlLib.SourceGeneration benchmarks/YamlLib.SizeBenchmarks tools/Run-QuickPerformance.ps1 Directory.Build.props global.json
             if ($LASTEXITCODE -eq 0) { $sourceState = if ($changes) { 'Modified' } else { 'Clean' } }
         }
     }
@@ -57,7 +57,7 @@ try {
             $env:YAMLLIB_SIZE_FIXTURES = Join-Path $run 'fixtures'
             $dll = "benchmarks/YamlLib.SizeBenchmarks/bin/Release/net$major.0/YamlLib.SizeBenchmarks.dll"
 
-            Write-Host "Measuring 18 read/write cases on .NET $major…"
+            Write-Host "Measuring 30 read/write cases on .NET $major…"
             $log = Join-Path $run 'benchmark.log'
             & dotnet exec --roll-forward LatestPatch $dll --filter '*SizeBenchmarks*' --artifacts $run *> $log
             if ($LASTEXITCODE -ne 0) {
@@ -81,7 +81,7 @@ try {
 
     & dotnet exec --roll-forward LatestPatch $dll --render-report $scratch $OutputDirectory
     if ($LASTEXITCODE -ne 0) { throw "Report generation failed. Benchmark output: $scratch" }
-    Write-Host ('Completed {0} measurements and generated the report in {1:F1} seconds.' -f (18 * $Runtime.Count), $timer.Elapsed.TotalSeconds)
+    Write-Host ('Completed {0} measurements and generated the report in {1:F1} seconds.' -f (30 * $Runtime.Count), $timer.Elapsed.TotalSeconds)
     # The scratch folder was created by this invocation and contains only its intermediate files.
     $resolvedScratch = (Resolve-Path -LiteralPath $scratch).Path
     $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())

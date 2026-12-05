@@ -45,8 +45,10 @@ public sealed class YamlSerializerTests
     [InlineData("name: first\nname: second\n")]
     [InlineData("name: [broken")]
     [InlineData("unknownProperty: rejected")]
-    public void RejectsInvalidOrAmbiguousObjects(string text) =>
+    public void RejectsInvalidOrAmbiguousObjects(string text)
+    {
         Assert.ThrowsAny<YamlException>(() => yaml.Deserialize<Settings>(text));
+    }
 
     [Fact]
     public void SupportsEmptyAndNullDocuments()
@@ -133,7 +135,10 @@ public sealed class YamlSerializerTests
     public sealed class Settings
     {
         public string Name { get; set; } = "";
-        public int Port { get; set; }
+        public int Port
+        {
+            get; set;
+        }
         public string[] Tags { get; set; } = [];
     }
 }
