@@ -27,10 +27,16 @@ dotnet add package YamlLib
 
 ```csharp
 using System;
+using System.Collections.Generic;
 using YamlLib;
 
 var serializer = new YamlSerializer();
-var service = new Service { Name = "Orders" };
+var service = new Service
+{
+    Name = "Orders",
+    Port = 8080,
+    Tags = new List<string> { "api", "production" }
+};
 
 // Write YAML
 var yaml = serializer.Serialize(service);
@@ -38,11 +44,13 @@ Console.WriteLine(yaml);
 
 // Read YAML
 var result = serializer.Deserialize<Service>(yaml);
-Console.WriteLine(result?.Name);
+Console.WriteLine($"{result?.Name}: {result?.Port}");
 
 public sealed class Service
 {
     public string Name { get; set; } = "";
+    public int Port { get; set; }
+    public List<string> Tags { get; set; } = new();
 }
 ```
 
