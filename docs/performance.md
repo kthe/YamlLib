@@ -18,7 +18,7 @@ operation. The dashed line marks the reference in both charts.
 
 ### Latest reference results
 
-This snapshot is the Windows x64 run from **2026-12-05 22:46 UTC** on an AMD
+This snapshot is the Windows x64 run from **2026-12-05 23:38 UTC** on an AMD
 Ryzen 5 5600X, using .NET 10.0.15 and .NET 11.0.0, from a clean source checkout.
 Times are mean microseconds per operation, with the BenchmarkDotNet
 **99.9% confidence-interval half-width**; bytes are managed allocations per
@@ -29,10 +29,10 @@ contains the unrounded measurements.
 
 | Component | Reference version |
 | --- | --- |
-| YamlLib runtime and source-generated | 1.0.1 source checkout; revision `5deb8f4dfac08b56c6e434a95521422310bf5b63`, clean |
-| YamlDotNet | 18.1.0 |
+| YamlLib runtime and source-generated | 1.0.2 source checkout; revision `7e9160a0e4b6393ff5d4b9be97f05df8d4b8f8a7`, clean |
+| YamlDotNet | 18.1.1 |
 | System.Text.Json runtime and source-generated | 10.0.15 on .NET 10; 11.0.0 on .NET 11, supplied by the shared framework |
-| BenchmarkDotNet | 0.16.0-preview.2 |
+| BenchmarkDotNet | 0.15.8 (stable) |
 | .NET SDK | 11.0.100 |
 
 The reference measures source-built YamlLib, not the published NuGet package.
@@ -70,8 +70,8 @@ workload as source generation.
 Allocation is the cumulative managed bytes created during one read or write,
 including temporary parser objects and the returned model or string. It is not
 retained memory, peak memory, or input size. For the 4,096-byte YAML input with
-16 records, the reference reports 179,760 B/op (175.5 KiB) for YamlDotNet on
-.NET 10 and 7,128 B/op for runtime and generated YamlLib. The chart divides bytes
+16 records, the reference reports 160,024 B/op (156.3 KiB) for YamlDotNet on
+.NET 10 and 7,138 B/op for runtime and generated YamlLib. The chart divides bytes
 by 1,024 for KiB; the eight-call batch is already normalized by BenchmarkDotNet.
 
 The YAML fixture is produced by YamlDotNet, then given unchanged to all three

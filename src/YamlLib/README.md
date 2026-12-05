@@ -86,11 +86,11 @@ Windows x64 Ryzen 5 5600X machine on 2026-12-05 using .NET 10.0.15 and
 11.0.0, with five measured iterations per case and a clean source checkout. Some
 confidence intervals are wide.
 
-Reference versions: **YamlLib 1.0.1 source checkout** (not a NuGet package run),
-**YamlDotNet 18.1.0**, **System.Text.Json 10.0.15 / 11.0.0** (runtime and
-generated), **BenchmarkDotNet 0.16.0-preview.2**, and **.NET SDK 11.0.100**.
+Reference versions: **YamlLib 1.0.2 source checkout** (not a NuGet package run),
+**YamlDotNet 18.1.1**, **System.Text.Json 10.0.15 / 11.0.0** (runtime and
+generated), **BenchmarkDotNet 0.15.8**, and **.NET SDK 11.0.100**.
 
-[Results, methodology, and reproduction](https://github.com/kthe/YamlLib/blob/main/docs/performance.md)
+[Results, methodology, and reproduction](https://github.com/kthe/YamlLib/blob/v1.0.2/docs/performance.md)
 
 ## Source-generated serialization
 
@@ -156,7 +156,7 @@ encoded bytes before decoding. Typed deserialization rejects recursive aliases.
 - The .NET Standard assets do not directly bind `Int128`, `UInt128`, `Half`,
   `DateOnly`, or `TimeOnly`.
 
-YamlDotNet's [representation model](https://github.com/aaubry/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlMappingNode.cs)
+YamlDotNet's [representation model](https://github.com/aaubry/YamlDotNet/blob/v18.1.1/YamlDotNet/RepresentationModel/YamlMappingNode.cs)
 supports node-valued keys, including complex keys. The charts compare typed
 serialization on the stated workload, not document-writer feature equivalence
 or API interchangeability.
@@ -169,10 +169,10 @@ and other .NET applications. It adds `AddYamlFile` and `AddYamlAppSettings`,
 supports reload-on-change, and preserves configuration-provider precedence.
 
 ```shell
-dotnet add package YamlLib.Configuration --version 1.0.0
+dotnet add package YamlLib.Configuration --version 1.0.1
 ```
 
-[Download from NuGet](https://www.nuget.org/packages/YamlLib.Configuration/1.0.0) ·
+[Download from NuGet](https://www.nuget.org/packages/YamlLib.Configuration/1.0.1) ·
 [Configuration examples](https://github.com/kthe/YamlLib.Configuration#use-yaml-configuration) ·
 [Source repository](https://github.com/kthe/YamlLib.Configuration)
 
