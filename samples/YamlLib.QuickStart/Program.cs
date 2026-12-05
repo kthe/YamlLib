@@ -1,4 +1,5 @@
 using YamlLib;
+using YamlLib.QuickStart;
 
 const string input = """
     name: Orders API
@@ -20,9 +21,3 @@ var document = YamlNode.Parse(yaml) as YamlMapping
 document.Add("status", new YamlScalar("ready"));
 Console.WriteLine("Edited document:");
 Console.Write(document.ToYaml());
-
-public sealed class ServiceSettings
-{
-    public string Name { get; set; } = "";
-    public int Port { get; set; }
-}

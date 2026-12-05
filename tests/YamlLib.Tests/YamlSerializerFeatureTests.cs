@@ -50,8 +50,10 @@ public sealed class YamlSerializerFeatureTests
     [InlineData("hex: 99999999999")]
     [InlineData("level: Missing")]
     [InlineData("hex: [1]")]
-    public void RejectsInvalidScalarConversions(string text) =>
+    public void RejectsInvalidScalarConversions(string text)
+    {
         Assert.Throws<YamlException>(() => yaml.Deserialize<Scalars>(text));
+    }
 
     [Fact]
     public void SupportsCollectionsAndDictionaries()
@@ -150,17 +152,47 @@ public sealed class YamlSerializerFeatureTests
 
     public sealed class Scalars
     {
-        public Level Level { get; set; }
-        public Access Flags { get; set; }
+        public Level Level
+        {
+            get; set;
+        }
+        public Access Flags
+        {
+            get; set;
+        }
         public string? Optional { get; set; } = "default";
-        public int? NullableCount { get; set; }
-        public Guid Id { get; set; }
-        public TimeSpan Timeout { get; set; }
-        public DateTimeOffset Created { get; set; }
-        public Uri? Uri { get; set; }
-        public decimal Amount { get; set; }
-        public int Hex { get; set; }
-        public char Letter { get; set; }
+        public int? NullableCount
+        {
+            get; set;
+        }
+        public Guid Id
+        {
+            get; set;
+        }
+        public TimeSpan Timeout
+        {
+            get; set;
+        }
+        public DateTimeOffset Created
+        {
+            get; set;
+        }
+        public Uri? Uri
+        {
+            get; set;
+        }
+        public decimal Amount
+        {
+            get; set;
+        }
+        public int Hex
+        {
+            get; set;
+        }
+        public char Letter
+        {
+            get; set;
+        }
     }
 
     public sealed class Collections
@@ -174,25 +206,46 @@ public sealed class YamlSerializerFeatureTests
 
     public sealed class WithNode
     {
-        public string? Name { get; set; }
-        public YamlNode? Extra { get; set; }
+        public string? Name
+        {
+            get; set;
+        }
+        public YamlNode? Extra
+        {
+            get; set;
+        }
     }
 
     public sealed class Annotated
     {
-        public string? DisplayName { get; set; }
+        public string? DisplayName
+        {
+            get; set;
+        }
 
         [YamlIgnore]
-        public string? Secret { get; set; }
+        public string? Secret
+        {
+            get; set;
+        }
 
         [YamlPropertyName("custom")]
-        public int Renamed { get; set; }
+        public int Renamed
+        {
+            get; set;
+        }
 
-        public string? Missing { get; set; }
+        public string? Missing
+        {
+            get; set;
+        }
     }
 
     public sealed class Node
     {
-        public Node? Next { get; set; }
+        public Node? Next
+        {
+            get; set;
+        }
     }
 }

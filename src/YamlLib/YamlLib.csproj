@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;netstandard2.1;net10.0;net11.0</TargetFrameworks>
-    <Description>Fast, bounded YAML parser, editable document model, writer, and object serializer for .NET.</Description>
+    <Description>A high-performance .NET YAML library for parsing, document editing, and runtime or source-generated serialization with configurable safety limits.</Description>
     <LangVersion>latest</LangVersion>
     <PackageId>YamlLib</PackageId>
     <Title>YamlLib</Title>
@@ -12,9 +12,23 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- The generator has one target; share its solution build rather than creating a competing instance. -->
+    <ProjectReference Include="..\YamlLib.SourceGeneration\YamlLib.SourceGeneration.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
+    <None Include="..\YamlLib.SourceGeneration\bin\$(Configuration)\netstandard2.0\YamlLib.SourceGeneration.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
     <InternalsVisibleTo Include="YamlLib.Tests" />
-    <None Include="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
+
+  <Target Name="PreparePackageReadme" BeforeTargets="_GetPackageFiles">
+    <PropertyGroup>
+      <_PackageReadme>$([MSBuild]::Escape($([System.IO.File]::ReadAllText($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', 'README.md'))))))</_PackageReadme>
+      <_PackageReadme>$(_PackageReadme.Replace('../../docs/performance/', 'https://raw.githubusercontent.com/kthe/YamlLib/main/docs/performance/'))</_PackageReadme>
+    </PropertyGroup>
+    <MakeDir Directories="$(BaseIntermediateOutputPath)package-readme" />
+    <WriteLinesToFile File="$(BaseIntermediateOutputPath)package-readme\README.md" Lines="$(_PackageReadme)" Overwrite="true" WriteOnlyWhenDifferent="true" Encoding="UTF-8" />
+    <ItemGroup>
+      <None Include="$(BaseIntermediateOutputPath)package-readme\README.md" Pack="true" PackagePath="/" />
+    </ItemGroup>
+  </Target>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' Or '$(TargetFramework)' == 'netstandard2.1'">
     <PackageReference Include="PolySharp" Version="1.16.0" PrivateAssets="all" />
