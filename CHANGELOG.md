@@ -6,6 +6,8 @@
 - Refresh measured charts and document allocation units and comparison scope.
 - Pin package README charts to this release instead of mutable main-branch images.
 - Add direct Configuration package installation and documentation links.
+- Clarify value-oriented writing, complex-key errors, and comparison limits.
+- Restrict manual release candidates to main and a branch-restricted environment.
 
 No runtime API, YAML resolution, or serialization behavior changes.
 
@@ -21,7 +23,7 @@ What's included:
 - Configure input, nesting, and alias limits
 - Receive a normal library exception for cyclic YAML node graphs
 
-The README lists the writer and serializer limits that matter before migration.
+The README lists the writer and serializer limits for these APIs.
 
 `YamlLib.Configuration` is maintained and versioned independently in
 [its own repository](https://github.com/kthe/YamlLib.Configuration).

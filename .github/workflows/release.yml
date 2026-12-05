@@ -9,11 +9,24 @@ on:
 
 permissions:
   contents: read
-  id-token: write
-  attestations: write
 
 jobs:
+  validate-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the release source branch
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Release candidates must be built from main."
+            exit 1
+          fi
   pack:
+    needs: validate-source
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     runs-on: ubuntu-latest
     env:
       PACKAGE_VERSION: ${{ inputs.version }}
