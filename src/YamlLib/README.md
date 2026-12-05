@@ -132,18 +132,28 @@ the `YAMLGEN001` diagnostic. Generation avoids runtime contract discovery, but
 does not guarantee faster steady-state operations. Native AOT and trimming
 compatibility are not guaranteed.
 
-## Limits and compatibility
+## Strengths and limitations
 
-YamlLib has its own API and is not a drop-in replacement for YamlDotNet.
+**Strengths**
 
-Input length, nesting, and alias limits help bound resource use; typed
-deserialization rejects recursive aliases. For untrusted data, set appropriate
-limits and cap encoded bytes before decoding.
+- In the measured workloads, YamlLib takes less time and allocates less memory
+  than YamlDotNet. See the [performance charts](#performance-and-memory) for
+  the workload and measurement details.
+- Optional source-generated contracts avoid runtime contract discovery; strict
+  mode prevents reflection fallback for missing contracts.
+- Configurable input length, nesting, and alias limits help bound resource use.
+  Typed deserialization rejects recursive aliases. For untrusted data, set
+  appropriate limits and cap encoded bytes before decoding.
 
-The document writer emits block-style YAML and does not preserve comments,
-original formatting, tags, anchors, aliases, or complex mapping keys. The
-.NET Standard assets do not directly bind `Int128`, `UInt128`, `Half`,
-`DateOnly`, or `TimeOnly`.
+**Limitations**
+
+- The document writer emits block-style YAML and does not preserve comments,
+  original formatting, tags, anchors, aliases, or complex mapping keys.
+- Source generation supports a subset of model shapes and reports unsupported
+  shapes with `YAMLGEN001`. Native AOT and trimming compatibility are not
+  guaranteed.
+- The .NET Standard assets do not directly bind `Int128`, `UInt128`, `Half`,
+  `DateOnly`, or `TimeOnly`.
 
 ## Related package
 
