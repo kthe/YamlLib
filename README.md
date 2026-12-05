@@ -31,13 +31,13 @@ using YamlLib;
 
 var serializer = new YamlSerializer();
 
-// Read YAML
-var service = serializer.Deserialize<Service>("name: Orders");
-Console.WriteLine(service?.Name);
-
 // Write YAML
 var yaml = serializer.Serialize(new Service { Name = "Orders" });
 Console.WriteLine(yaml);
+
+// Read YAML
+var service = serializer.Deserialize<Service>(yaml);
+Console.WriteLine(service?.Name);
 
 public sealed class Service
 {
