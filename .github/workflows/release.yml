@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: SemVer version to validate (packages are not published)
+        description: SemVer version for a non-publishing candidate build
         required: true
 
 permissions:

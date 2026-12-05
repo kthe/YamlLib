@@ -4,9 +4,6 @@ YamlLib is a high-performance YAML library for .NET and an alternative to
 YamlDotNet. It combines C# object serialization, optional source generation,
 and configurable safety limits.
 
-In our benchmark snapshot, YamlLib takes less time and allocates less memory
-than YamlDotNet for the tested workloads. [See the charts](#performance-and-memory).
-
 **Targets:** .NET Standard 2.0 and 2.1, .NET 10, and .NET 11.
 
 ## Key features
@@ -38,11 +35,9 @@ var service = new Service
     Tags = new List<string> { "api", "production" }
 };
 
-// Write YAML
 var yaml = serializer.Serialize(service);
 Console.WriteLine(yaml);
 
-// Read YAML
 var result = serializer.Deserialize<Service>(yaml);
 Console.WriteLine($"{result?.Name}: {result?.Port}");
 
@@ -107,11 +102,9 @@ var service = new ServiceSettings
     Port = 8080
 };
 
-// Write YAML
 var yaml = serializer.Serialize(service);
 Console.WriteLine(yaml);
 
-// Read YAML
 var settings = serializer.Deserialize<ServiceSettings>(yaml);
 Console.WriteLine(settings?.Name);
 
@@ -132,20 +125,10 @@ the `YAMLGEN001` diagnostic. Generation avoids runtime contract discovery, but
 does not guarantee faster steady-state operations. Native AOT and trimming
 compatibility are not guaranteed.
 
-## Strengths and limitations
+## Safety and limitations
 
-**Strengths**
-
-- In the measured workloads, YamlLib takes less time and allocates less memory
-  than YamlDotNet. See the [performance charts](#performance-and-memory) for
-  the workload and measurement details.
-- Optional source-generated contracts avoid runtime contract discovery; strict
-  mode prevents reflection fallback for missing contracts.
-- Configurable input length, nesting, and alias limits help bound resource use.
-  Typed deserialization rejects recursive aliases. For untrusted data, set
-  appropriate limits and cap encoded bytes before decoding.
-
-**Limitations**
+For untrusted data, configure input length, nesting, and alias limits, and cap
+encoded bytes before decoding. Typed deserialization rejects recursive aliases.
 
 - The document writer emits block-style YAML and does not preserve comments,
   original formatting, tags, anchors, aliases, or complex mapping keys.
@@ -159,6 +142,7 @@ compatibility are not guaranteed.
 
 For YAML app settings with `Microsoft.Extensions.Configuration`, use
 [`YamlLib.Configuration`](https://github.com/kthe/YamlLib.Configuration).
+The companion package is not yet published on NuGet.org.
 
 ## Feedback
 
