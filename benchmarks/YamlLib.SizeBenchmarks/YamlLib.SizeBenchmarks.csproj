@@ -9,7 +9,7 @@
     <!-- The generator has one target; share its solution build rather than creating a competing instance. -->
     <ProjectReference Include="../../src/YamlLib.SourceGeneration/YamlLib.SourceGeneration.csproj"
                       OutputItemType="Analyzer" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
-    <PackageReference Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
-    <PackageReference Include="YamlDotNet" Version="18.1.0" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageReference Include="YamlDotNet" Version="18.1.1" />
   </ItemGroup>
 </Project>

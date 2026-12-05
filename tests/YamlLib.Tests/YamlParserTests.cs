@@ -148,6 +148,27 @@ public sealed class YamlParserTests
         Assert.NotNull(YamlNode.Parse(yaml, maxDepth: 128));
     }
 
+    /// <summary>The event parser stops excessive nesting before emitting an extra container.</summary>
+    [Fact]
+    public void EventParserRejectsExcessiveDepth()
+    {
+        var yaml = new string('[', 65) + new string(']', 65);
+        var recorder = new EventRecorder(new StringBuilder());
+        var exception = Assert.Throws<YamlException>(() => YamlParser.Parse(yaml, ref recorder, maxDepth: 64));
+        Assert.Contains("depth", exception.Message, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>Separated trailing colons are not plain scalar content.</summary>
+    /// <param name="value">The invalid bare value.</param>
+    [Theory]
+    [InlineData(":")]
+    [InlineData("::")]
+    public void RejectsBareTrailingColonValues(string value)
+    {
+        var yaml = $"ipv4_bind_ip: 0.0.0.0\nipv6_bind_ip: {value}\n";
+        Assert.Throws<YamlException>(() => YamlNode.Parse(yaml));
+    }
+
     [Fact]
     public void EnforcesMaximumInputLength()
     {

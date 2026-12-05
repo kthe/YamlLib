@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2
+
+- Use stable BenchmarkDotNet 0.15.8 and compare against YamlDotNet 18.1.1.
+- Refresh all 60 measured serializer cases, charts, and package README references.
+- Add regression checks for culture, hexadecimal boundaries, depth, and trailing colons.
+- Confirm that bare trailing-colon values remain invalid under [YAML 1.2.2](https://yaml.org/spec/1.2.2/#733-plain-style); quote `:` and `::` as values.
+
+No runtime API, YAML resolution, or serialization behavior changes.
+
 ## 1.0.1
 
 - Include exact library, runtime, SDK, and benchmark runner versions in reports.

@@ -8,7 +8,7 @@
     <Title>YamlLib</Title>
     <PackageTags>yaml;parser;serializer;configuration</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Updated versioned benchmark reports, comparison scope, and Configuration package links. No runtime API or serialization behavior changes. See the repository changelog.</PackageReleaseNotes>
+    <PackageReleaseNotes>Refreshed benchmarks using stable BenchmarkDotNet 0.15.8 and YamlDotNet 18.1.1. Added culture, hexadecimal, depth, and trailing-colon regression checks. No runtime API or serialization behavior changes. See the repository changelog.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>

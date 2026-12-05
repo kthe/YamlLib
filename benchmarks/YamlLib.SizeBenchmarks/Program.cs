@@ -38,7 +38,7 @@ if (args is ["--render-report", var runDirectory, var outputDirectory])
 
 // One host per runtime keeps the report quick. Preserve every measured sample.
 var job = Job.Default.WithId("Quick")
-    .WithToolchain(InProcessNoEmitToolchain.Default)
+    .WithToolchain(InProcessNoEmitToolchain.Instance)
     .WithStrategy(RunStrategy.Throughput)
     .WithWarmupCount(2).WithIterationCount(5)
     .WithLaunchCount(1).WithUnrollFactor(1)

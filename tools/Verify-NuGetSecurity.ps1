@@ -34,11 +34,6 @@ foreach ($project in $productionProjects) {
     }
 
     if (($packages -join [Environment]::NewLine) -match '(?m)>\s*YamlDotNet\s+') {
-        throw "Reported CVE-2026-142212 affects YamlDotNet through 18.1.0, which must not enter a shipped package graph."
+        throw "YamlDotNet is benchmark-only and must not enter a shipped package graph."
     }
 }
-
-Write-Warning (
-    "Reported CVE-2026-142212 remains applicable to YamlDotNet 18.1.0, the latest available version. " +
-    "It is referenced only by non-shipping benchmark projects and must never enter a production package graph."
-)
