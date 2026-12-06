@@ -101,8 +101,15 @@ unrelated work already present in the worktree.
   does not publish a release or reserve a package version.
 - Do not change repository visibility, publish packages, push commits, or enable
   automated publication unless explicitly requested.
-- Release automation stays manual and non-publishing unless a separately
-  reviewed change enables NuGet publication.
+- Release candidates stay manual and are built only from `main`. NuGet
+  publication is a separate GitHub release event, uses OIDC trusted publishing,
+  and runs in the dedicated `nuget.org` environment without a long-lived key.
+- Keep `main` as the only release source while there is one active stable line.
+  The immutable release tag is the release reference; create a maintenance
+  branch only when a separately supported older line must receive patches.
+- Keep the NuGet trusted publishing policy restricted to `kthe/YamlLib`,
+  `publish-nuget.yml`, the `nuget.org` environment, and the exact `YamlLib`
+  package ID scope.
 - Build release candidates only from `main`. Configure the `release`
   environment outside workflow code to allow only the `main` branch, no tag
   deployment rules, and no administrator bypass. Verify the expected source
