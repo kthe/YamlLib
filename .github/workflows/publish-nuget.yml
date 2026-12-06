@@ -101,6 +101,7 @@ jobs:
       - name: Verify release assets
         env:
           EXPECTED_COMMIT: ${{ steps.release.outputs.commit }}
+          GH_TOKEN: ${{ github.token }}
           PACKAGE_VERSION: ${{ steps.release.outputs.version }}
         run: |
           rm -rf /tmp/yamllib-release
