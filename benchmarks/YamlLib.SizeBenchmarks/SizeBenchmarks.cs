@@ -307,6 +307,7 @@ internal sealed class Fixture
             Directory.CreateDirectory(directory);
             File.WriteAllText(Path.Combine(directory, size + ".yaml"), Yaml, new UTF8Encoding(false));
             File.WriteAllText(Path.Combine(directory, size + ".json"), Json, new UTF8Encoding(false));
+            PerformanceReport.WriteVersions(directory);
         }
     }
 

@@ -2,17 +2,18 @@
 
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;netstandard2.1;net10.0;net11.0</TargetFrameworks>
-    <Description>A YAML parser, editable document model, writer, and object serializer with bounded input and configurable safety limits.</Description>
+    <Description>A high-performance .NET YAML library for parsing, document editing, and runtime or source-generated serialization with configurable safety limits.</Description>
     <LangVersion>latest</LangVersion>
     <PackageId>YamlLib</PackageId>
     <Title>YamlLib</Title>
     <PackageTags>yaml;parser;serializer;configuration</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Initial 1.0.0 stable release. See the repository changelog.</PackageReleaseNotes>
+    <PackageReleaseNotes>Refreshed benchmarks using stable BenchmarkDotNet 0.15.8 and YamlDotNet 18.1.1. Added culture, hexadecimal, depth, and trailing-colon regression checks. No runtime API or serialization behavior changes. See the repository changelog.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\YamlLib.SourceGeneration\YamlLib.SourceGeneration.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" SetTargetFramework="TargetFramework=netstandard2.0" />
+    <!-- The generator has one target; share its solution build rather than creating a competing instance. -->
+    <ProjectReference Include="..\YamlLib.SourceGeneration\YamlLib.SourceGeneration.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
     <None Include="..\YamlLib.SourceGeneration\bin\$(Configuration)\netstandard2.0\YamlLib.SourceGeneration.dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
     <InternalsVisibleTo Include="YamlLib.Tests" />
   </ItemGroup>
@@ -20,7 +21,7 @@
   <Target Name="PreparePackageReadme" BeforeTargets="_GetPackageFiles">
     <PropertyGroup>
       <_PackageReadme>$([MSBuild]::Escape($([System.IO.File]::ReadAllText($([System.IO.Path]::Combine('$(MSBuildProjectDirectory)', 'README.md'))))))</_PackageReadme>
-      <_PackageReadme>$(_PackageReadme.Replace('../../docs/performance/', 'https://raw.githubusercontent.com/kthe/YamlLib/main/docs/performance/'))</_PackageReadme>
+      <_PackageReadme>$(_PackageReadme.Replace('../../docs/performance/', 'https://raw.githubusercontent.com/kthe/YamlLib/v$(PackageVersion)/docs/performance/'))</_PackageReadme>
     </PropertyGroup>
     <MakeDir Directories="$(BaseIntermediateOutputPath)package-readme" />
     <WriteLinesToFile File="$(BaseIntermediateOutputPath)package-readme\README.md" Lines="$(_PackageReadme)" Overwrite="true" WriteOnlyWhenDifferent="true" Encoding="UTF-8" />
@@ -30,10 +31,10 @@
   </Target>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' Or '$(TargetFramework)' == 'netstandard2.1'">
-    <PackageReference Include="PolySharp" Version="1.16.0" PrivateAssets="all" />
+    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" />
     <PackageReference Include="System.Buffers" Version="4.6.1" />
     <PackageReference Include="System.Memory" Version="4.6.3" />
-    <PackageReference Include="System.Text.Json" Version="10.0.0" />
+    <PackageReference Include="System.Text.Json" Version="11.0.0" />
   </ItemGroup>
 
 </Project>

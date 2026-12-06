@@ -41,6 +41,7 @@ public sealed class YamlTypedOptimizationTests
     [InlineData("byte: -1")]
     [InlineData("short: -32769")]
     [InlineData("uShort: 65536")]
+    [InlineData("uShort: 0x10000")]
     [InlineData("int: 2147483648")]
     [InlineData("uInt: 4294967296")]
     [InlineData("long: 9223372036854775808")]
@@ -52,6 +53,19 @@ public sealed class YamlTypedOptimizationTests
     {
         var error = Assert.Throws<YamlException>(() => new YamlSerializer().Deserialize<Scalars>(text));
         Assert.Contains("Cannot convert", error.Message);
+    }
+
+    /// <summary>Hexadecimal unsigned values remain positive across the signed 16-bit boundary.</summary>
+    /// <param name="text">YAML hexadecimal integer.</param>
+    /// <param name="expected">Expected unsigned value.</param>
+    [Theory]
+    [InlineData("0x8000", 32768)]
+    [InlineData("0xFFFF", 65535)]
+    public void ParsesUnsignedHexadecimalBoundaries(string text, ushort expected)
+    {
+        var serializer = new YamlSerializer();
+        var value = serializer.Deserialize<Scalars>($"uShort: {text}")!;
+        Assert.Equal(expected, value.UShort);
     }
 
     [Fact]

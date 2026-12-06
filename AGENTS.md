@@ -89,7 +89,21 @@ unrelated work already present in the worktree.
 
 ## Release boundaries
 
+- Use Semantic Versioning 2.0.0 (`MAJOR.MINOR.PATCH`) for package versions.
+  The first stable release is `1.0.0`. After that, increment major for breaking
+  public API or behavioral changes (including dropping supported frameworks),
+  minor for backward-compatible features, and patch for backward-compatible fixes.
+- Use prerelease versions such as `1.1.0-rc.1` for preview packages; do not label
+  previews as stable. Package versions omit the `v` prefix; Git release tags use
+  the matching `v` prefix, such as `v1.0.0`.
+- Keep the package version, changelog, and release tag consistent. Never reuse
+  a published package version or move a published release tag. A validation run
+  does not publish a release or reserve a package version.
 - Do not change repository visibility, publish packages, push commits, or enable
   automated publication unless explicitly requested.
 - Release automation stays manual and non-publishing unless a separately
   reviewed change enables NuGet publication.
+- Build release candidates only from `main`. Configure the `release`
+  environment outside workflow code to allow only the `main` branch, no tag
+  deployment rules, and no administrator bypass. Verify the expected source
+  commit and workflow identity before trusting an attested candidate.

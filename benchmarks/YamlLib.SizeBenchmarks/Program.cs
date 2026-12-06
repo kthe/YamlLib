@@ -29,7 +29,7 @@ if (args is ["--render-report", var runDirectory, var outputDirectory])
         PerformanceReport.Generate(runDirectory, outputDirectory);
         return 0;
     }
-    catch (Exception ex) when (ex is IOException or InvalidOperationException or ArgumentException or System.Text.Json.JsonException or KeyNotFoundException)
+    catch (Exception ex) when (ex is IOException or InvalidDataException or InvalidOperationException or ArgumentException or System.Text.Json.JsonException or KeyNotFoundException)
     {
         Console.Error.WriteLine($"Could not generate the benchmark report: {ex.Message}");
         return 1;
@@ -38,7 +38,7 @@ if (args is ["--render-report", var runDirectory, var outputDirectory])
 
 // One host per runtime keeps the report quick. Preserve every measured sample.
 var job = Job.Default.WithId("Quick")
-    .WithToolchain(InProcessNoEmitToolchain.Default)
+    .WithToolchain(InProcessNoEmitToolchain.Instance)
     .WithStrategy(RunStrategy.Throughput)
     .WithWarmupCount(2).WithIterationCount(5)
     .WithLaunchCount(1).WithUnrollFactor(1)

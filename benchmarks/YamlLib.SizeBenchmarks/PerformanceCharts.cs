@@ -11,11 +11,12 @@ internal static class PerformanceCharts
     private const int PlotLeft = 255;
     private const int PlotRight = 470;
     private const int ValueX = 568;
-    private const int FirstGroup = 82;
+    private const int FirstGroup = 126;
     private const int RowStep = 23;
 
     public static string Draw(InputSize[] inputs, Measurement[] rows,
-        Dictionary<(string Operation, string Size), Measurement> baselines, int baselineRuntime, bool speed)
+        Dictionary<(string Operation, string Size), Measurement> baselines, int baselineRuntime,
+        IReadOnlyList<BenchmarkHost> hosts, bool speed)
     {
         var baselineValue = speed ? 1 : 100;
         var peak = rows.Max(Ratio);
@@ -37,6 +38,12 @@ internal static class PerformanceCharts
             <text x="16" y="27" font-size="21" font-weight="bold">{(speed ? "Speed comparison" : "Managed allocation comparison")}</text>
             <text x="16" y="52" font-size="14">{description} · values show {column.ToLowerInvariant()}</text>
             """);
+
+        for (var index = 0; index < hosts.Count; index++)
+        {
+            var legend = WebUtility.HtmlEncode(PerformanceReport.VersionLegend(hosts[index]));
+            svg.AppendLine($"<text x=\"16\" y=\"{76 + index * 20}\" font-size=\"12\">{legend}</text>");
+        }
 
         for (var inputIndex = 0; inputIndex < inputs.Length; inputIndex++)
         {
