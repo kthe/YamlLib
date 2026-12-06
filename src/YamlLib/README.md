@@ -95,7 +95,9 @@ generated), **BenchmarkDotNet 0.15.8**, and **.NET SDK 11.0.100**.
 ## Source-generated serialization
 
 The YamlLib package includes its source generator; no separate generator package
-is needed. It requires Roslyn 4.14 or newer (.NET SDK 9.0.300+).
+is needed. It requires Roslyn 4.14 or newer (.NET SDK 9.0.300+). Consuming the
+package requires no PowerShell dependency and works with the standard .NET SDK
+on Windows, Linux, and macOS.
 
 ```csharp
 using System;

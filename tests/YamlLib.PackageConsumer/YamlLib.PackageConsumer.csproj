@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <YamlLibPackageVersion Condition="'$(YamlLibPackageVersion)' == ''">1.0.0</YamlLibPackageVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="YamlLib" Version="$(YamlLibPackageVersion)" />
+  </ItemGroup>
+</Project>

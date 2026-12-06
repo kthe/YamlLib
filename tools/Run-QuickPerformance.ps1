@@ -23,7 +23,7 @@ try {
     $installed = & dotnet --list-runtimes
     if ($LASTEXITCODE -ne 0) { throw 'Could not list installed .NET runtimes.' }
     $available = @(10, 11 | Where-Object { $installed -match "^Microsoft\.NETCore\.App $_\.0\." })
-    if (-not $Runtime) { $Runtime = $available }
+    if (-not $Runtime) { $Runtime = if ($Reference) { @(10, 11) } else { @(11) } }
     $Runtime = @($Runtime | Sort-Object -Unique)
     if (-not $Runtime -or @($Runtime | Where-Object { $_ -notin $available }).Count -gt 0) {
         throw 'Install each requested .NET runtime (10.0 or 11.0) for the architecture of the dotnet command.'

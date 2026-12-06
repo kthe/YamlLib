@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        framework: [net10.0, net11.0]
+        framework: [net11.0, net10.0]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -64,6 +64,69 @@ jobs:
         with:
           name: packages
           path: artifacts/packages/*
+
+  package-compatibility:
+    name: package / SDK ${{ matrix.sdk }} / ${{ matrix.framework }}
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sdk: 11.0.100
+            framework: net11.0
+          - sdk: 10.0.404
+            framework: net10.0
+          - sdk: 9.0.300
+            framework: netstandard2.0
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: ${{ matrix.sdk }}
+      - uses: actions/download-artifact@v7
+        with:
+          name: packages
+          path: artifacts/packages
+      - name: Build packed-package consumer
+        run: |
+          set -euo pipefail
+          consumer_directory="$(mktemp -d "$RUNNER_TEMP/yamllib-package-consumer-${{ matrix.sdk }}-XXXXXX")"
+          package_directory="$(cd artifacts/packages && pwd)"
+          package="$(find "$package_directory" -maxdepth 1 -type f -name 'YamlLib.*.nupkg' ! -name '*.snupkg' -print -quit)"
+          test -n "$package"
+          package_version="$(basename "$package")"
+          package_version="${package_version#YamlLib.}"
+          package_version="${package_version%.nupkg}"
+          cp -R tests/YamlLib.PackageConsumer/. "$consumer_directory"
+          export NUGET_PACKAGES="$consumer_directory/.nuget"
+          cat > "$consumer_directory/NuGet.config" <<EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <configuration>
+            <packageSources>
+              <clear />
+              <add key="local" value="$package_directory" />
+              <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
+            </packageSources>
+          </configuration>
+          EOF
+          cat > "$consumer_directory/global.json" <<'EOF'
+          {
+            "sdk": {
+              "version": "${{ matrix.sdk }}",
+              "rollForward": "disable"
+            }
+          }
+          EOF
+          cd "$consumer_directory"
+          dotnet restore YamlLib.PackageConsumer.csproj \
+            --configfile NuGet.config \
+            -p:TargetFramework=${{ matrix.framework }} \
+            -p:YamlLibPackageVersion="$package_version"
+          dotnet build YamlLib.PackageConsumer.csproj --no-restore -c Release \
+            -warnaserror \
+            -p:TargetFramework=${{ matrix.framework }} \
+            -p:YamlLibPackageVersion="$package_version"
 
   public-api:
     runs-on: ubuntu-latest

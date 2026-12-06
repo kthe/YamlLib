@@ -127,10 +127,11 @@ pwsh -File tools/Run-QuickPerformance.ps1
 
 Open `artifacts/quick-performance/report.html` in a browser. The self-contained
 report includes the machine, .NET versions, input hashes, charts, and exact
-values. It measures the installed .NET 10 and 11 runtimes; install the .NET 10
-runtime alongside the SDK to include both. To select one runtime, use
-`./tools/Run-QuickPerformance.ps1 -Runtime 11`. The runner targets about 30
-seconds once packages are restored; slower machines may take longer.
+values. It measures .NET 11 by default. To compare both supported runtimes,
+install the .NET 10 runtime and use
+`./tools/Run-QuickPerformance.ps1 -Runtime 10,11`. The runner targets about 30
+seconds per runtime once packages are restored; slower machines may take
+longer.
 
 For a fast correctness-only check without timing, run:
 

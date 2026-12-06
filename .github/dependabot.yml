@@ -9,6 +9,10 @@ updates:
       cronjob: "0 6 * * *"
     cooldown:
       default-days: 1
+    ignore:
+      - dependency-name: Microsoft.CodeAnalysis.CSharp
+        update-types:
+          - version-update:semver-major
   - package-ecosystem: github-actions
     directory: /
     schedule:
