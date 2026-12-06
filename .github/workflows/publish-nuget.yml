@@ -151,16 +151,24 @@ jobs:
         with:
           user: zoomware
       - name: Publish to NuGet.org
+        id: publish
         env:
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
           PACKAGE_VERSION: ${{ needs.prepare.outputs.version }}
         run: |
-          dotnet nuget push "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.nupkg" \
+          push_output="$(dotnet nuget push "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.nupkg" \
             --api-key "$NUGET_API_KEY" \
             --source https://api.nuget.org/v3/index.json \
             --no-symbols \
-            --skip-duplicate
+            --skip-duplicate 2>&1)"
+          echo "$push_output"
+          if grep -Fq 'already exists at feed' <<< "$push_output"; then
+            echo "created=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Verify NuGet package
+        id: verify
         env:
           EXPECTED_COMMIT: ${{ needs.prepare.outputs.commit }}
           PACKAGE_VERSION: ${{ needs.prepare.outputs.version }}
@@ -179,20 +187,31 @@ jobs:
                 echo "::error::Published NuGet package metadata does not match this release."
                 exit 1
               fi
+              payload_matches=true
               while IFS= read -r local_file; do
                 relative_path="${local_file#/tmp/yamllib-local/}"
                 if ! cmp --silent "$local_file" "/tmp/yamllib-remote/$relative_path"; then
-                  echo "::error::Published NuGet package payload differs: $relative_path"
-                  exit 1
+                  payload_matches=false
+                  if [ "${{ steps.publish.outputs.created }}" = "true" ]; then
+                    echo "::error::Published NuGet package payload differs: $relative_path"
+                    exit 1
+                  fi
                 fi
               done < <(find /tmp/yamllib-local -type f | sort)
               while IFS= read -r remote_file; do
                 relative_path="${remote_file#/tmp/yamllib-remote/}"
                 if [ "$relative_path" != ".signature.p7s" ] && [ ! -f "/tmp/yamllib-local/$relative_path" ]; then
-                  echo "::error::Published NuGet package contains unexpected content: $relative_path"
-                  exit 1
+                  payload_matches=false
+                  if [ "${{ steps.publish.outputs.created }}" = "true" ]; then
+                    echo "::error::Published NuGet package contains unexpected content: $relative_path"
+                    exit 1
+                  fi
                 fi
               done < <(find /tmp/yamllib-remote -type f | sort)
+              if [ "$payload_matches" = "false" ]; then
+                echo "::warning::Existing NuGet package metadata matches, but its payload predates the exact release-asset publication policy. Symbols will not be overwritten."
+              fi
+              echo "symbols_safe=$payload_matches" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             sleep 10
@@ -200,6 +219,7 @@ jobs:
           echo "::error::Published NuGet package was not available after 20 minutes."
           exit 1
       - name: Publish symbols to NuGet.org
+        if: steps.verify.outputs.symbols_safe == 'true'
         env:
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
           PACKAGE_VERSION: ${{ needs.prepare.outputs.version }}
