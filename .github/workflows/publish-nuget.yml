@@ -1,0 +1,149 @@
+name: Publish NuGet package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to publish
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Resolve release tag
+        id: release
+        env:
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${EVENT_TAG:-$INPUT_TAG}"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Expected a NuGet SemVer release tag beginning with v, without build metadata."
+            exit 1
+          fi
+          version="${tag#v}"
+          IFS='.-' read -r major minor patch prerelease _ <<< "$version"
+          for numeric in "$major" "$minor" "$patch"; do
+            if [[ ! "$numeric" =~ ^(0|[1-9][0-9]*)$ ]]; then
+              echo "::error::Release version has an invalid numeric identifier."
+              exit 1
+            fi
+          done
+          if [ -n "$prerelease" ]; then
+            prerelease="${version#*-}"
+            IFS='.' read -ra identifiers <<< "$prerelease"
+            for identifier in "${identifiers[@]}"; do
+              if [[ "$identifier" =~ ^0[0-9]+$ ]]; then
+                echo "::error::Prerelease numeric identifiers cannot have leading zeros."
+                exit 1
+              fi
+            done
+          fi
+          if [ "$(gh release view "$tag" --json isDraft --jq .isDraft)" != "false" ]; then
+            echo "::error::Publishing requires a non-draft GitHub release."
+            exit 1
+          fi
+          commit="$(git rev-parse "refs/tags/$tag^{commit}")"
+          if ! git merge-base --is-ancestor "$commit" origin/main; then
+            echo "::error::Release tag $tag is not reachable from origin/main."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.release.outputs.commit }}
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - name: Verify release version
+        env:
+          PACKAGE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          project_version="$(dotnet msbuild src/YamlLib/YamlLib.csproj -getProperty:Version)"
+          if [ "$project_version" != "$PACKAGE_VERSION" ]; then
+            echo "::error::Release tag $PACKAGE_VERSION does not match project version $project_version."
+            exit 1
+          fi
+      - run: dotnet test YamlLib.slnx -c Release
+      - name: Build publish package
+        env:
+          PACKAGE_VERSION: ${{ steps.release.outputs.version }}
+        run: dotnet pack src/YamlLib/YamlLib.csproj -c Release --no-build -o artifacts/nuget /p:Version="$PACKAGE_VERSION"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: nuget-package-${{ steps.release.outputs.version }}
+          path: artifacts/nuget/*
+
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: nuget.org
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: nuget-package-${{ needs.prepare.outputs.version }}
+          path: artifacts/nuget
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: artifacts/nuget/*
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: nuget
+        with:
+          user: zoomware
+      - name: Publish to NuGet.org
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+          PACKAGE_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          dotnet nuget push "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.nupkg" \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --no-symbols \
+            --skip-duplicate
+          dotnet nuget push "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.snupkg" \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
+      - name: Verify NuGet package
+        env:
+          PACKAGE_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          normalized_version="$(tr '[:upper:]' '[:lower:]' <<< "$PACKAGE_VERSION")"
+          package_url="https://api.nuget.org/v3-flatcontainer/yamllib/$normalized_version/yamllib.$normalized_version.nupkg"
+          for attempt in {1..120}; do
+            if curl --fail --location --silent --show-error "$package_url" --output /tmp/YamlLib.nupkg; then
+              local_hash="$(sha256sum "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.nupkg" | cut -d' ' -f1)"
+              remote_hash="$(sha256sum /tmp/YamlLib.nupkg | cut -d' ' -f1)"
+              if [ "$local_hash" != "$remote_hash" ]; then
+                echo "::error::Published NuGet package bytes do not match the release build."
+                exit 1
+              fi
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Published NuGet package was not available after 20 minutes."
+          exit 1
