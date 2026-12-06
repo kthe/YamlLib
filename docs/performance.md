@@ -10,7 +10,11 @@ pwsh -File tools/Run-QuickPerformance.ps1
 
 Open `artifacts/quick-performance/report.html` in a browser. The workload and measurement method are explained above the charts. The report is self-contained and can be shared as a single file. It includes the machine, .NET versions, Git commit, input hashes, both charts, and exact values with a CSV download.
 
-Use **PowerShell 7** and the **.NET 11 SDK** for the build. The command measures whichever of the .NET 10 and 11 runtimes are installed. Install the .NET 10 runtime alongside the SDK to include both. To select a single runtime, run `./tools/Run-QuickPerformance.ps1 -Runtime 11` from PowerShell. The runner targets about 30 seconds with packages already restored. The first restore and slower machines may take longer.
+Use **PowerShell 7** and the **.NET 11 SDK** for the build. The command measures
+.NET 11 by default. To compare both supported runtimes, install the .NET 10
+runtime and run `./tools/Run-QuickPerformance.ps1 -Runtime 10,11`. The runner
+targets about 30 seconds per runtime with packages already restored. The first
+restore and slower machines may take longer.
 
 GitHub Actions runs the report on all three platforms and attaches the resulting HTML for each machine. [Benchmark report workflow](https://github.com/kthe/YamlLib/actions/workflows/benchmark-report.yml)
 

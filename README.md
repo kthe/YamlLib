@@ -114,6 +114,8 @@ The generator lives in this repository and ships **inside the same YamlLib NuGet
 package**, not as a separately installed library. Its compiler DLL is an analyzer
 asset, isolated from the runtime DLL so applications do not load Roslyn compiler
 dependencies. It requires Roslyn 4.14 or newer (.NET SDK 9.0.300+).
+Consuming the package requires no PowerShell dependency and works with the
+standard .NET SDK on Windows, Linux, and macOS.
 When referencing the library project
 instead of the package, also reference `YamlLib.SourceGeneration` as an analyzer,
 as shown in the [size benchmark project](benchmarks/YamlLib.SizeBenchmarks/YamlLib.SizeBenchmarks.csproj).
@@ -159,7 +161,11 @@ From the repository root, with **PowerShell 7** and the **.NET 11 SDK**:
 pwsh -File tools/Run-QuickPerformance.ps1
 ```
 
-Open `artifacts/quick-performance/report.html` in your browser. The report explains the workload and method and shows measured read/write times, managed allocations, and the exact values. Install the .NET 10 runtime to include both .NET versions. The quick run targets around 30 seconds with cached dependencies.
+Open `artifacts/quick-performance/report.html` in your browser. The report
+explains the workload and method and shows measured read/write times, managed
+allocations, and the exact values. The quick run measures .NET 11 by default;
+use `-Runtime 10,11` to compare both supported runtimes. It targets around 30
+seconds per runtime with cached dependencies.
 
 - [Reference charts and benchmark method](docs/performance.md)
 - [GitHub Actions runs and HTML downloads for Windows, Linux, and macOS](https://github.com/kthe/YamlLib/actions/workflows/benchmark-report.yml)

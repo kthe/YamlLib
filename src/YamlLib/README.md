@@ -77,7 +77,9 @@ for document editing as well as object serialization.
 The same YamlLib package includes an incremental generator as a compiler analyzer.
 It is maintained in the YamlLib repository; its separate compiler DLL keeps Roslyn
 dependencies out of the runtime DLL. No separate generator package is required.
-The compiler requires Roslyn 4.14 or newer (.NET SDK 9.0.300+).
+The compiler requires Roslyn 4.14 or newer (.NET SDK 9.0.300+). Consuming the
+package requires no PowerShell dependency and works with the standard .NET SDK
+on Windows, Linux, and macOS.
 Register model roots on a
 partial serializer context:
 
