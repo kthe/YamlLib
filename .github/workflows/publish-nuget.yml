@@ -20,6 +20,8 @@ jobs:
       contents: read
     outputs:
       version: ${{ steps.release.outputs.version }}
+      commit: ${{ steps.release.outputs.commit }}
+      tag: ${{ steps.release.outputs.tag }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -64,6 +66,7 @@ jobs:
             echo "::error::Release tag $tag is not reachable from origin/main."
             exit 1
           fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
@@ -83,10 +86,43 @@ jobs:
             exit 1
           fi
       - run: dotnet test YamlLib.slnx -c Release
-      - name: Build publish package
+      - name: Download release assets
         env:
           PACKAGE_VERSION: ${{ steps.release.outputs.version }}
-        run: dotnet pack src/YamlLib/YamlLib.csproj -c Release --no-build -o artifacts/nuget /p:Version="$PACKAGE_VERSION"
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts/nuget
+          gh release download "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "YamlLib.${PACKAGE_VERSION}.nupkg" \
+            --pattern "YamlLib.${PACKAGE_VERSION}.snupkg" \
+            --dir artifacts/nuget
+      - name: Verify release assets
+        env:
+          EXPECTED_COMMIT: ${{ steps.release.outputs.commit }}
+          PACKAGE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          rm -rf /tmp/yamllib-release
+          unzip -q "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.nupkg" -d /tmp/yamllib-release
+          nuspec="$(find /tmp/yamllib-release -maxdepth 1 -type f -name '*.nuspec' -print -quit)"
+          if ! grep -Fq '<id>YamlLib</id>' "$nuspec" ||
+             ! grep -Fq "<version>$PACKAGE_VERSION</version>" "$nuspec" ||
+             ! grep -Fq "commit=\"$EXPECTED_COMMIT\"" "$nuspec"; then
+            echo "::error::GitHub release package metadata does not match the immutable release tag."
+            exit 1
+          fi
+          for package in \
+            "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.nupkg" \
+            "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.snupkg"
+          do
+            gh attestation verify "$package" \
+              --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow kthe/YamlLib/.github/workflows/release.yml@refs/heads/main \
+              --source-digest "$EXPECTED_COMMIT" \
+              --source-ref refs/heads/main \
+              --deny-self-hosted-runners
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: nuget-package-${{ steps.release.outputs.version }}
@@ -123,12 +159,9 @@ jobs:
             --source https://api.nuget.org/v3/index.json \
             --no-symbols \
             --skip-duplicate
-          dotnet nuget push "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.snupkg" \
-            --api-key "$NUGET_API_KEY" \
-            --source https://api.nuget.org/v3/index.json \
-            --skip-duplicate
       - name: Verify NuGet package
         env:
+          EXPECTED_COMMIT: ${{ needs.prepare.outputs.commit }}
           PACKAGE_VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           normalized_version="$(tr '[:upper:]' '[:lower:]' <<< "$PACKAGE_VERSION")"
@@ -138,6 +171,13 @@ jobs:
               rm -rf /tmp/yamllib-local /tmp/yamllib-remote
               unzip -q "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.nupkg" -d /tmp/yamllib-local
               unzip -q /tmp/YamlLib.nupkg -d /tmp/yamllib-remote
+              nuspec="$(find /tmp/yamllib-remote -maxdepth 1 -type f -name '*.nuspec' -print -quit)"
+              if ! grep -Fq '<id>YamlLib</id>' "$nuspec" ||
+                 ! grep -Fq "<version>$PACKAGE_VERSION</version>" "$nuspec" ||
+                 ! grep -Fq "commit=\"$EXPECTED_COMMIT\"" "$nuspec"; then
+                echo "::error::Published NuGet package metadata does not match this release."
+                exit 1
+              fi
               while IFS= read -r local_file; do
                 relative_path="${local_file#/tmp/yamllib-local/}"
                 if ! cmp --silent "$local_file" "/tmp/yamllib-remote/$relative_path"; then
@@ -158,3 +198,12 @@ jobs:
           done
           echo "::error::Published NuGet package was not available after 20 minutes."
           exit 1
+      - name: Publish symbols to NuGet.org
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+          PACKAGE_VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          dotnet nuget push "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.snupkg" \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
