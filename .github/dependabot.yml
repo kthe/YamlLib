@@ -1,10 +1,18 @@
 version: 2
+# Cron includes weekends; Dependabot's "daily" interval only covers weekdays.
+# Cooldowns apply to version updates, not security-fix pull requests.
 updates:
   - package-ecosystem: nuget
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 6 * * *"
+    cooldown:
+      default-days: 1
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 6 * * *"
+    cooldown:
+      default-days: 1
