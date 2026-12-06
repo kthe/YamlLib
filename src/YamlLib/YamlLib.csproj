@@ -8,7 +8,7 @@
     <Title>YamlLib</Title>
     <PackageTags>yaml;parser;serializer;configuration</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>Refreshed benchmarks using stable BenchmarkDotNet 0.15.8 and YamlDotNet 18.1.1. Added culture, hexadecimal, depth, and trailing-colon regression checks. No runtime API or serialization behavior changes. See the repository changelog.</PackageReleaseNotes>
+    <PackageReleaseNotes>YamlLib 1.0.3 refreshes dependencies, preserves the Roslyn 4.14 generator floor, and validates packed consumers across supported SDK hosts. No runtime API or serialization behavior changes. See the repository changelog.</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>

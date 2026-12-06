@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.3
+
+- Refresh package dependencies, including System.Text.Json 11.0.0 and PolySharp 1.17.1.
+- Preserve the Roslyn 4.14 source-generator floor instead of requiring a newer compiler.
+- Validate packed-package consumers with supported .NET 10/11 SDKs and the SDK 9.0.300 minimum-compiler floor.
+- Default repository performance runs and primary test ordering to .NET 11.
+- Refresh CI and test tooling dependencies.
+
+No runtime API, YAML resolution, or serialization behavior changes.
+
 ## 1.0.2
 
 - Use stable BenchmarkDotNet 0.15.8 and compare against YamlDotNet 18.1.1.

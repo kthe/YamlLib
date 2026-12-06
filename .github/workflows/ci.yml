@@ -66,7 +66,7 @@ jobs:
           path: artifacts/packages/*
 
   package-compatibility:
-    name: package / SDK ${{ matrix.sdk }} / ${{ matrix.framework }}
+    name: package / ${{ matrix.host }} / SDK ${{ matrix.sdk }} / ${{ matrix.framework }}
     needs: package
     strategy:
       fail-fast: false
@@ -74,10 +74,13 @@ jobs:
         include:
           - sdk: 11.0.100
             framework: net11.0
+            host: supported runtime
           - sdk: 10.0.404
             framework: net10.0
+            host: supported runtime
           - sdk: 9.0.300
             framework: netstandard2.0
+            host: minimum compiler
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

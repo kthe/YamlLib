@@ -90,7 +90,7 @@ Reference versions: **YamlLib 1.0.2 source checkout** (not a NuGet package run),
 **YamlDotNet 18.1.1**, **System.Text.Json 10.0.15 / 11.0.0** (runtime and
 generated), **BenchmarkDotNet 0.15.8**, and **.NET SDK 11.0.100**.
 
-[Results, methodology, and reproduction](https://github.com/kthe/YamlLib/blob/v1.0.2/docs/performance.md)
+[Results, methodology, and reproduction](https://github.com/kthe/YamlLib/blob/v1.0.3/docs/performance.md)
 
 ## Source-generated serialization
 
