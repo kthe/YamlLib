@@ -135,12 +135,23 @@ jobs:
           package_url="https://api.nuget.org/v3-flatcontainer/yamllib/$normalized_version/yamllib.$normalized_version.nupkg"
           for attempt in {1..120}; do
             if curl --fail --location --silent --show-error "$package_url" --output /tmp/YamlLib.nupkg; then
-              local_hash="$(sha256sum "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.nupkg" | cut -d' ' -f1)"
-              remote_hash="$(sha256sum /tmp/YamlLib.nupkg | cut -d' ' -f1)"
-              if [ "$local_hash" != "$remote_hash" ]; then
-                echo "::error::Published NuGet package bytes do not match the release build."
-                exit 1
-              fi
+              rm -rf /tmp/yamllib-local /tmp/yamllib-remote
+              unzip -q "artifacts/nuget/YamlLib.${PACKAGE_VERSION}.nupkg" -d /tmp/yamllib-local
+              unzip -q /tmp/YamlLib.nupkg -d /tmp/yamllib-remote
+              while IFS= read -r local_file; do
+                relative_path="${local_file#/tmp/yamllib-local/}"
+                if ! cmp --silent "$local_file" "/tmp/yamllib-remote/$relative_path"; then
+                  echo "::error::Published NuGet package payload differs: $relative_path"
+                  exit 1
+                fi
+              done < <(find /tmp/yamllib-local -type f | sort)
+              while IFS= read -r remote_file; do
+                relative_path="${remote_file#/tmp/yamllib-remote/}"
+                if [ "$relative_path" != ".signature.p7s" ] && [ ! -f "/tmp/yamllib-local/$relative_path" ]; then
+                  echo "::error::Published NuGet package contains unexpected content: $relative_path"
+                  exit 1
+                fi
+              done < <(find /tmp/yamllib-remote -type f | sort)
               exit 0
             fi
             sleep 10
